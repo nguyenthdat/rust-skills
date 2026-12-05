@@ -184,7 +184,8 @@ See [.claude/settings.example.json](.claude/settings.example.json) for reference
 when this repo is installed as an omp plugin. They watch Rust edits (`*.rs`, `Cargo.toml`) and inject a reminder when
 code drifts from the skills: Google Rust Style Guide (`rust-imports`, `rust-naming`, `rust-unwrap`, …), Rust 1.100
 idioms (`rust-never-type`, `rust-modern-std`), BoltFFI (`rust-ffi-boltffi`, `rust-ffi-boltffi-route`) and the
-serialization priority Cap'n Proto → Protobuf → JSON (`rust-serialization-priority`). Test one with
+serialization priority Cap'n Proto → Protobuf → JSON (`rust-serialization-priority`), and workspace-managed
+dependencies, internal path crates included (`rust-workspace-dependencies`). Test one with
 `omp ttsr test --rule rules/<name>.md --path src/lib.rs '<snippet>'`.
 
 ## Dependent Skills
