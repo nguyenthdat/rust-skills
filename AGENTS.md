@@ -45,6 +45,12 @@ Follow Rust coding guidelines:
 - FFI to Swift/Kotlin/Java/C#/Python/WASM: BoltFFI (`skills/ffi-boltffi`)
 - Serialization priority: Cap'n Proto → Protobuf → JSON
 
+### Look for existing work first
+
+For something complex, consider searching the web and GitHub first to see if someone has already built it. If it meets
+the need, reuse it (check license and upkeep). If not, use it as a reference and write your own from there.
+This is advice, not a requirement.
+
 ### 3. Error Handling
 ```rust
 // Good: Use Result with context

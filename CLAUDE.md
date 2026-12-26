@@ -21,6 +21,12 @@ If every valid value is known, the type is an `enum`, not a string.
 
 Template and migration steps: `skills/m05-type-driven/enum-first.md`.
 
+## Look for existing work first
+
+For something complex, consider searching the web and GitHub first to see if someone has already built it. If it meets
+the need, reuse it (check license and upkeep). If not, use it as a reference and write your own from there.
+This is advice, not a requirement.
+
 ## Routing
 
 | User Intent | Route To |
