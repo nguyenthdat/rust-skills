@@ -1,7 +1,7 @@
 ---
 name: domain-linux
 description: "Use when Rust code calls Linux itself: which crates for syscalls, D-Bus, systemd, io_uring, eBPF, sandboxing, input devices. Keywords: Linux, syscall, rustix, nix, D-Bus, zbus, systemd, journald, io_uring, epoll, inotify, netlink, eBPF, aya, Landlock, seccomp, Wayland, evdev"
-user-invocable: false
+disable-model-invocation: true
 ---
 
 # Linux

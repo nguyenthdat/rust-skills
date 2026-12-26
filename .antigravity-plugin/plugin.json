@@ -1,0 +1,13 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "rust-skills",
+  "displayName": "Rust Skills",
+  "version": "2.7.0",
+  "description": "Rust skills for Claude Code, omp and Antigravity: routing, ownership, async, design patterns, unsafe, performance and per-OS crates",
+  "author": {
+    "name": "nguyenthdat",
+    "url": "https://github.com/nguyenthdat"
+  },
+  "homepage": "https://github.com/nguyenthdat/rust-skills",
+  "repository": "https://github.com/nguyenthdat/rust-skills"
+}

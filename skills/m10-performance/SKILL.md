@@ -1,7 +1,7 @@
 ---
 name: m10-performance
 description: "CRITICAL: Use for performance optimization. Triggers: performance, optimization, benchmark, profiling, flamegraph, criterion, slow, fast, allocation, cache, SIMD, make it faster, 性能优化, 基准测试"
-user-invocable: false
+disable-model-invocation: true
 ---
 
 # Performance Optimization
@@ -151,6 +151,7 @@ To implementation (Layer 1):
 
 | When | See |
 |------|-----|
+| Build speed, dev and release profiles | [`build-profiles.md`](build-profiles.md) |
 | Reducing clones | m01-ownership |
 | Concurrency options | m07-concurrency |
 | Smart pointer choice | m02-resource |

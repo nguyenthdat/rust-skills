@@ -2,7 +2,7 @@
 name: rust-modern-features
 description: "Use when writing or reviewing Rust code to apply features stabilized up to Rust 1.101 (stable, 2026-12-24), or when asked what's new / which version a feature needs. Keywords: never type, !, Infallible, Result<T, !>, never type fallback, let chains, if let guard, cfg_select, assert_matches, trait upcasting, async closure, AsyncFn, use<..> precise capturing, naked function, inferred const _, allocator api, Box::new_in, DropGuard, strict_add, array_windows, extract_if, get_disjoint_mut, LazyLock, c-variadic, MSRV, rust-version, edition 2024, 1.86, 1.87, 1.88, 1.89, 1.90, 1.91, 1.92, 1.93, 1.94, 1.95, 1.96, 1.97, 1.98, 1.99, 1.100, 1.101, optimize attribute, SyncView, trim-paths, 新特性, 最新语法, never 类型"
 source: https://doc.rust-lang.org/stable/releases.html
-user-invocable: false
+disable-model-invocation: true
 ---
 
 # Modern Rust (stable 1.101, edition 2024)

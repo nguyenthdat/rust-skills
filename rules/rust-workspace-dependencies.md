@@ -11,6 +11,7 @@ condition:
 scope:
   - tool:edit(Cargo.toml)
   - tool:write(Cargo.toml)
+trigger: manual # Antigravity only; omp uses `condition`
 ---
 
 # Rust dependencies live in `[workspace.dependencies]`

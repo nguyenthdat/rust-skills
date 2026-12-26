@@ -1,23 +1,17 @@
 ---
 name: rust-router
 description: |-
-  CRITICAL: Use for ALL Rust questions including errors, design, and coding.
-  Triggers on: Rust, cargo, rustc, crate, Cargo.toml,
-  意图分析, 问题分析, 语义分析, analyze intent, question analysis,
-  compile error, borrow error, lifetime error, ownership error, type error, trait error,
-  value moved, cannot borrow, does not live long enough, mismatched types, not satisfied,
-  E0382, E0597, E0277, E0308, E0499, E0502, E0596,
-  async, await, Send, Sync, tokio, concurrency, error handling,
-  编译错误, compile error, 所有权, ownership, 借用, borrow, 生命周期, lifetime, 类型错误, type error,
-  异步, async, 并发, concurrency, 错误处理, error handling,
-  问题, problem, question, 怎么用, how to use, 如何, how to, 为什么, why,
-  什么是, what is, 帮我写, help me write, 实现, implement, 解释, explain
+  Read this FIRST for every Rust question or change, even a short one, before you answer from memory. It is the only
+  Rust skill in the list: the others are hidden and only this one says which to read. Covers compile errors (E0382, E0277, ...),
+  ownership, async, error handling, design patterns, performance, unsafe, crate choice, macOS, Windows, Linux, Android,
+  iOS, desktop, web, CLI, ML, embedded, "obfuscate" and "hardcore".
+  Triggers: Rust, cargo, rustc, crate, Cargo.toml, .rs, 所有权, 借用, 生命周期, 编译错误, 异步, 并发
 globs: ["**/Cargo.toml", "**/*.rs"]
 ---
 
 # Rust Question Router
 
-> **Version:** 2.6.0 | **Last Updated:** 2026-12-26 | **Rust baseline:** 1.101 stable
+> **Version:** 2.7.0 | **Last Updated:** 2026-12-26 | **Rust baseline:** 1.101 stable
 
 ## Meta-Cognition Framework
 
@@ -67,7 +61,18 @@ Layer 1: Language Mechanics (HOW)
 
 ---
 
-## INSTRUCTIONS FOR CLAUDE
+## INSTRUCTIONS
+
+### Load a Skill
+
+This router is the only skill that loads by itself. Every other skill in the tables below is manual: when a pattern
+matches, read its file before you answer, and only the ones that match.
+
+| Agent | How to read it |
+|-------|----------------|
+| Claude Code | Already in context if the prompt hook matched it. Otherwise read `${CLAUDE_SKILL_DIR}/../<skill>/SKILL.md` |
+| omp | Read `skill://<skill>` or `skill://<skill>/<file.md>` |
+| Antigravity | Read `../<skill>/SKILL.md`, next to this folder |
 
 ### Enum first
 
@@ -95,6 +100,16 @@ unsafe_code = "warn"
 [lints.clippy]
 all = { level = "warn", priority = -1 }
 pedantic = { level = "warn", priority = -1 }
+
+[profile.dev]
+debug = "line-tables-only"  # backtraces keep file and line
+
+[profile.dev.package."*"]   # dependencies: compiled once, then reused
+opt-level = 1
+debug = false
+
+[profile.release]
+codegen-units = 1           # smaller binary, slower build
 ```
 
 ---
@@ -113,6 +128,15 @@ pedantic = { level = "warn", priority = -1 }
 | Send, Sync, thread, async, channel | m07-concurrency |
 | unsafe, FFI, extern, raw pointer, transmute | **unsafe-checker** |
 | bindings to Swift/Kotlin/Java/C#/Python/WASM, boltffi, mobile SDK | **ffi-boltffi** |
+
+## Only When the User Says So
+
+| The user says | Route To |
+|---------------|----------|
+| "obfuscate", "làm rối code" | **rust-obfuscate** |
+| "hardcore", or names the machine, CPU or GPU to tune for | **rust-hardcore** (omp only) |
+
+Do not load these two for a plain release build or a plain performance question.
 
 ## Layer 2 Skills (Design Choices)
 
@@ -183,6 +207,9 @@ pedantic = { level = "warn", priority = -1 }
 | unsafe code, FFI | **unsafe-checker** | Read skill |
 | export Rust to other languages | **ffi-boltffi** | Read skill |
 | code review | **os-checker** | See `integrations/os-checker.md` |
+| build speed, `[profile.*]` | **m10-performance** (`build-profiles.md`) | Read file |
+| symbols and structure / callers / implementors | **rust-symbol-analyzer** / **rust-call-graph** / **rust-trait-explorer** | Read skill |
+| definitions and references / rename, extract / dependency tree | **rust-code-navigator** / **rust-refactor-helper** / **rust-deps-visualizer** | Read skill |
 
 ---
 

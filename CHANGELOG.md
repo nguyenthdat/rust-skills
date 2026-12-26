@@ -5,6 +5,25 @@ All notable changes to rust-skills will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.7.0] - 2026-12-26
+
+### Added
+- Default `dev` and `release` build profiles for new projects, with measurements (`m10-performance/build-profiles.md`).
+- TTSR rules for GPUI, macOS/iOS, Windows, Linux, Android, MLOps, fuzzing, Verus, design patterns and build profiles.
+- Antigravity support (`.antigravity-plugin/plugin.json`).
+- Vietnamese README.
+- GitHub releases: a push to `main` that changes `VERSION` publishes that version.
+
+### Changed
+- Only `rust-router` loads by itself. The other skills are manual and load on a matching pattern: in Claude Code through
+  the hook and `hooks/skill-routes.tsv`, in omp through the router and the TTSR rules.
+- Shorter READMEs. Repository links and the plugin author now point to this repository.
+
+### Removed
+- Codex and OpenCode support.
+
+---
+
 ## [2.6.0] - 2026-12-26
 
 ### Added

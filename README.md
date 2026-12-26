@@ -1,335 +1,76 @@
 # Rust Skills
 
-[中文](./README-zh.md) | [日本語](./README-ja.md)
+[Tiếng Việt](./README-vi.md) | [中文](./README-zh.md) | [日本語](./README-ja.md)
 
-> AI-powered Rust development assistant with meta-cognition framework
+[![Version](https://img.shields.io/badge/version-2.7.0-green.svg)](https://github.com/nguyenthdat/rust-skills/releases)
 
-[![Version](https://img.shields.io/badge/version-2.6.0-green.svg)](https://github.com/actionbook/rust-skills/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugin-blue)](https://github.com/anthropics/claude-code)
+Rust skills for **Claude Code**, **[omp](https://github.com/can1357/oh-my-pi)** and **Antigravity**. They make an agent look for the
+design cause of a problem, not only the fix that compiles, and use current Rust (1.101) and current crates.
 
-## What is Rust Skills?
+## Install
 
-**Rust Skills** is a Claude Code plugin that transforms how AI assists with Rust development. Instead of giving surface-level answers, it traces through cognitive layers to provide **domain-correct architectural solutions**.
+**Claude Code**
 
-### The Problem
-
-Traditional AI assistance for Rust:
 ```
-User: "My trading system reports E0382"
-AI: "Use .clone()"  ← Surface fix, ignores domain constraints
-```
-
-### The Solution
-
-Rust Skills with meta-cognition:
-```
-User: "My trading system reports E0382"
-
-AI (with Rust Skills):
-├── Layer 1: E0382 = ownership error → Why is this data needed?
-│       ↑
-├── Layer 3: Trade records are immutable audit data → Should share, not copy
-│       ↓
-├── Layer 2: Use Arc<TradeRecord> as shared immutable value
-│       ↓
-└── Recommendation: Redesign as Arc<T>, not clone()
-```
-
-## Features
-
-- **Meta-Cognition Framework**: Three-layer cognitive model (Domain → Design → Mechanics)
-- **Real-time Information**: Fetch latest Rust versions and crate info via background agents
-- **Dynamic Skills**: Auto-generate skills from your Cargo.toml dependencies
-- **Domain Extensions**: FinTech, ML, Cloud-Native, IoT, Embedded, Web, CLI support
-- **Coding Guidelines**: Complete Rust coding conventions and best practices
-
-## Installation
-
-Rust Skills supports two installation modes:
-
-- **Plugin Mode** (Claude Code): Full features including hooks, agents, and auto meta-cognition
-- **Skills-only Mode**: Works with any coding agent that supports skills (Claude Code, Vercel AI, etc.)
-
----
-
-### Skills-only Install (Recommended)
-
-The simplest way to get started. Works with **any coding agent** that supports skills, including Claude Code, [Vercel's `add-skills`](https://github.com/nicepkg/add-skills), and others.
-
-Skills now include **inline fallback logic** — when agent files are not available, skills execute directly using built-in tools (WebFetch, curl).
-
-#### Option A: NPX (Easiest)
-
-```bash
-npx skills add actionbook/rust-skills
-```
-
-#### Option B: CoWork CLI
-
-Install via [CoWork](https://crates.io/crates/cowork), a Rust-based skills management tool:
-
-```bash
-# Install CoWork
-cargo install cowork
-
-# Method 1: Direct install
-cowork install actionbook/rust-skills
-
-# Method 2: Config-based install (recommended for teams)
-cowork config init                    # Create .cowork/Skills.toml
-# Edit Skills.toml to add rust-skills (see below)
-cowork config install                 # Install all configured skills
-```
-
-**Skills.toml configuration:**
-
-```toml
-[project]
-name = "my-rust-project"
-
-[skills.install]
-rust-skills = "actionbook/rust-skills"
-
-[security]
-trusted_authors = ["ZhangHanDong"]
-```
-
-> CoWork (`co` for short) provides version management, dependency resolution, lock files, and security auditing. See [CoWork documentation](https://crates.io/crates/cowork) for more details.
-
-#### Option C: Manual Copy
-
-```bash
-git clone https://github.com/actionbook/rust-skills.git
-cp -r rust-skills/skills/* ~/.claude/skills/
-```
-
-> **Note**: Skills-only mode does not include hooks, so meta-cognition won't trigger automatically. You can manually call `/rust-router` or specific skills. Background agents fall back to inline execution automatically.
-
----
-
-### Claude Code Plugin Install (Full Features)
-
-For **Claude Code users** who want the complete experience with hooks, background agents, and auto meta-cognition triggering.
-
-#### Option A: Marketplace
-
-```bash
-# Step 1: Add the marketplace
-/plugin marketplace add actionbook/rust-skills
-
-# Step 2: Install the plugin
+/plugin marketplace add nguyenthdat/rust-skills
 /plugin install rust-skills@rust-skills
 ```
 
-> **Note**: Step 1 only adds the marketplace (plugin source). Step 2 actually installs the rust-skills plugin with all features enabled.
-
-#### Option B: Full Plugin (Local)
+**omp**
 
 ```bash
-# Clone the repository
-git clone https://github.com/actionbook/rust-skills.git
-
-# Launch with plugin directory
-claude --plugin-dir /path/to/rust-skills
+omp plugin marketplace add nguyenthdat/rust-skills
+omp plugin install rust-skills@rust-skills
 ```
 
----
-
-### Feature Comparison
-
-| Feature | Plugin (Marketplace) | Plugin (Local) | Skills-only (NPX/CoWork/Manual) |
-|---------|---------------------|----------------|--------------------------------|
-| All 47 Skills | ✅ | ✅ | ✅ |
-| Auto meta-cognition trigger | ✅ | ✅ | ❌ (manual invoke) |
-| Hook-based routing | ✅ | ✅ | ❌ |
-| Background agents | ✅ | ✅ | ✅ (inline fallback) |
-| Easy updates | ✅ | ❌ | ✅ (NPX/CoWork) |
-| Works with other agents | ❌ | ❌ | ✅ |
-
-### Other Platforms
-
-- **OpenCode**: See [.opencode/INSTALL.md](.opencode/INSTALL.md)
-- **Codex**: See [.codex/INSTALL.md](.codex/INSTALL.md)
-
-## TTSR Rules (oh-my-pi)
-
-`rules/*.md` are [oh-my-pi](https://github.com/can1357/oh-my-pi) Time-Traveling Stream Rules, loaded automatically
-when this repo is installed as an omp plugin. They watch Rust edits (`*.rs`, `Cargo.toml`) and inject a reminder when
-code drifts from the skills: Google Rust Style Guide (`rust-imports`, `rust-naming`, `rust-unwrap`, …), Rust 1.101
-idioms (`rust-never-type`, `rust-modern-std`), enums over strings (`rust-enum-over-strings`), BoltFFI (`rust-ffi-boltffi`, `rust-ffi-boltffi-route`) and the
-serialization priority Cap'n Proto → Protobuf → JSON (`rust-serialization-priority`), and workspace-managed
-dependencies, internal path crates included (`rust-workspace-dependencies`). Test one with
-`omp ttsr test --rule rules/<name>.md --path src/lib.rs '<snippet>'`.
-
-## omp-only Skill: `rust-hardcore`
-
-Unsafe, SIMD and assembly tuned to one machine. It loads only when you say "hardcore" or name the hardware ("optimize for
-this CPU"). It lives in `omp-skills/` and is listed only in `.omp-plugin/marketplace.json`, so Claude Code does not see it.
-
-## Meta-Cognition Framework
-
-### Core Concept
-
-**Don't answer directly. Trace through cognitive layers first.**
-
-```
-Layer 3: Domain Constraints (WHY)
-├── Domain rules determine design choices
-└── Example: Financial systems require immutable, auditable data
-
-Layer 2: Design Choices (WHAT)
-├── Design patterns and architectural decisions
-└── Example: Use Arc<T> for shared immutable data
-
-Layer 1: Language Mechanics (HOW)
-├── Rust language features and compiler rules
-└── Example: E0382 is a symptom of ownership design issues
-```
-
-### Routing Rules
-
-| User Signal | Entry Layer | Trace Direction | Primary Skill |
-|-------------|-------------|-----------------|---------------|
-| E0xxx errors | Layer 1 | Trace UP ↑ | m01-m07 |
-| "How to design..." | Layer 2 | Bidirectional | m09-m15 |
-| "[Domain] app development" | Layer 3 | Trace DOWN ↓ | domain-* |
-| Performance issues | Layer 1→2 | Up then Down | m10-performance |
-
-## Skills Overview
-
-### Core Skills
-- `rust-router` - Master router for all Rust questions (invoked first)
-- `rust-learner` - Fetch latest Rust/crate version info
-- `coding-guidelines` - Coding conventions lookup
-
-### Layer 1: Language Mechanics (m01-m07)
-
-| Skill | Core Question | Triggers |
-|-------|---------------|----------|
-| m01-ownership | Who should own this data? | E0382, E0597, move, borrow |
-| m02-resource | What ownership pattern fits? | Box, Rc, Arc, RefCell |
-| m03-mutability | Why does this data need to change? | mut, Cell, E0596, E0499 |
-| m04-zero-cost | Compile-time or runtime polymorphism? | generic, trait, E0277 |
-| m05-type-driven | How can types prevent invalid states? | newtype, PhantomData |
-| m06-error-handling | Expected failure or bug? | Result, Error, panic, ? |
-| m07-concurrency | CPU-bound or I/O-bound? | async, Send, Sync, thread |
-
-### Layer 2: Design Choices (m09-m15)
-
-| Skill | Core Question | Triggers |
-|-------|---------------|----------|
-| m09-domain | What role does this concept play? | DDD, entity, value object |
-| m10-performance | Where's the bottleneck? | benchmark, profiling |
-| m11-ecosystem | Which crate fits this task? | crate selection, dependencies |
-| m12-lifecycle | When to create, use, cleanup? | RAII, Drop, lazy init |
-| m13-domain-error | Who handles this error? | retry, circuit breaker |
-| m14-mental-model | How to think about this correctly? | learning Rust, why |
-| m15-anti-pattern | Does this pattern hide design issues? | code smell, common mistakes |
-| rust-design-patterns | Which pattern solves this problem in Rust? | design pattern, state machine, builder |
-| rust-verify | What should be proved, and what tested? | Verus, proof, glue tests |
-| rust-obfuscate | How to make this binary harder to reverse? | only the word "obfuscate" |
-
-### Layer 3: Domain Constraints (domain-*)
-
-| Skill | Domain | Core Constraints |
-|-------|--------|------------------|
-| domain-fintech | FinTech | Audit trail, precision, consistency |
-| domain-ml | Machine Learning | Memory efficiency, GPU acceleration |
-| domain-desktop | Desktop Apps | GPUI Kit |
-| domain-macos | macOS | `objc2` family, main thread, signing |
-| domain-windows | Windows | windows-rs crates, UTF-16, handles |
-| domain-linux | Linux | `rustix`, `zbus`, kernel differences |
-| domain-android | Android | `cargo-ndk`, `jni`, 16 KB pages |
-| domain-ios | iOS | XCFramework, `objc2-ui-kit`, main thread |
-| domain-cloud-native | Cloud Native | 12-Factor, observability, graceful shutdown |
-| domain-iot | IoT | Offline-first, power management, security |
-| domain-web | Web Services | Stateless, latency SLA, concurrency |
-| domain-cli | CLI | UX, config precedence, exit codes |
-| domain-embedded | Embedded | No heap, no_std, real-time |
-
-## Commands
-
-| Command | Description |
-|---------|-------------|
-| `/rust-features [version]` | Get Rust version features |
-| `/crate-info <crate>` | Get crate information |
-| `/docs <crate> [item]` | Get API documentation |
-| `/sync-crate-skills` | Sync skills from Cargo.toml dependencies |
-| `/update-crate-skill <crate>` | Update specific crate skill |
-| `/clean-crate-skills` | Clean local crate skills |
-
-## Dynamic Skills
-
-Generate skills on-demand from your project dependencies:
+**Antigravity**
 
 ```bash
-# Enter your Rust project
-cd my-rust-project
-
-# Sync all dependencies
-/sync-crate-skills
-
-# Skills are created at ~/.claude/skills/{crate}/
+agy plugin install https://github.com/nguyenthdat/rust-skills
 ```
-
-### Features
-- **On-demand generation**: Created from Cargo.toml dependencies
-- **Local storage**: `~/.claude/skills/`
-- **Version tracking**: Each skill records crate version
-- **Workspace support**: Parses all workspace members
 
 ## How It Works
 
+Only `rust-router` loads by itself. Every other skill is manual and is read when a pattern matches:
+
+| Agent | What matches the pattern |
+|-------|--------------------------|
+| Claude Code | A hook compares your prompt with [`hooks/skill-routes.tsv`](hooks/skill-routes.tsv) |
+| omp | The router, plus the TTSR rules in [`rules/`](rules), which watch Rust edits and are installed with the plugin |
+| Antigravity | The agent, from the skill descriptions (it has no manual mode for skills) |
+
+You can also call a skill by name: `/rust-skills:m07-concurrency` in Claude Code, `/skill:m07-concurrency` in omp.
+
+## Skills
+
+| Group | Skills |
+|-------|--------|
+| Start here | `rust-router`, `rust-learner` (versions, releases), `rust-modern-features`, `coding-guidelines` |
+| Language | `m01-ownership`, `m02-resource`, `m03-mutability`, `m04-zero-cost`, `m05-type-driven`, `m06-error-handling`, `m07-concurrency` |
+| Design | `rust-design-patterns`, `m09-domain`, `m10-performance`, `m11-ecosystem`, `m12-lifecycle`, `m13-domain-error`, `m14-mental-model`, `m15-anti-pattern` |
+| Safety | `unsafe-checker` (audit, fuzzing), `rust-verify` (Verus) |
+| Operating systems | `domain-macos`, `domain-windows`, `domain-linux`, `domain-android`, `domain-ios` |
+| Domains | `domain-desktop`, `domain-web`, `domain-cli`, `domain-cloud-native`, `domain-ml`, `domain-embedded`, `domain-iot`, `domain-fintech` |
+| Bindings | `ffi-boltffi` (Swift, Kotlin, Java, C#, Python, WASM) |
+| Code navigation | `rust-code-navigator`, `rust-call-graph`, `rust-symbol-analyzer`, `rust-trait-explorer`, `rust-refactor-helper`, `rust-deps-visualizer` |
+| Only when you say the word | `rust-obfuscate` ("obfuscate"), `rust-hardcore` ("hardcore" or a named machine, omp only) |
+
+Commands are in [`commands/`](commands), for example `/crate-info`, `/rust-review` and `/sync-crate-skills`.
+
+## Development
+
+```bash
+tests/validation/check-versions.sh        # versions agree
+tests/validation/validate-skills.sh       # structure
+python3 tests/hook-matcher-test.py        # Claude Code hook
+python3 tests/ttsr-rules-test.py          # TTSR rules, needs omp
+python3 tests/validation/check-examples.py  # examples compile
 ```
-User Question
-     │
-     ▼
-┌─────────────────────────────────────────┐
-│           Hook Layer                     │
-│  400+ keywords trigger meta-cognition    │
-└─────────────────────────────────────────┘
-     │
-     ▼
-┌─────────────────────────────────────────┐
-│           rust-router                    │
-│  Identify entry layer + domain           │
-│  Decision: dual-skill loading            │
-└─────────────────────────────────────────┘
-     │
-     ├──────────────┬──────────────┐
-     ▼              ▼              ▼
-┌──────────┐  ┌──────────┐  ┌──────────┐
-│ Layer 1  │  │ Layer 2  │  │ Layer 3  │
-│ m01-m07  │  │ m09-m15  │  │ domain-* │
-└──────────┘  └──────────┘  └──────────┘
-     │
-     ▼
-Domain-correct architectural solution
-```
 
-## Documentation
+A push to `main` that changes `VERSION` publishes a GitHub release with that version's section of the
+[changelog](CHANGELOG.md).
 
-- [Architecture (中文)](./docs/architecture-zh.md)
-- [Functional Overview (中文)](./docs/functional-overview-zh.md)
-- [Hook Mechanism (中文)](./docs/hook-mechanism-zh.md)
-- [Prompt Engineering (中文)](./docs/prompt-engineering-zh.md)
-- [Meta-Cognition Example: E0382](./docs/meta-cognition-example-e0382.md)
+## Credits
 
-## Contributing
-
-Contributions are welcome! Please read our contributing guidelines before submitting PRs.
-
-## Acknowledgments
-
-- [@pinghe](https://github.com/pinghe) - `context: fork` support suggestion ([#4](https://github.com/actionbook/rust-skills/issues/4))
-- [@DoiiarX](https://github.com/DoiiarX) - OpenCode installation fix ([#6](https://github.com/actionbook/rust-skills/issues/6))
-
-## License
-
-MIT License - see [LICENSE](LICENSE) for details.
-
-## Links
-
-- **GitHub**: https://github.com/actionbook/rust-skills
-- **Issues**: https://github.com/actionbook/rust-skills/issues
+Based on [actionbook/rust-skills](https://github.com/actionbook/rust-skills) by ZhangHanDong and contributors, who
+declared it MIT licensed. This repository is developed separately.

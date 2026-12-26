@@ -1,0 +1,42 @@
+# skill<TAB>extended regex, matched case-insensitively against the prompt. The first three matches are used.
+rust-obfuscate	obfuscat|làm rối (code|mã)
+m01-ownership	e0382|e0597|e050[567]|e0515|e0716|e0106|ownership|lifetime|borrow check|所有权|借用|生命周期
+m03-mutability	e0596|e0499|e0502|interior mutab|refcell
+m02-resource	\b(box|rc|arc)<|smart pointer|智能指针
+m04-zero-cost	e0277|e0308|e0599|e0038|\bgenerics?\b|monomorph|\bdyn\b|trait bound
+rust-modern-features	never type|let chains?|cfg_select|msrv|new (std|language) (api|feature)
+rust-learner	latest (rust|version)|rust version|crate version|what'?s new|phiên bản|最新
+rust-design-patterns	design pattern|state machine|\bbuilder\b|strategy pattern|\bactors?\b|设计模式
+m05-type-driven	newtype|type ?state|phantomdata|enum (vs|or|instead)|strings? (to|into) enum
+rust-verify	\bverus\b|\bproofs?\b|\bprove\b|formal verif|what to test
+unsafe-checker	\bunsafe\b|raw pointer|transmute|\bmiri\b|fuzz|proptest
+ffi-boltffi	boltffi|bindings?\b|\bffi\b|uniffi|xcframework
+domain-desktop	desktop (app|gui)|\bgui\b|gpui|native window
+domain-macos	\bmac ?os\b|appkit|objc2|keychain|launch(d|agent)
+domain-windows	\bwindows\b|win32|winapi|\bwinrt\b|registry key
+domain-linux	\blinux\b|systemd|d-?bus|io_uring|\bebpf\b|landlock|seccomp|wayland
+domain-android	android|\bjni\b|\bndk\b|logcat
+domain-ios	\bios\b|iphone|ipad|uikit|swiftui
+domain-ml	machine learning|mlops|tensor|inference|\bonnx\b|机器学习
+domain-web	\baxum\b|actix|web (server|api|service)|\brest api\b|http (server|handler)
+domain-cli	\bcli\b|command.?line|\bclap\b|命令行
+domain-cloud-native	kubernetes|\bk8s\b|\bgrpc\b|microservice|微服务
+domain-embedded	no_std|embedded|microcontroller|\bmcu\b|firmware|嵌入式
+domain-iot	\biot\b|\bmqtt\b|物联网
+domain-fintech	fintech|trading|payment|decimal|金融|交易|支付
+m07-concurrency	\basync\b|\bawait\b|\btokio\b|concurren|deadlock|\bsend\b.*\bsync\b|并发|异步
+m13-domain-error	retry|circuit breaker|recovery strategy
+m06-error-handling	error handling|anyhow|thiserror|\bpanics?\b|unwrap|错误处理|xử lý lỗi
+m10-performance	performance|benchmark|profiling|\bslow\b|optimi[sz]|tối ưu|性能
+m11-ecosystem	which crate|crate nào|dependency|serializ|protobuf|cap'?n ?proto
+m12-lifecycle	\braii\b|\bdrop\b|connection pool|lazy init
+m09-domain	domain model|\bddd\b|aggregate|value object
+m15-anti-pattern	anti-?pattern|code smell|code review
+m14-mental-model	mental model|learning rust|học rust|学习
+coding-guidelines	code style|naming|clippy|rustfmt|coding guideline|代码规范
+rust-call-graph	call graph|who calls|调用图
+rust-symbol-analyzer	project structure|list (all )?(structs|traits|functions)
+rust-trait-explorer	trait impl|who implements|implementors
+rust-refactor-helper	refactor|rename (symbol|function|struct)|重构
+rust-deps-visualizer	dependency (graph|tree)|依赖图
+rust-code-navigator	go to definition|find references|where is .* defined

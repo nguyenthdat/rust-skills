@@ -15,6 +15,7 @@ condition:
 scope:
   - tool:edit(*.rs)
   - tool:write(*.rs)
+trigger: manual # Antigravity only; omp uses `condition`
 ---
 
 # Rust: the never type `!` (stable since 1.100)

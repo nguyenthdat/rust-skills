@@ -1,6 +1,7 @@
 ---
 name: rust-obfuscate
 description: "Obfuscate a Rust binary so it is harder to reverse engineer. Load ONLY when the user says the word \"obfuscate\" (or \"obfuscation\", \"làm rối code\"). Do NOT load for a plain release build, binary size, security or licensing request."
+disable-model-invocation: true
 ---
 
 # Obfuscate Rust Code

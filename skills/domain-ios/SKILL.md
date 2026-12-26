@@ -1,7 +1,7 @@
 ---
 name: domain-ios
 description: "Use when Rust runs on iOS or iPadOS: which crates for UIKit, Keychain, logging, Swift bindings, and how to build. Keywords: iOS, iPhone, iPad, UIKit, SwiftUI, Swift, XCFramework, objc2-ui-kit, Xcode, App Store"
-user-invocable: false
+disable-model-invocation: true
 ---
 
 # iOS

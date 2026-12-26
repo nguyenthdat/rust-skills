@@ -1,7 +1,7 @@
 ---
 name: m11-ecosystem
 description: "Use when integrating crates or ecosystem questions. Keywords: E0425, E0433, E0603, crate, cargo, dependency, feature flag, workspace, which crate to use, using external C libraries, creating Python extensions, PyO3, wasm, WebAssembly, bindgen, cbindgen, napi-rs, boltffi, uniffi, bindings, Swift, Kotlin, serialization format, Cap'n Proto, capnp, protobuf, prost, JSON, cannot find, private, crate recommendation, best crate for, Cargo.toml, features, crate 推荐, 依赖管理, 特性标志, 工作空间, Python 绑定"
-user-invocable: false
+disable-model-invocation: true
 ---
 
 ## Current Dependencies (Auto-Injected)

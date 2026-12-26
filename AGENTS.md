@@ -1,6 +1,6 @@
 # Rust Skills - Agent Instructions
 
-> For OpenAI Codex and compatible agents
+> For Antigravity and other agents that read `AGENTS.md`
 
 ## Default Project Settings
 
@@ -17,6 +17,16 @@ unsafe_code = "warn"
 [lints.clippy]
 all = { level = "warn", priority = -1 }
 pedantic = { level = "warn", priority = -1 }
+
+[profile.dev]
+debug = "line-tables-only"  # backtraces keep file and line
+
+[profile.dev.package."*"]   # dependencies: compiled once, then reused
+opt-level = 1
+debug = false
+
+[profile.release]
+codegen-units = 1           # smaller binary, slower build
 ```
 
 ## Core Capabilities

@@ -1,7 +1,7 @@
 ---
 name: rust-verify
 description: "Use when proving Rust code correct or deciding between proofs and tests. Keywords: Verus, formal verification, proof, requires, ensures, invariant, vstd, cargo verus, unit test vs proof, 形式化验证, chứng minh code"
-user-invocable: false
+disable-model-invocation: true
 ---
 
 # Verify: Prove the Core, Test the Glue

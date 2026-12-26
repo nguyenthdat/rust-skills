@@ -1,7 +1,7 @@
 ---
 name: domain-android
 description: "Use when Rust runs on Android: which crates for JNI, NDK, activity, logcat, keystore, and how to build. Keywords: Android, NDK, JNI, cargo-ndk, android-activity, logcat, jniLibs, Kotlin, Gradle, 16 KB page"
-user-invocable: false
+disable-model-invocation: true
 ---
 
 # Android

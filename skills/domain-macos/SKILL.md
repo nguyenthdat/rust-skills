@@ -1,7 +1,7 @@
 ---
 name: domain-macos
 description: "Use when Rust code calls macOS itself: which crates for AppKit, Keychain, launchd, login items, Endpoint Security. Keywords: macOS, Mac, AppKit, Cocoa, objc2, Keychain, LaunchAgent, Touch ID, notarization"
-user-invocable: false
+disable-model-invocation: true
 ---
 
 # macOS

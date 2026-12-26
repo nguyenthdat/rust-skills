@@ -324,17 +324,9 @@ async fn good(file: File) {
 
 ### Cargo.toml Settings
 
+Default `dev` and `release` profiles, with measurements: [`build-profiles.md`](../build-profiles.md).
+
 ```toml
-[profile.release]
-lto = true           # Link-time optimization
-codegen-units = 1    # Single codegen unit (slower compile, faster code)
-panic = "abort"      # Smaller binary, no unwinding
-strip = true         # Strip symbols
-
-[profile.release-fast]
-inherits = "release"
-opt-level = 3        # Maximum optimization
-
 [profile.release-small]
 inherits = "release"
 opt-level = "s"      # Optimize for size

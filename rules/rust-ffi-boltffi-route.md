@@ -12,6 +12,7 @@ condition:
 scope: [text, thinking]
 agents: [main, task, planner]
 interruptMode: prose-only
+trigger: manual # Antigravity only; omp uses `condition`
 ---
 
 # Rust bindings: plan with BoltFFI

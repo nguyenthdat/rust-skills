@@ -163,7 +163,7 @@ unsafe { slice.get_unchecked(index) }
 
 ```bash
 # 克隆仓库
-git clone https://github.com/actionbook/rust-skills.git
+git clone https://github.com/nguyenthdat/rust-skills.git
 
 # 以插件模式启动 Claude Code
 claude --plugin-dir /path/to/rust-skills
@@ -249,7 +249,7 @@ Rust Skills 是一个开源项目，致力于从根本上改善 AI 编写 Rust �
 - **文档完善**：改进说明、补充示例
 - **经验分享**：在社区传播你的使用心得
 
-**项目地址**：[https://github.com/actionbook/rust-skills](https://github.com/actionbook/rust-skills)
+**项目地址**：[https://github.com/nguyenthdat/rust-skills](https://github.com/nguyenthdat/rust-skills)
 
 ---
 

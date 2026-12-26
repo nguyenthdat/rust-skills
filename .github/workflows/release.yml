@@ -1,0 +1,35 @@
+name: Release
+
+# A push to main that changes VERSION publishes v<VERSION> with its CHANGELOG section.
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check
+        run: |
+          tests/validation/check-versions.sh
+          tests/validation/validate-skills.sh
+          python3 tests/hook-matcher-test.py
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(<VERSION)
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is already released"
+            exit 0
+          fi
+          awk -v v="$version" '/^## \[/ {on = index($0, "[" v "]")} on && !/^## \[/ && !/^---$/' CHANGELOG.md >notes.md
+          gh release create "v$version" --target "$GITHUB_SHA" --title "v$version" --notes-file notes.md

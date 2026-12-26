@@ -17,6 +17,7 @@ condition:
 scope:
   - tool:edit(*.rs)
   - tool:write(*.rs)
+trigger: manual # Antigravity only; omp uses `condition`
 ---
 
 # Rust: use the std/language feature (stable up to 1.101)

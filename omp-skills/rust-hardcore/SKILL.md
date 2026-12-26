@@ -1,6 +1,7 @@
 ---
 name: rust-hardcore
 description: "Rust tuned to the limit of one machine with unsafe, SIMD and assembly. Load ONLY when the user says the word \"hardcore\", or asks to optimize for a specific machine, CPU or GPU (\"optimize for this CPU\", \"tối ưu theo máy này / CPU này / GPU này\"). Do NOT load for a plain performance, speed, SIMD or unsafe request that names no hardware."
+disable-model-invocation: true
 ---
 
 # Hardcore Performance

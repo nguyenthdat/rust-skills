@@ -1,10 +1,10 @@
 ---
 name: core-dynamic-skills
 description: "Internal command support for dynamic Rust crate skill management. Use only when explicitly invoked by /sync-crate-skills, /clean-crate-skills, or /update-crate-skill."
-disable-model-invocation: true
 argument-hint: "[--force] | <crate_name>"
 context: fork
 agent: general-purpose
+disable-model-invocation: true
 ---
 
 # Dynamic Skills Manager

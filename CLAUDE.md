@@ -85,9 +85,20 @@ unsafe_code = "warn"
 [lints.clippy]
 all = { level = "warn", priority = -1 }
 pedantic = { level = "warn", priority = -1 }
+
+[profile.dev]
+debug = "line-tables-only"  # backtraces keep file and line
+
+[profile.dev.package."*"]   # dependencies: compiled once, then reused
+opt-level = 1
+debug = false
+
+[profile.release]
+codegen-units = 1           # smaller binary, slower build
 ```
 
 - In an existing project, keep its `edition` and `rust-version`, and use only features that version has.
+- Profiles: measurements and other options are in `m10-performance/build-profiles.md`.
 - Code style follows `coding-guidelines`, including the Google Rust Style Guide (`google-style.md`).
 - Rust → other languages (Swift/Kotlin/Java/C#/Python/WASM): **BoltFFI**, see `ffi-boltffi`.
 - Serialization priority: **Cap'n Proto → Protobuf → JSON**, see `m11-ecosystem/serialization.md`.

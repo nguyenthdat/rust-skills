@@ -2,7 +2,7 @@
 name: rust-design-patterns
 description: "Use when choosing how to structure Rust code or applying a design pattern. Keywords: design pattern, architecture, state machine, typestate, builder, strategy, command, visitor, observer, factory, singleton, dependency injection, actor, RAII guard, newtype, parse don't validate, sealed trait, extension trait, functional core, enum dispatch, GoF, 设计模式, 状态机, 策略模式, 建造者模式, 架构"
 source: https://rust-unofficial.github.io/patterns/ + https://rust-lang.github.io/api-guidelines/
-user-invocable: false
+disable-model-invocation: true
 ---
 
 # Rust Design Patterns

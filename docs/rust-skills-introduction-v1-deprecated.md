@@ -220,7 +220,7 @@ Actionbook 目前支持 Rust 生态的关键网站：
 
 ```bash
 # 克隆仓库
-git clone https://github.com/actionbook/rust-skills.git
+git clone https://github.com/nguyenthdat/rust-skills.git
 
 # 使用插件启动 Claude Code
 claude --plugin-dir /path/to/rust-skills
@@ -327,7 +327,7 @@ Rust Skills 是一个开源项目，旨在让 AI 更好地理解和编写 Rust �
 - **完善文档**：改进使用说明和示例
 - **分享经验**：在社区分享你的使用体验
 
-**仓库地址**：[https://github.com/actionbook/rust-skills](https://github.com/actionbook/rust-skills)
+**仓库地址**：[https://github.com/nguyenthdat/rust-skills](https://github.com/nguyenthdat/rust-skills)
 
 让我们一起，让 AI 写 Rust 更加精准！
 

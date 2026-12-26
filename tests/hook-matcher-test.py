@@ -5,6 +5,7 @@ Run: python3 tests/hook-matcher-test.py   (needs jq)
 """
 
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -33,6 +34,24 @@ def speaks(prompt: str, cwd: str) -> bool:
     return bool(run.stdout)
 
 
+# Prompt → skills whose text the hook must put in context, in order.
+ROUTES = [
+    ("rust E0382 in my axum handler", ["m01-ownership", "domain-web"]),
+    ("obfuscate my rust crate", ["rust-obfuscate"]),
+    ("small release build for my rust app", []),
+    ("rust app reads the registry key on Windows", ["domain-windows"]),
+    ("tokio deadlock", ["m07-concurrency"]),
+    ("hardcore rust", []),
+]
+
+
+def routed(prompt: str, transcript: str = "") -> list[str]:
+    data = json.dumps({"prompt": prompt, "cwd": "/", "transcript_path": transcript})
+    run = subprocess.run(["bash", HOOK], input=data, capture_output=True, text=True, check=True)
+    assert len(run.stdout) < 10_000, f"{prompt!r}: Claude Code cuts longer hook output"
+    return re.findall(r"^\[rust-skill ([a-z0-9-]+)\]", run.stdout, re.M)
+
+
 failed = 0
 with tempfile.TemporaryDirectory() as plain, tempfile.TemporaryDirectory() as project:
     (Path(project) / "Cargo.toml").touch()
@@ -40,6 +59,26 @@ with tempfile.TemporaryDirectory() as plain, tempfile.TemporaryDirectory() as pr
         ok = speaks(prompt, cwd) == expected
         failed += not ok
         print(f"{'PASS' if ok else 'FAIL'}: {prompt!r} expected={expected}")
+
+for prompt, expected in ROUTES:
+    ok = routed(prompt) == expected
+    failed += not ok
+    print(f"{'PASS' if ok else 'FAIL'}: {prompt!r} routes to {expected}")
+
+with tempfile.NamedTemporaryFile("w", suffix=".jsonl") as transcript:
+    print("[rust-skill m07-concurrency]", file=transcript, flush=True)
+    seen = routed("tokio deadlock", transcript.name)
+    print('{"subtype":"compact_boundary"}', file=transcript, flush=True)
+    compacted = routed("tokio deadlock", transcript.name)
+    ok = (seen, compacted) == ([], ["m07-concurrency"])
+    failed += not ok
+    print(f"{'PASS' if ok else 'FAIL'}: a skill is added once, and again after compaction")
+
+for line in (Path(HOOK).parents[2] / "hooks/skill-routes.tsv").read_text().splitlines()[1:]:
+    skill = line.split("\t")[0]
+    if not (Path(HOOK).parents[2] / f"skills/{skill}/SKILL.md").is_file():
+        failed += 1
+        print(f"FAIL: route to missing skill {skill}")
 
 print(f"{failed} failed")
 sys.exit(1 if failed else 0)

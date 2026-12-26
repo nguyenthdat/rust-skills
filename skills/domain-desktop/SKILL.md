@@ -1,7 +1,7 @@
 ---
 name: domain-desktop
 description: "Use when building desktop GUI apps in Rust. Keywords: desktop app, GUI, native window, GPUI, gpui-kit, gpui-component, 桌面应用, ứng dụng desktop"
-user-invocable: false
+disable-model-invocation: true
 ---
 
 # Desktop Domain

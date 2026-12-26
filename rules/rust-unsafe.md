@@ -9,6 +9,7 @@ condition:
 scope:
   - tool:edit(*.rs)
   - tool:write(*.rs)
+trigger: manual # Antigravity only; omp uses `condition`
 ---
 
 # Rust: unsafe code (Google Rust Style Guide)
@@ -20,5 +21,7 @@ You added unsafe code without a `SAFETY:` comment or a `# Safety` section.
 - **Document caller obligations** for every `unsafe fn` and `unsafe trait` under `/// # Safety`.
 - **Record the justification** (why safe code will not do, and the benchmarks if the reason is performance) once per block, file, or build target, whichever fits.
 - **Wrap unsafe code in a small safe abstraction** kept apart from business logic, ideally in its own crate with few dependencies beyond std.
+
+When to allow `unsafe` and how to audit it: `skill://unsafe-checker/fuzzing-and-audit.md`.
 
 If the `SAFETY:` comment or `# Safety` section already exists just outside the lines you edited, move on.

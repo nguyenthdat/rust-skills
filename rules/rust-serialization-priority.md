@@ -16,6 +16,7 @@ scope:
   - tool:write(*.rs)
   - tool:edit(Cargo.toml)
   - tool:write(Cargo.toml)
+trigger: manual # Antigravity only; omp uses `condition`
 ---
 
 # Rust serialization: Cap'n Proto → Protobuf → JSON

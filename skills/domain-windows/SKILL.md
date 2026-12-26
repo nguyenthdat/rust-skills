@@ -1,7 +1,7 @@
 ---
 name: domain-windows
 description: "Use when Rust code calls Windows itself: which crates for Win32, COM, WinRT, registry, services, ETW, drivers. Keywords: Windows, Win32, WinAPI, COM, WinRT, registry, Windows service, ETW, WMI, WDK, MSVC"
-user-invocable: false
+disable-model-invocation: true
 ---
 
 # Windows

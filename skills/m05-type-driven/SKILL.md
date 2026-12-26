@@ -1,7 +1,7 @@
 ---
 name: m05-type-driven
 description: "CRITICAL: Use for type-driven design. Triggers: enum vs string, stringly typed, status/kind/mode field, closed set of values, type state, PhantomData, newtype, marker trait, builder pattern, make invalid states unrepresentable, compile-time validation, sealed trait, ZST, 类型状态, 新类型模式, 类型驱动设计"
-user-invocable: false
+disable-model-invocation: true
 ---
 
 # Type-Driven Design

@@ -2,7 +2,7 @@
 name: ffi-boltffi
 description: "Use when exposing Rust to other languages (bindings/FFI/SDK). Default tool: BoltFFI. Keywords: boltffi, bindings, FFI, export to Swift, Kotlin, Java, Android, iOS, XCFramework, JNI, C#, .NET, NuGet, Python wheel, WASM, TypeScript, npm, Dart, Ruby, C header, mobile SDK, cross-platform library, uniffi alternative, wasm-bindgen alternative, #[export], #[data], #[error], boltffi.toml, 多语言绑定, 移动端 SDK, 跨语言调用"
 source: https://github.com/boltffi/boltffi
-user-invocable: false
+disable-model-invocation: true
 ---
 
 # Rust → Foreign Language Bindings with BoltFFI

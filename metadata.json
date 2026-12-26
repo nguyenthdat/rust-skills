@@ -1,10 +1,10 @@
 {
   "name": "rust-skills",
-  "version": "2.6.0",
-  "description": "Comprehensive Rust learning and development skills for Claude",
-  "author": "ZhangHanDong",
+  "version": "2.7.0",
+  "description": "Comprehensive Rust learning and development skills for Claude Code, omp and Antigravity",
+  "author": "nguyenthdat",
   "license": "MIT",
-  "repository": "https://github.com/actionbook/rust-skills",
+  "repository": "https://github.com/nguyenthdat/rust-skills",
 
   "stats": {
     "meta_skills": 14,
