@@ -89,14 +89,6 @@ After llms.txt is generated, use:
 
 ### Step 2: Fetch Documentation
 
-```bash
-# Using agent-browser CLI
-agent-browser open "<documentation_url>"
-agent-browser get text ".docblock"
-agent-browser close
-```
-
-**Or with WebFetch fallback:**
 ```
 WebFetch("<documentation_url>", "Extract API documentation including types, functions, and examples")
 ```
@@ -161,9 +153,8 @@ For each major module or type, create a reference file:
 
 ```bash
 # Fetch and save module documentation
-agent-browser open "https://docs.rs/{crate}/latest/{crate}/{module}/"
-agent-browser get text ".docblock" > ~/.claude/skills/{crate_name}/references/{module}.md
-agent-browser close
+WebFetch("https://docs.rs/{crate}/latest/{crate}/{module}/", "Extract the API documentation")
+# Save to ~/.claude/skills/{crate_name}/references/{module}.md
 ```
 
 ### Step 6: Verify Skill
@@ -223,7 +214,7 @@ User: "Create a dynamic skill for tokio"
 
 Claude:
 1. Identify: Third-party crate "tokio"
-2. Fetch: agent-browser open "https://docs.rs/tokio/latest/tokio/"
+2. Fetch: WebFetch "https://docs.rs/tokio/latest/tokio/"
 3. Extract documentation
 4. Create: ~/.claude/skills/tokio/SKILL.md
 5. Create: ~/.claude/skills/tokio/references/

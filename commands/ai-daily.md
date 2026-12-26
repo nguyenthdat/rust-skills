@@ -39,67 +39,8 @@ Arguments: $ARGUMENTS
 
 ### 2. Fetch Content
 
-**YOU MUST USE THE BASH TOOL TO RUN agent-browser COMMANDS.**
-
-agent-browser IS installed at `/opt/homebrew/bin/agent-browser`.
-
-**Use `--headed` flag to use local browser with user's cookies/login state.**
-
-```
-┌─────────────────────────────────────────────────────────┐
-│  FOR EACH SUBREDDIT:                                    │
-│                                                         │
-│  1. USE BASH TOOL: agent-browser --headed open/get     │
-│         ↓ (only if Bash returns error)                 │
-│  2. Mark source as "unavailable"                       │
-│                                                         │
-│  ⚠️  YOU MUST ACTUALLY RUN THE BASH COMMANDS           │
-│  ⚠️  DO NOT ASSUME agent-browser is unavailable        │
-│  ⚠️  Reddit REQUIRES JavaScript - WebFetch WILL FAIL   │
-└─────────────────────────────────────────────────────────┘
-```
-
-#### Step 2a: r/AI_Agents
-
-**Use the Bash tool to execute these commands:**
-
-```
-Bash("agent-browser --headed open 'https://www.reddit.com/r/AI_Agents/top/?t={time_range}'")
-Bash("agent-browser get text 'article' --limit 20")
-Bash("agent-browser close")
-```
-
-Where `{time_range}` is: `day`, `week`, or `month`
-
-#### Step 2b: r/ClaudeAI
-
-**Use the Bash tool:**
-
-```
-Bash("agent-browser --headed open 'https://www.reddit.com/r/ClaudeAI/top/?t={time_range}'")
-Bash("agent-browser get text 'article' --limit 20")
-Bash("agent-browser close")
-```
-
-#### Step 2c: r/ChatGPT
-
-**Use the Bash tool:**
-
-```
-Bash("agent-browser --headed open 'https://www.reddit.com/r/ChatGPT/top/?t={time_range}'")
-Bash("agent-browser get text 'article' --limit 20")
-Bash("agent-browser close")
-```
-
-#### Step 2d: Alternative Selectors (if 'article' returns empty)
-
-Try these selectors in order:
-```
-"[data-testid='post-container']"
-".Post"
-"shreddit-post"
-"div[data-fullname]"
-```
+For each subreddit, WebFetch `https://www.reddit.com/r/{subreddit}/top/.rss?t={time_range}` (`day`, `week` or `month`).
+Reddit often blocks automated requests. If a source fails, mark it "unavailable". Do not use WebSearch and do not invent posts.
 
 ### 3. Format Output
 
@@ -309,29 +250,6 @@ After saving, inform user:
 
 ---
 
-## Tool Priority
-
-```
-┌────────────────────────────────────────────────────────┐
-│  1. agent-browser --headed  ←── REQUIRED (Reddit=JS)  │
-│  2. ❌ WebFetch             ←── WILL FAIL for Reddit  │
-│  3. ❌ WebSearch            ←── FORBIDDEN             │
-└────────────────────────────────────────────────────────┘
-```
-
-**Why --headed?**
-- Uses local browser instance
-- Preserves user's cookies and login state
-- Can bypass some anti-bot measures
-- User can see what's happening
-
-**DO NOT:**
-- Skip agent-browser and assume it's unavailable
-- Use WebFetch for Reddit (will fail - requires JS)
-- Use WebSearch for fetching posts
-
----
-
 ## Example Usage
 
 ```bash
@@ -536,28 +454,6 @@ Based on today's discussions, consider:
 🔄 **Refresh:** `/ai-daily` | 💾 **Save:** `/ai-daily --save`
 📅 **Weekly:** `/ai-daily week` | 📆 **Monthly:** `/ai-daily month`
 ```
-
----
-
-## Troubleshooting
-
-If agent-browser commands fail:
-
-1. **Check installation:**
-   ```bash
-   which agent-browser
-   agent-browser install
-   ```
-
-2. **Try without --headed:**
-   ```bash
-   agent-browser open 'https://www.reddit.com/r/ClaudeAI/'
-   ```
-
-3. **Check browser is installed:**
-   ```bash
-   agent-browser install --with-deps
-   ```
 
 ---
 

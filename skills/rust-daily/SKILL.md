@@ -54,88 +54,15 @@ Try to read: `../../agents/rust-daily-reporter.md`
 
 **When agent file is NOT available, execute each source directly:**
 
-### 1. Reddit r/rust
+| Source | Fetch |
+|--------|-------|
+| Reddit r/rust | WebFetch `https://www.reddit.com/r/rust/top/.rss?t={day,week,month}` |
+| This Week in Rust | `curl -s https://this-week-in-rust.org/rss.xml` |
+| Rust Blog | `curl -s https://blog.rust-lang.org/feed.xml` |
+| Inside Rust | `curl -s https://blog.rust-lang.org/inside-rust/feed.xml` |
+| Rust Foundation | `curl -s https://rustfoundation.org/feed/` |
 
-```bash
-# Using agent-browser CLI
-agent-browser open "https://www.reddit.com/r/rust/hot/"
-agent-browser get text ".Post" --limit 10
-agent-browser close
-```
-
-**Or with WebFetch fallback:**
-```
-WebFetch("https://www.reddit.com/r/rust/hot/", "Extract top 10 posts with scores and titles")
-```
-
-**Parse output into:**
-| Score | Title | Link |
-|-------|-------|------|
-
-### 2. This Week in Rust
-
-```bash
-# Check actionbook first
-mcp__actionbook__search_actions("this week in rust")
-mcp__actionbook__get_action_by_id(<action_id>)
-
-# Then fetch
-agent-browser open "https://this-week-in-rust.org/"
-agent-browser get text "<selector_from_actionbook>"
-agent-browser close
-```
-
-**Parse output into:**
-- Issue #{number} ({date}): highlights
-
-### 3. Rust Blog (Official)
-
-```bash
-agent-browser open "https://blog.rust-lang.org/"
-agent-browser get text "article" --limit 5
-agent-browser close
-```
-
-**Or with WebFetch fallback:**
-```
-WebFetch("https://blog.rust-lang.org/", "Extract latest 5 blog posts with dates and titles")
-```
-
-**Parse output into:**
-| Date | Title | Summary |
-|------|-------|---------|
-
-### 4. Inside Rust
-
-```bash
-agent-browser open "https://blog.rust-lang.org/inside-rust/"
-agent-browser get text "article" --limit 3
-agent-browser close
-```
-
-**Or with WebFetch fallback:**
-```
-WebFetch("https://blog.rust-lang.org/inside-rust/", "Extract latest 3 posts with dates and titles")
-```
-
-### 5. Rust Foundation
-
-```bash
-# News
-agent-browser open "https://rustfoundation.org/media/category/news/"
-agent-browser get text "article" --limit 3
-agent-browser close
-
-# Blog
-agent-browser open "https://rustfoundation.org/media/category/blog/"
-agent-browser get text "article" --limit 3
-agent-browser close
-
-# Events
-agent-browser open "https://rustfoundation.org/events/"
-agent-browser get text "article" --limit 3
-agent-browser close
-```
+Reddit often blocks automated requests. If it fails, mark it "unavailable" and continue.
 
 ### Time Filtering
 
@@ -150,39 +77,6 @@ After fetching all sources, filter by time range:
 ### Combining Results
 
 After fetching all sources, combine into the output format below.
-
----
-
-## Tool Chain Priority
-
-Both modes use the same tool chain order:
-
-1. **actionbook MCP** - Check for cached/pre-fetched content first
-   ```
-   mcp__actionbook__search_actions("rust news {date}")
-   mcp__actionbook__search_actions("this week in rust")
-   mcp__actionbook__search_actions("rust blog")
-   ```
-
-2. **agent-browser CLI** - For dynamic web content
-   ```bash
-   agent-browser open "<url>"
-   agent-browser get text "<selector>"
-   agent-browser close
-   ```
-
-3. **WebFetch** - Fallback if agent-browser unavailable
-
-| Source | Primary Tool | Fallback |
-|--------|--------------|----------|
-| Reddit | agent-browser | WebFetch |
-| TWIR | actionbook → agent-browser | WebFetch |
-| Rust Blog | actionbook → WebFetch | - |
-| Foundation | actionbook → WebFetch | - |
-
-**DO NOT use:**
-- Chrome MCP directly
-- WebSearch for fetching news pages
 
 ---
 
@@ -219,14 +113,13 @@ Both modes use the same tool chain order:
 ## Validation
 
 - Each source should have at least 1 result, otherwise mark "No updates"
-- On fetch failure, retry with alternative tool
-- Report reason if all tools fail for a source
+- On fetch failure, retry once
+- Report reason if a source fails
 
 ## Error Handling
 
 | Error | Cause | Solution |
 |-------|-------|----------|
 | Agent file not found | Skills-only install | Use inline mode |
-| agent-browser unavailable | CLI not installed | Use WebFetch |
 | Site timeout | Network issues | Retry once, then skip source |
-| Empty results | Selector mismatch | Report and use fallback |
+| Empty results | Feed changed | Report it |

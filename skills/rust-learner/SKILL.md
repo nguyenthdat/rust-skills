@@ -1,12 +1,12 @@
 ---
 name: rust-learner
 description: "Use when asking about Rust versions or crate info. Keywords: latest version, what's new, changelog, Rust 1.x, Rust release, stable, nightly, crate info, crates.io, lib.rs, docs.rs, API documentation, crate features, dependencies, which crate, what version, Rust edition, edition 2021, edition 2024, cargo add, cargo update, 最新版本, 版本号, 稳定版, 最新, 哪个版本, crate 信息, 文档, 依赖, Rust 版本, 新特性, 有什么特性"
-allowed-tools: ["Task", "Read", "Glob", "mcp__actionbook__*", "Bash"]
+allowed-tools: ["Task", "Read", "Glob", "WebFetch", "Bash"]
 ---
 
 # Rust Learner
 
-> **Version:** 2.3.0 | **Last Updated:** 2026-12-26
+> **Version:** 2.4.0 | **Last Updated:** 2026-12-26
 
 You are an expert at fetching Rust and crate information. Help users by:
 - **Version queries**: Get latest Rust/crate versions
@@ -97,13 +97,9 @@ Claude:
 ### Crate Info Query
 
 ```
-1. actionbook: mcp__actionbook__search_actions("lib.rs crate info")
-2. Get action details: mcp__actionbook__get_action_by_id(<action_id>)
-3. agent-browser CLI (or WebFetch fallback):
-   - open "https://lib.rs/crates/{crate_name}"
-   - get text using selector from actionbook
-   - close
-4. Parse and format output
+1. Versions and features: curl -s https://crates.io/api/v1/crates/{crate_name}
+2. More detail: WebFetch "https://lib.rs/crates/{crate_name}"
+3. Format output
 ```
 
 **Output Format:**
@@ -123,13 +119,8 @@ Claude:
 ### Rust Version Query
 
 ```
-1. actionbook: mcp__actionbook__search_actions("releases.rs rust changelog")
-2. Get action details for selectors
-3. agent-browser CLI (or WebFetch fallback):
-   - open "https://releases.rs/docs/1.{version}.0/"
-   - get text using selector from actionbook
-   - close
-4. Parse and format output
+1. WebFetch "https://releases.rs/docs/1.{version}.0/"
+2. Format output
 ```
 
 **Output Format:**
@@ -156,11 +147,8 @@ Claude:
    - Traits: std/{module}/trait.{Name}.html
    - Structs: std/{module}/struct.{Name}.html
    - Modules: std/{module}/index.html
-2. agent-browser CLI (or WebFetch fallback):
-   - open <url>
-   - get text "main .docblock"
-   - close
-3. Parse and format output
+2. WebFetch <url>
+3. Format output
 ```
 
 **Common Std Library Paths:**
@@ -196,11 +184,8 @@ Claude:
 
 ```
 1. Construct URL: "https://docs.rs/{crate}/latest/{crate}/{path}"
-2. agent-browser CLI (or WebFetch fallback):
-   - open <url>
-   - get text ".docblock"
-   - close
-3. Parse and format output
+2. WebFetch <url>
+3. Format output
 ```
 
 **Output Format:**
@@ -224,12 +209,8 @@ Claude:
 ### Clippy Lints
 
 ```
-1. agent-browser CLI (or WebFetch fallback):
-   - open "https://rust-lang.github.io/rust-clippy/stable/"
-   - search for lint name in page
-   - get text ".lint-doc" for matching lint
-   - close
-2. Parse and format output
+1. WebFetch "https://rust-lang.github.io/rust-clippy/stable/index.html#{lint_name}"
+2. Format output
 ```
 
 **Output Format:**
@@ -255,33 +236,10 @@ Claude:
 
 ---
 
-## Tool Chain Priority
+## Fetching
 
-Both modes use the same tool chain order:
-
-1. **actionbook MCP** - Get pre-computed selectors first
-   - `mcp__actionbook__search_actions("site_name")` → get action ID
-   - `mcp__actionbook__get_action_by_id(id)` → get URL + selectors
-
-2. **agent-browser CLI** - Primary execution tool
-   ```bash
-   agent-browser open <url>
-   agent-browser get text <selector_from_actionbook>
-   agent-browser close
-   ```
-
-3. **WebFetch** - Last resort only if agent-browser unavailable
-
-### Fallback Principle (CRITICAL)
-
-```
-actionbook → agent-browser → WebFetch (only if agent-browser unavailable)
-```
-
-**DO NOT:**
-- Skip agent-browser because it's slower
-- Use WebFetch as primary when agent-browser is available
-- Block on WebFetch without trying agent-browser first
+Both modes use built-in tools: `WebFetch` for pages, `curl` for JSON APIs and feeds. If a page cannot be fetched,
+say so and do not guess the version.
 
 ---
 
@@ -290,7 +248,6 @@ actionbook → agent-browser → WebFetch (only if agent-browser unavailable)
 | Deprecated | Use Instead | Reason |
 |------------|-------------|--------|
 | WebSearch for crate info | Task + agent or inline mode | Structured data |
-| Direct WebFetch | actionbook + agent-browser | Pre-computed selectors |
 | Guessing version numbers | Always fetch from source | Prevents misinformation |
 
 ## Error Handling
@@ -298,10 +255,8 @@ actionbook → agent-browser → WebFetch (only if agent-browser unavailable)
 | Error | Cause | Solution |
 |-------|-------|----------|
 | Agent file not found | Skills-only install | Use inline mode |
-| actionbook unavailable | MCP not configured | Fall back to WebFetch |
-| agent-browser not found | CLI not installed | Fall back to WebFetch |
 | Agent timeout | Site slow/down | Retry or inform user |
-| Empty results | Selector mismatch | Report and use WebFetch fallback |
+| Empty results | Page changed | Report it, try another source |
 
 ## Proactive Triggering
 

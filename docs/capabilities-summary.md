@@ -138,8 +138,6 @@ User Question
 | **unsafe-checker** | 47 unsafe rules, SAFETY comments, FFI review |
 | **rust-daily** | Aggregates Rust news from Reddit, TWIR, blogs |
 | **rust-skill-creator** | Generates new skills from documentation |
-| **core-actionbook** | Pre-computed website selectors |
-| **core-agent-browser** | Browser automation infrastructure |
 | **core-dynamic-skills** | Dynamic skill generation from Cargo.toml |
 | **core-fix-skill-docs** | Skill documentation maintenance |
 
@@ -156,14 +154,6 @@ User Question
 | **clippy-researcher** | rust-clippy | Lint explanations, categories |
 | **rust-daily-reporter** | Reddit, TWIR, Blog | Ecosystem news (day/week/month) |
 | **browser-fetcher** | WebFetch | Generic web content fallback |
-
-### Tool Chain Priority
-
-```
-1. actionbook MCP    → Pre-computed selectors
-2. agent-browser CLI → Browser automation
-3. WebFetch          → Last resort fallback
-```
 
 ---
 

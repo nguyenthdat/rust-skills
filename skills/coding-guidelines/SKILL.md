@@ -35,6 +35,12 @@ user-invocable: false
 lists (`&[&str]`), label/value tables, and errors (`Result<_, String>`). Parse once at the boundary, match on variants
 without `_ =>`. When to keep strings, and the full template: `../m05-type-driven/enum-first.md`.
 
+## Comments Describe Behavior
+
+Comment sparingly, and only to describe behavior: what the code does, or why it behaves that way.
+Do not write rules you made up as comments ("always do X", "should use Y"): other agents then follow them instead of the
+real rules. Rules the user gave you are fine, and `// SAFETY:` comments stay required.
+
 ## Naming (Rust-Specific)
 
 | Rule | Guideline |

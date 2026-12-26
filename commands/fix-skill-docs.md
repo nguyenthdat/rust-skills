@@ -72,11 +72,11 @@ Action needed: 2 files missing
 
 **If --remove-invalid**: Update SKILL.md to remove invalid references.
 
-**Otherwise (default)**: Generate missing reference files using agent-browser:
+**Otherwise (default)**: Generate missing reference files using WebFetch:
 
 ```bash
 # For each missing file
-agent-browser "Navigate to docs.rs/{crate_name}/latest/{crate_name}/{module}/
+WebFetch "https://docs.rs/{crate_name}/latest/{crate_name}/{module}/
 Extract documentation for {topic} including:
 - API reference
 - Code examples
@@ -102,9 +102,8 @@ Refer to the local files for detailed documentation:
 
 ## Tool Priority
 
-1. **agent-browser CLI** - Generate missing documentation
-2. **WebFetch** - Fallback if agent-browser unavailable
-3. **Edit SKILL.md** - Remove invalid references (--remove-invalid mode)
+1. **WebFetch** - Get missing documentation
+2. **Edit SKILL.md** - Remove invalid references (--remove-invalid mode)
 
 ---
 

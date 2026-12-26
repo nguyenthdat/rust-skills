@@ -157,70 +157,9 @@ unsafe { slice.get_unchecked(index) }
 
 ---
 
-## 4. Actionbook：精准文档获取的核心引擎
+## 4. 快速上手
 
-**如果要选出 Rust Skills 最强大的单一能力，非 Actionbook 莫属。**
-
-### 传统方案的困境
-
-当 AI 需要查询 docs.rs 或 crates.io 时，常规做法是：抓取整个 HTML → 解析 DOM → 提取信息。
-
-这条路问题重重：
-- **效率低**：下载和解析整个页面耗时耗力
-- **脆弱**：网站结构稍有调整就可能解析失败
-- **噪声大**：容易混入无关内容
-
-### Actionbook 的破局思路
-
-[Actionbook](https://github.com/actionbook/actionbook) 采用了一种更聪明的方式：**预计算**。
-
-它预先分析目标网站，生成结构化的"行动手册"，包含：
-- 页面功能描述
-- DOM 结构分析
-- 精确的 CSS/XPath 选择器
-- 元素类型与可执行操作
-
-**实际工作流程**：
-
-```
-用户: "tokio 最新版本是多少？"
-          ↓
-search_actions("crates.io tokio")
-          ↓
-获取预计算的精确选择器
-          ↓
-agent-browser 定点提取版本号
-          ↓
-返回: tokio 1.49.0 ✓
-```
-
-### 为何 Actionbook 堪称"神器"
-
-| 优势 | 说明 |
-|------|------|
-| 精准 | 预计算选择器直取目标，无需大海捞针 |
-| 高效 | 无需下载解析整页，响应速度大幅提升 |
-| 稳健 | 不受页面细节变动影响 |
-| 结构化 | 输出格式化数据，而非原始 HTML |
-
-形象地说，Actionbook 就像给 AI 配了一本"网站操作手册"——哪里有需要的信息、该点哪个按钮、该提取哪个元素，一清二楚。
-
-### 已支持的 Rust 生态网站
-
-| 网站 | 获取内容 |
-|------|----------|
-| crates.io | 版本号、下载量、依赖关系 |
-| lib.rs | crate 详情、分类信息 |
-| docs.rs | API 文档、类型定义 |
-| releases.rs | Rust 版本 changelog |
-
-> **强烈推荐**：如果你正在构建任何需要网页数据获取的 AI Agent，Actionbook 是改变游戏规则的利器。
-
----
-
-## 5. 快速上手
-
-### 5.1 安装
+### 4.1 安装
 
 ```bash
 # 克隆仓库
@@ -230,22 +169,7 @@ git clone https://github.com/actionbook/rust-skills.git
 claude --plugin-dir /path/to/rust-skills
 ```
 
-### 5.2 配置权限
-
-为支持后台 Agent 运行，需添加权限配置：
-
-```bash
-mkdir -p .claude
-cat >> .claude/settings.local.json << 'EOF'
-{
-  "permissions": {
-    "allow": ["Bash(agent-browser *)"]
-  }
-}
-EOF
-```
-
-### 5.3 核心命令速查
+### 4.2 核心命令速查
 
 | 命令 | 功能 | 示例 |
 |------|------|------|
@@ -256,7 +180,7 @@ EOF
 | `/sync-crate-skills` | 同步项目依赖的 Skills | - |
 | `/unsafe-check [file]` | 审查 unsafe 代码 | `/unsafe-check src/lib.rs` |
 
-### 5.4 实战场景
+### 4.3 实战场景
 
 **场景一：查询 crate 版本与用法**
 
@@ -299,15 +223,14 @@ cd my-rust-project
 
 ---
 
-## 6. 写在最后
+## 5. 写在最后
 
 Rust Skills 是一个开源项目，致力于从根本上改善 AI 编写 Rust 代码的体验。
 
-它通过四大核心能力实现这一目标：
+它通过三大核心能力实现这一目标：
 
 - **元问题导向**的知识索引体系
 - **按需生成**的动态 Crate Skills
-- **Actionbook 驱动**的精准文档获取
 - **体系化**的编码规范与 Unsafe 审查
 
 ### 路线图

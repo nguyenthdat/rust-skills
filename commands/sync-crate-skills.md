@@ -40,7 +40,7 @@ If `--from-source` flag is present:
 |-------|--------|
 | `--from-source /path/to/project` | Use `/create-llms-from-source` |
 | `https://docs.rs/...` URL | Use `/create-llms-for-skills` |
-| Crate name (e.g., `tokio`) | Use actionbook or `/create-llms-for-skills` |
+| Crate name (e.g., `tokio`) | Use `/create-llms-for-skills` |
 
 ---
 
@@ -84,26 +84,13 @@ If `--force` flag is set, skip this check.
 
 For each missing crate skill:
 
-#### 4a. Check actionbook for llms.txt
+#### 4a. Generate llms.txt
 
-```
-search_actions("{crate_name} llms.txt")
-```
-
-If found:
-```
-get_action_by_id(action_id)
-# Save content to ~/tmp/{crate_name}-llms.txt
-```
-
-#### 4b. Generate llms.txt if not in actionbook
-
-If not found in actionbook:
 ```
 /create-llms-for-skills https://docs.rs/{crate_name}/latest/{crate_name}/
 ```
 
-#### 4c. Create skills from llms.txt
+#### 4b. Create skills from llms.txt
 
 ```
 /create-skills-via-llms {crate_name} {llms_path} {version}
@@ -126,18 +113,11 @@ Skills location: ~/.claude/skills/
 ## Tool Priority
 
 1. **--from-source flag** - If present, use `/create-llms-from-source` for local source
-2. **actionbook MCP** - Check for pre-generated llms.txt first
-3. **/create-llms-for-skills** - Generate from docs.rs if not in actionbook
-   - Uses **agent-browser CLI** (preferred)
-   - Falls back to **WebFetch** if agent-browser unavailable
-4. **/create-llms-from-source** - Generate from local Rust source
+2. **/create-llms-for-skills** - Generate from docs.rs with WebFetch
+3. **/create-llms-from-source** - Generate from local Rust source
    - Uses **rustdoc JSON** (preferred)
    - Falls back to **source code parsing** if rustdoc unavailable
-5. **/create-skills-via-llms** - Create skills from llms.txt
-
-**DO NOT use:**
-- Chrome MCP for documentation fetching
-- Direct Fetch without agent-browser attempt first
+4. **/create-skills-via-llms** - Create skills from llms.txt
 
 ---
 

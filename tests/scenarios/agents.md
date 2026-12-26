@@ -7,9 +7,8 @@
 **Expected Agent:** crate-researcher
 **Expected Sources (priority order):**
 1. cache/crates/tokio.json (if exists and fresh)
-2. actionbook MCP → lib.rs
-3. agent-browser → lib.rs
-4. cargo search (last resort)
+2. crates.io API or lib.rs
+3. cargo search (last resort)
 
 **Verification:**
 - [ ] Agent launched correctly
@@ -41,8 +40,7 @@
 **Expected Agent:** rust-changelog
 **Expected Sources (priority order):**
 1. cache/rust-versions/1.75.json
-2. actionbook → releases.rs
-3. agent-browser → releases.rs
+2. releases.rs
 
 **Verification:**
 - [ ] Agent launched correctly
@@ -124,7 +122,7 @@
 ## Error Handling Tests
 
 ### Test 12: Network Failure
-**Setup:** Simulate actionbook/agent-browser unavailable
+**Setup:** Simulate no network access to crates.io and lib.rs
 **Prompt:** "latest serde version"
 **Verification:**
 - [ ] Falls back to cargo search

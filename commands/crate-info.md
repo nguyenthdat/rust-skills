@@ -23,8 +23,6 @@ Get information about a Rust crate including latest version, features, and chang
 
 ## Workflow
 
-1. Use `search_actions("lib.rs crate")` to get action ID
-2. Use `get_action_by_id()` to get page selectors
-3. Use `agent-browser` to open https://lib.rs/crates/{crate}
-4. Extract crate information and changelog
-5. Summarize for user
+1. Get versions and features from `https://crates.io/api/v1/crates/{crate}` (curl) or https://lib.rs/crates/{crate} (WebFetch)
+2. Extract crate information and changelog
+3. Summarize for user

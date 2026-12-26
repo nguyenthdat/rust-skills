@@ -4,7 +4,7 @@
 
 > メタ認知フレームワークを備えた AI Rust 開発アシスタント
 
-[![Version](https://img.shields.io/badge/version-2.3.0-green.svg)](https://github.com/actionbook/rust-skills/releases)
+[![Version](https://img.shields.io/badge/version-2.4.0-green.svg)](https://github.com/actionbook/rust-skills/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugin-blue)](https://github.com/anthropics/claude-code)
 
@@ -57,7 +57,7 @@ Rust Skills は2つのインストールモードをサポートしています�
 
 最もシンプルな方法。Claude Code、[Vercel `add-skills`](https://github.com/nicepkg/add-skills) など、**skills をサポートする任意のコーディングエージェント**で動作します。
 
-Skills には**インラインフォールバックロジック**が組み込まれており、エージェントファイルが利用できない場合、組み込みツール（actionbook、agent-browser、WebFetch）を使用して直接実行します。
+Skills には**インラインフォールバックロジック**が組み込まれており、エージェントファイルが利用できない場合、組み込みツール（WebFetch、curl）を使用して直接実行します。
 
 #### 方法 A：NPX（最も簡単）
 
@@ -140,52 +140,17 @@ claude --plugin-dir /path/to/rust-skills
 
 | 機能 | Plugin（Marketplace） | Plugin（ローカル） | Skills-only（NPX/CoWork/手動） |
 |------|---------------------|-------------------|-------------------------------|
-| 全 43 Skills | ✅ | ✅ | ✅ |
+| 全 41 Skills | ✅ | ✅ | ✅ |
 | 自動メタ認知トリガー | ✅ | ✅ | ❌（手動呼び出し） |
 | Hook ルーティング | ✅ | ✅ | ❌ |
 | バックグラウンドエージェント | ✅ | ✅ | ✅（インラインフォールバック） |
 | 簡単な更新 | ✅ | ❌ | ✅（NPX/CoWork） |
 | 他のエージェントとの互換性 | ❌ | ❌ | ✅ |
 
-### 権限設定
-
-バックグラウンドエージェントには `agent-browser` を実行する権限が必要です。プロジェクトで設定：
-
-```bash
-# サンプル設定をコピー
-cp /path/to/rust-skills/.claude/settings.example.json .claude/settings.local.json
-```
-
-または手動で作成：
-
-```bash
-mkdir -p .claude
-cat > .claude/settings.local.json << 'EOF'
-{
-  "permissions": {
-    "allow": [
-      "Bash(agent-browser *)"
-    ]
-  }
-}
-EOF
-```
-
-[.claude/settings.example.json](.claude/settings.example.json) を参照してください。
-
 ### その他のプラットフォーム
 
 - **OpenCode**: [.opencode/INSTALL.md](.opencode/INSTALL.md) を参照
 - **Codex**: [.codex/INSTALL.md](.codex/INSTALL.md) を参照
-
-## 依存 Skills
-
-Rust Skills は完全な機能のために以下の外部ツールに依存しています：
-
-| ツール | 説明 | GitHub |
-|--------|------|--------|
-| **actionbook** | ウェブサイトアクションマニュアル用 MCP サーバー。エージェントが構造化されたウェブコンテンツ（Rust リリース、crate 情報、ドキュメント）を取得するために使用。 | [actionbook/actionbook](https://github.com/actionbook/actionbook) |
-| **agent-browser** | リアルタイムウェブデータ取得のためのブラウザ自動化ツール。actionbook が利用できない場合のフォールバック。 | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) |
 
 ## メタ認知フレームワーク
 

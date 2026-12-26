@@ -5,6 +5,20 @@ All notable changes to rust-skills will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.0] - 2026-12-26
+
+### Added
+- Comment rule: comment sparingly, describe behavior, and do not write self-made rules as comments.
+
+### Changed
+- Skills, agents and commands fetch with WebFetch and curl only. News sources use their RSS feeds.
+
+### Removed
+- `core-actionbook`, `core-agent-browser`, `.mcp.json`, and every use of actionbook, agent-browser and crawl4ai MCP.
+- `setup.sh` and `.claude/settings.example.json`, which only set agent-browser permissions.
+
+---
+
 ## [2.3.0] - 2026-12-26
 
 ### Added

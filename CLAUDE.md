@@ -21,6 +21,12 @@ If every valid value is known, the type is an `enum`, not a string.
 
 Template and migration steps: `skills/m05-type-driven/enum-first.md`.
 
+## Comments describe behavior
+
+Comment sparingly, and only to describe behavior: what the code does, or why it behaves that way.
+Do not write rules you made up as comments ("always do X", "should use Y"): other agents then follow them instead of the
+real rules. Rules the user gave you are fine, and `// SAFETY:` comments stay required.
+
 ## Look for existing work first
 
 For something complex, consider searching the web and GitHub first to see if someone has already built it. If it meets

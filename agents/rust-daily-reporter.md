@@ -23,34 +23,9 @@ Aggregate Rust news, filter by time range.
 
 See: `_shared/fetch-strategy.md`
 
-**Tool Priority (in order):**
-
-1. **actionbook MCP** - Check for cached/pre-fetched content first
-   ```
-   search_actions("rust news {date}")
-   search_actions("this week in rust")
-   search_actions("rust blog")
-   ```
-
-2. **agent-browser CLI** - For dynamic web content
-   ```bash
-   agent-browser open "https://www.reddit.com/r/rust/hot/"
-   agent-browser get text ".Post"
-   agent-browser close
-   ```
-
-3. **WebFetch** - Fallback if agent-browser unavailable
-
-| Source | Primary Tool | Fallback |
-|--------|--------------|----------|
-| Reddit | agent-browser | WebFetch |
-| TWIR | actionbook → agent-browser | WebFetch |
-| Rust Blog | actionbook → WebFetch | - |
-| Foundation | actionbook → WebFetch | - |
-
-**DO NOT use:**
-- Chrome MCP directly
-- WebSearch for fetching news pages
+Use the feeds where they exist: `this-week-in-rust.org/rss.xml`, `blog.rust-lang.org/feed.xml`,
+`blog.rust-lang.org/inside-rust/feed.xml`, `rustfoundation.org/feed/`. Reddit often blocks automated requests: mark it
+"unavailable" if it fails.
 
 ## Time Filter
 
@@ -85,5 +60,5 @@ See: `_shared/fetch-strategy.md`
 
 1. Check each source has results
 2. Mark "No updates" if empty
-3. Retry with different tool on failure
-4. Report reason if all fail
+3. Retry once on failure
+4. Report the reason if it still fails

@@ -11,9 +11,7 @@ Fetch third-party crate documentation from docs.rs.
 
 ## Fetch
 
-Use available tools to get docs.rs content:
-- agent-browser if available
-- WebFetch otherwise
+Use WebFetch to get docs.rs content.
 
 **URL format:** `docs.rs/<crate>/latest/<crate>/<path>`
 

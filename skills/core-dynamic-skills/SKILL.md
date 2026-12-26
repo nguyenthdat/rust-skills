@@ -60,17 +60,14 @@ Parse dependencies
     ↓
 For each crate:
   ├─ Check ~/.claude/skills/{crate}/
-  ├─ If missing: Check actionbook for llms.txt
-  │     ├─ Found: /create-skills-via-llms
-  │     └─ Not found: /create-llms-for-skills first
+  ├─ If missing: /create-llms-for-skills, then /create-skills-via-llms
   └─ Load skill
 ```
 
 ### Workflow Priority
 
-1. **actionbook MCP** - Check for pre-generated llms.txt
-2. **/create-llms-for-skills** - Generate llms.txt from docs.rs
-3. **/create-skills-via-llms** - Create skills from llms.txt
+1. **/create-llms-for-skills** - Generate llms.txt from docs.rs
+2. **/create-skills-via-llms** - Create skills from llms.txt
 
 ### Sync Command
 
@@ -117,9 +114,7 @@ For each missing crate:
 
 ```bash
 # 1. Fetch crate documentation
-agent-browser open "https://docs.rs/{crate}/latest/{crate}/"
-agent-browser get text ".docblock"
-# Save content
+# WebFetch "https://docs.rs/{crate}/latest/{crate}/", save content
 
 # 2. Create skill directory
 mkdir -p ~/.claude/skills/{crate}
@@ -129,14 +124,11 @@ mkdir -p ~/.claude/skills/{crate}/references
 # Use template from rust-skill-creator inline mode
 
 # 4. Create reference files for key modules
-agent-browser open "https://docs.rs/{crate}/latest/{crate}/{module}/"
-agent-browser get text ".docblock"
+# WebFetch "https://docs.rs/{crate}/latest/{crate}/{module}/"
 # Save to ~/.claude/skills/{crate}/references/{module}.md
-
-agent-browser close
 ```
 
-**WebFetch fallback:**
+**WebFetch prompt:**
 ```
 WebFetch("https://docs.rs/{crate}/latest/{crate}/", "Extract API documentation overview, key types, and usage examples")
 ```

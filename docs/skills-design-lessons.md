@@ -138,7 +138,7 @@ skills/
 ├── domain-fintech/SKILL.md    # Layer 3
 ├── domain-web/SKILL.md
 ├── ...
-├── core-actionbook/SKILL.md   # Utilities
+├── core-fix-skill-docs/SKILL.md   # Utilities
 ├── rust-router/SKILL.md       # Router
 └── coding-guidelines/SKILL.md # Guidelines
 ```
@@ -147,11 +147,11 @@ skills/
 ```
 # Wrong
 skills/domains/fintech/SKILL.md
-skills/core/actionbook/SKILL.md
+skills/core/fix-skill-docs/SKILL.md
 
 # Correct
 skills/domain-fintech/SKILL.md
-skills/core-actionbook/SKILL.md
+skills/core-fix-skill-docs/SKILL.md
 ```
 
 ### Naming Convention
@@ -161,7 +161,7 @@ skills/core-actionbook/SKILL.md
 | Layer 1 (Mechanics) | `m0x-` | m01-ownership, m07-concurrency |
 | Layer 2 (Design) | `m1x-` | m09-domain, m15-anti-pattern |
 | Layer 3 (Domain) | `domain-` | domain-web, domain-fintech |
-| Core utilities | `core-` | core-actionbook, core-dynamic-skills |
+| Core utilities | `core-` | core-fix-skill-docs, core-dynamic-skills |
 | Other | descriptive | rust-router, coding-guidelines |
 
 ---
@@ -302,7 +302,7 @@ Both in skills and hooks:
 Internal/utility skills should NOT auto-trigger:
 ```yaml
 # No description = won't auto-trigger
-name: core-actionbook
+name: core-fix-skill-docs
 # Internal tool - no description
 ```
 

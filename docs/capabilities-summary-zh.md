@@ -138,8 +138,6 @@
 | **unsafe-checker** | 47 条 unsafe 规则, SAFETY 注释, FFI 审查 |
 | **rust-daily** | 聚合 Reddit, TWIR, 博客的 Rust 新闻 |
 | **rust-skill-creator** | 从文档生成新 skills |
-| **core-actionbook** | 预计算的网站选择器 |
-| **core-agent-browser** | 浏览器自动化基础设施 |
 | **core-dynamic-skills** | 从 Cargo.toml 动态生成 skills |
 | **core-fix-skill-docs** | Skill 文档维护 |
 
@@ -156,14 +154,6 @@
 | **clippy-researcher** | rust-clippy | Lint 解释, 分类 |
 | **rust-daily-reporter** | Reddit, TWIR, Blog | 生态新闻 (日/周/月) |
 | **browser-fetcher** | WebFetch | 通用网页内容回退 |
-
-### 工具链优先级
-
-```
-1. actionbook MCP    → 预计算选择器
-2. agent-browser CLI → 浏览器自动化
-3. WebFetch          → 最后回退
-```
 
 ---
 

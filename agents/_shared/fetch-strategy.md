@@ -12,8 +12,8 @@ Common web fetching strategy for anti-crawler handling.
 ## Fetch Priority
 
 ```
-Anti-crawler sites: Local Chrome → crawl4ai MCP → give up and mark
-Regular sites: WebFetch → crawl4ai MCP
+Anti-crawler sites: Local Chrome → give up and mark
+Regular sites: WebFetch
 ```
 
 ## Tools
@@ -31,15 +31,7 @@ osascript -e 'tell application "Google Chrome" to open location "URL"'
 osascript -e 'tell application "Google Chrome" to execute front window'\''s active tab javascript "document.documentElement.outerHTML"'
 ```
 
-### 2. crawl4ai MCP (fallback)
-
-Strong anti-crawler bypass, needs Docker.
-
-```
-mcp__crawl4ai__scrape(url: "URL")
-```
-
-### 3. WebFetch (regular sites)
+### 2. WebFetch (regular sites)
 
 Built-in tool, simple and fast, no anti-crawler capability.
 
@@ -59,9 +51,8 @@ Built-in tool, simple and fast, no anti-crawler capability.
 
 ## Failure Handling
 
-1. Local Chrome fails → try crawl4ai
-2. crawl4ai fails → try WebFetch
-3. All fail → mark "Fetch failed: {reason}"
+1. Local Chrome fails → try WebFetch
+2. Both fail → mark "Fetch failed: {reason}"
 
 ## Validation
 

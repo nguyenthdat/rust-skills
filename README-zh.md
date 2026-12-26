@@ -4,7 +4,7 @@
 
 > 基于元认知框架的 AI Rust 开发助手
 
-[![Version](https://img.shields.io/badge/version-2.3.0-green.svg)](https://github.com/actionbook/rust-skills/releases)
+[![Version](https://img.shields.io/badge/version-2.4.0-green.svg)](https://github.com/actionbook/rust-skills/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugin-blue)](https://github.com/anthropics/claude-code)
 
@@ -57,7 +57,7 @@ Rust Skills 支持两种安装模式：
 
 最简单的安装方式。适用于**任何支持 skills 的编码助手**，包括 Claude Code、[Vercel `add-skills`](https://github.com/nicepkg/add-skills) 等。
 
-Skills 现已内置**内联回退逻辑** —— 当 agent 文件不可用时，skills 会使用内置工具（actionbook、agent-browser、WebFetch）直接执行。
+Skills 现已内置**内联回退逻辑** —— 当 agent 文件不可用时，skills 会使用内置工具（WebFetch、curl）直接执行。
 
 #### 方式 A：NPX（最简单）
 
@@ -140,52 +140,17 @@ claude --plugin-dir /path/to/rust-skills
 
 | 功能 | Plugin（Marketplace） | Plugin（本地） | Skills-only（NPX/CoWork/手动） |
 |------|---------------------|---------------|-------------------------------|
-| 全部 43 个 Skills | ✅ | ✅ | ✅ |
+| 全部 41 个 Skills | ✅ | ✅ | ✅ |
 | 自动触发元认知 | ✅ | ✅ | ❌（手动调用） |
 | Hook 路由 | ✅ | ✅ | ❌ |
 | 后台 Agents | ✅ | ✅ | ✅（内联回退） |
 | 便捷更新 | ✅ | ❌ | ✅（NPX/CoWork） |
 | 兼容其他编码助手 | ❌ | ❌ | ✅ |
 
-### 权限配置
-
-后台 agents 需要运行 `agent-browser` 的权限。在项目中配置：
-
-```bash
-# 复制示例配置
-cp /path/to/rust-skills/.claude/settings.example.json .claude/settings.local.json
-```
-
-或手动创建：
-
-```bash
-mkdir -p .claude
-cat > .claude/settings.local.json << 'EOF'
-{
-  "permissions": {
-    "allow": [
-      "Bash(agent-browser *)"
-    ]
-  }
-}
-EOF
-```
-
-参见 [.claude/settings.example.json](.claude/settings.example.json) 示例。
-
 ### 其他平台
 
 - **OpenCode**: 参见 [.opencode/INSTALL.md](.opencode/INSTALL.md)
 - **Codex**: 参见 [.codex/INSTALL.md](.codex/INSTALL.md)
-
-## 依赖 Skills
-
-Rust Skills 依赖以下外部工具以获得完整功能：
-
-| 工具 | 说明 | GitHub |
-|------|------|--------|
-| **actionbook** | 网站操作手册 MCP 服务器。用于 agents 获取结构化网页内容（Rust 版本、crate 信息、文档）。 | [actionbook/actionbook](https://github.com/actionbook/actionbook) |
-| **agent-browser** | 浏览器自动化工具，用于获取实时网页数据。作为 actionbook 不可用时的备选方案。 | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) |
 
 ## 元认知框架
 

@@ -17,7 +17,7 @@ globs: ["**/Cargo.toml", "**/*.rs"]
 
 # Rust Question Router
 
-> **Version:** 2.3.0 | **Last Updated:** 2026-12-26 | **Rust baseline:** 1.101 stable
+> **Version:** 2.4.0 | **Last Updated:** 2026-12-26 | **Rust baseline:** 1.101 stable
 
 ## Meta-Cognition Framework
 

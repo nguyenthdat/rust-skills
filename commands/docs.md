@@ -30,10 +30,9 @@ Fetch API documentation for Rust crates from docs.rs.
 
 ## Workflow
 
-1. Use actionbook MCP to get docs.rs selectors
-2. Launch `docs-researcher` agent with target URL
-3. Wait for agent to complete
-4. Return formatted API documentation
+1. Launch `docs-researcher` agent with target URL
+2. Wait for agent to complete
+3. Return formatted API documentation
 
 ## Target URLs
 

@@ -4,7 +4,7 @@
 
 > AI-powered Rust development assistant with meta-cognition framework
 
-[![Version](https://img.shields.io/badge/version-2.3.0-green.svg)](https://github.com/actionbook/rust-skills/releases)
+[![Version](https://img.shields.io/badge/version-2.4.0-green.svg)](https://github.com/actionbook/rust-skills/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugin-blue)](https://github.com/anthropics/claude-code)
 
@@ -57,7 +57,7 @@ Rust Skills supports two installation modes:
 
 The simplest way to get started. Works with **any coding agent** that supports skills, including Claude Code, [Vercel's `add-skills`](https://github.com/nicepkg/add-skills), and others.
 
-Skills now include **inline fallback logic** — when agent files are not available, skills execute directly using built-in tools (actionbook, agent-browser, WebFetch).
+Skills now include **inline fallback logic** — when agent files are not available, skills execute directly using built-in tools (WebFetch, curl).
 
 #### Option A: NPX (Easiest)
 
@@ -140,38 +140,12 @@ claude --plugin-dir /path/to/rust-skills
 
 | Feature | Plugin (Marketplace) | Plugin (Local) | Skills-only (NPX/CoWork/Manual) |
 |---------|---------------------|----------------|--------------------------------|
-| All 43 Skills | ✅ | ✅ | ✅ |
+| All 41 Skills | ✅ | ✅ | ✅ |
 | Auto meta-cognition trigger | ✅ | ✅ | ❌ (manual invoke) |
 | Hook-based routing | ✅ | ✅ | ❌ |
 | Background agents | ✅ | ✅ | ✅ (inline fallback) |
 | Easy updates | ✅ | ❌ | ✅ (NPX/CoWork) |
 | Works with other agents | ❌ | ❌ | ✅ |
-
-### Permission Configuration
-
-Background agents require permission to run `agent-browser`. Configure in your project:
-
-```bash
-# Copy example config
-cp /path/to/rust-skills/.claude/settings.example.json .claude/settings.local.json
-```
-
-Or create manually:
-
-```bash
-mkdir -p .claude
-cat > .claude/settings.local.json << 'EOF'
-{
-  "permissions": {
-    "allow": [
-      "Bash(agent-browser *)"
-    ]
-  }
-}
-EOF
-```
-
-See [.claude/settings.example.json](.claude/settings.example.json) for reference.
 
 ### Other Platforms
 
@@ -187,15 +161,6 @@ idioms (`rust-never-type`, `rust-modern-std`), enums over strings (`rust-enum-ov
 serialization priority Cap'n Proto → Protobuf → JSON (`rust-serialization-priority`), and workspace-managed
 dependencies, internal path crates included (`rust-workspace-dependencies`). Test one with
 `omp ttsr test --rule rules/<name>.md --path src/lib.rs '<snippet>'`.
-
-## Dependent Skills
-
-Rust Skills relies on these external tools for full functionality:
-
-| Tool | Description | GitHub |
-|------|-------------|--------|
-| **actionbook** | MCP server for website action manuals. Used by agents to fetch structured web content (Rust releases, crate info, documentation). | [actionbook/actionbook](https://github.com/actionbook/actionbook) |
-| **agent-browser** | Browser automation tool for fetching real-time web data. Fallback when actionbook is unavailable. | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) |
 
 ## Meta-Cognition Framework
 

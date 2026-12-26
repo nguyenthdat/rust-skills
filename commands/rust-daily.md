@@ -53,76 +53,14 @@ cache_file=${cache_dir}/report-{date}-{time_range}-{category}.json
 
 ### 3. Fetch Content
 
-**YOU MUST USE THE BASH TOOL TO RUN agent-browser COMMANDS.**
+| Source | Fetch |
+|--------|-------|
+| Reddit r/rust | WebFetch `https://www.reddit.com/r/rust/top/.rss?t={day,week,month}` |
+| This Week in Rust | `curl -s https://this-week-in-rust.org/rss.xml` |
+| Rust Blog | `curl -s https://blog.rust-lang.org/feed.xml` |
+| Foundation | `curl -s https://rustfoundation.org/feed/` |
 
-Do NOT assume agent-browser is unavailable. It IS installed at `/opt/homebrew/bin/agent-browser`.
-
-```
-┌─────────────────────────────────────────────────────────┐
-│  FOR EACH SOURCE:                                       │
-│                                                         │
-│  1. USE BASH TOOL to run: agent-browser open/get/close │
-│         ↓ (only if Bash returns error)                 │
-│  2. USE WebFetch tool as fallback                      │
-│                                                         │
-│  ⚠️  YOU MUST ACTUALLY RUN THE BASH COMMANDS           │
-│  ⚠️  DO NOT ASSUME agent-browser is unavailable        │
-└─────────────────────────────────────────────────────────┘
-```
-
-#### Step 3a: Reddit (Bash + agent-browser REQUIRED)
-
-**Use the Bash tool to execute these commands:**
-
-```
-Bash("agent-browser open 'https://www.reddit.com/r/rust/top/?t=day'")
-Bash("agent-browser get text '[data-testid=\"post-container\"]' --limit 15")
-Bash("agent-browser close")
-```
-
-Reddit requires JavaScript. WebFetch will fail. Only mark unavailable if Bash command fails.
-
-#### Step 3b: This Week in Rust (Bash first)
-
-**Use the Bash tool:**
-
-```
-Bash("agent-browser open 'https://this-week-in-rust.org/'")
-Bash("agent-browser get text '.post-content'")
-Bash("agent-browser close")
-```
-
-If Bash fails → Use WebFetch tool
-
-#### Step 3c: Rust Blog (Bash first)
-
-**Use the Bash tool:**
-
-```
-Bash("agent-browser open 'https://blog.rust-lang.org/'")
-Bash("agent-browser get text '.post-list'")
-Bash("agent-browser close")
-```
-
-If Bash fails → Use WebFetch tool
-
-#### Step 3d: Foundation News (Bash first)
-
-**Use the Bash tool:**
-
-```
-Bash("agent-browser open 'https://foundation.rust-lang.org/news/'")
-Bash("agent-browser get text '.news-list'")
-Bash("agent-browser close")
-```
-
-If Bash fails → Use WebFetch tool
-
-#### Step 3e: FORBIDDEN
-
-- ❌ **Assuming agent-browser unavailable without trying** - YOU MUST RUN BASH COMMANDS
-- ❌ **WebSearch** - Never use for fetching news
-- ❌ **WebFetch for Reddit** - Will always fail
+Reddit often blocks automated requests. If a source fails, mark it "unavailable" and continue. Do not use WebSearch.
 
 ### 4. Format Output
 
@@ -462,30 +400,6 @@ mkdir -p ~/.claude/cache/rust-daily/
 📊 **Stats:** 18 posts | 523 comments | 5 sources
 🔄 **Refresh:** `/rust-daily` | 💾 **Save:** `/rust-daily --save`
 ```
-
----
-
-## Tool Priority
-
-```
-┌────────────────────────────────────────────────────┐
-│  1. agent-browser CLI  ←── PRIMARY (always first) │
-│  2. WebFetch           ←── FALLBACK (static only) │
-│  3. ❌ WebSearch       ←── FORBIDDEN              │
-└────────────────────────────────────────────────────┘
-```
-
-| Site | agent-browser | WebFetch | WebSearch |
-|------|---------------|----------|-----------|
-| Reddit | ✅ Required | ❌ Fails | ❌ Never |
-| TWIR | ✅ First | ✅ Fallback | ❌ Never |
-| Rust Blog | ✅ First | ✅ Fallback | ❌ Never |
-| Foundation | ✅ First | ✅ Fallback | ❌ Never |
-
-**DO NOT:**
-- Skip agent-browser and go directly to WebFetch
-- Use WebFetch for Reddit (will fail)
-- Use WebSearch for any news fetching
 
 ---
 
