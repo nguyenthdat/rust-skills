@@ -4,7 +4,6 @@ Available slash commands.
 
 | Command | Usage | Description |
 |---------|-------|-------------|
-| /achievement | `[list\|stats\|reset]` | View coding achievements, stats, and pro... |
 | /audit | `` | Heavy-weight security and safety audit u... |
 | /clean-crate-skills | `` | Remove dynamically generated crate skill... |
 | /crate-info | `` | Get information about a Rust crate inclu... |
