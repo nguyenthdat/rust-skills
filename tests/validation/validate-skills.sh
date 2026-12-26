@@ -51,7 +51,6 @@ dirs=(
     "skills/rust-learner"
     "agents"
     "commands"
-    "cache"
     "tests"
 )
 
@@ -189,28 +188,6 @@ for file in "${deep_content[@]}"; do
         pass "$file exists"
     else
         warn "$file missing (deep dive content)"
-    fi
-done
-
-echo ""
-
-# =====================================
-# Cache Structure Check
-# =====================================
-echo "Checking cache structure..."
-
-if [ -f "$ROOT_DIR/cache/config.yaml" ]; then
-    pass "cache/config.yaml exists"
-else
-    warn "cache/config.yaml missing"
-fi
-
-cache_dirs=("crates" "rust-versions" "clippy-lints" "docs")
-for dir in "${cache_dirs[@]}"; do
-    if [ -d "$ROOT_DIR/cache/$dir" ]; then
-        pass "cache/$dir exists"
-    else
-        warn "cache/$dir missing"
     fi
 done
 

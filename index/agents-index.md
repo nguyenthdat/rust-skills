@@ -7,7 +7,6 @@ Auto-generated index of all agents.
 | browser-fetcher | haiku | 0 | # Fetch |
 | clippy-researcher | haiku | 0 | # URL |
 | crate-researcher | haiku | 0 | # Fetch |
-| docs-cache | haiku | 0 | # Cache Directory |
 | docs-researcher | haiku | 0 | # Fetch |
 | rust-changelog | haiku | 0 | # URL |
 | std-docs-researcher | haiku | 0 | # URL Patterns |

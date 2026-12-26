@@ -37,8 +37,6 @@
 | Skill | 功能 |
 |-------|------|
 | **rust-router** | 入口路由，识别问题层级和领域 |
-| **_meta/reasoning-framework** | 三层追溯方法论 |
-| **_meta/layer-definitions** | L1/L2/L3 定义 |
 
 #### Layer 1: 语言机制 (HOW)
 
@@ -310,10 +308,8 @@
 
 | 数据类型 | TTL | 说明 |
 |----------|-----|------|
-| Rust 版本 | 168h | 发布不频繁 |
-| Crate 信息 | 24h | 更新较频繁 |
-| API 文档 | 72h | 相对稳定 |
-| Clippy Lints | 168h | 跟随 Rust 版本 |
+| Crate API 文档 | 7 天 | docs-researcher |
+| std 文档 | 30 天 | std-docs-researcher |
 
 ### 工作流程
 
@@ -329,9 +325,8 @@
     ▼
 ┌─────────────────────────────────────────┐
 │ crate-researcher agent                   │
-│ 1. 检查缓存 (24h TTL)                   │
-│ 2. 若过期，从 lib.rs 获取               │
-│ 3. 返回: 版本、features、changelog      │
+│ 1. 从 lib.rs 获取                       │
+│ 2. 返回: 版本、features、changelog      │
 └─────────────────────────────────────────┘
     │
     ▼

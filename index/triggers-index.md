@@ -141,14 +141,7 @@ When multiple skills match, use this priority:
 | Document | Purpose |
 |----------|---------|
 | [skills-index.md](./skills-index.md) | Complete skill catalog with descriptions |
-| [meta-questions.md](./meta-questions.md) | Meta-question category definitions |
 | [domain-extensions.md](./domain-extensions.md) | Domain-specific code ranges |
-
-### Framework
-
-| File | Purpose |
-|------|---------|
-| [../_meta/reasoning-framework.md](../_meta/reasoning-framework.md) | How to trace through cognitive layers |
 
 ### Router
 

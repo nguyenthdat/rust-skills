@@ -370,7 +370,6 @@ Solution: [follows Web best practices]
 | `.claude/hooks/rust-skill-eval-hook.sh` | Hook script |
 | `hooks/hooks.json` | Plugin hook config |
 | `.claude-plugin/plugin.json` | Plugin manifest |
-| `_meta/reasoning-framework.md` | Core reasoning docs |
 
 ### Plugin.json Required Fields
 

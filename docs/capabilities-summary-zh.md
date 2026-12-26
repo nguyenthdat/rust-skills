@@ -182,13 +182,6 @@
 | `/rust-review file` | 轻量级 clippy 审查 |
 | `/audit [security\|safety\|concurrency\|full]` | 重量级审计 |
 
-### 缓存命令
-
-| 命令 | 用途 |
-|------|------|
-| `/cache-status [--verbose]` | 显示缓存状态 |
-| `/cache-clean [--all\|--expired\|crate]` | 清理缓存 |
-
 ### 动态 Skill 命令
 
 | 命令 | 用途 |
@@ -242,18 +235,6 @@ unsafe {
 
 ---
 
-## 元认知框架 (_meta/)
-
-| 文件 | 用途 |
-|------|------|
-| **reasoning-framework.md** | 三层追溯方法论 |
-| **layer-definitions.md** | L1/L2/L3 范围和信号 |
-| **error-protocol.md** | 3-Strike 升级规则 |
-| **externalization.md** | 文件系统作为外部记忆 |
-| **hooks-patterns.md** | 认知触发器模式 |
-
----
-
 ## Hook 系统
 
 ### 触发关键词 (400+)
@@ -278,20 +259,12 @@ unsafe {
 
 ## 缓存系统
 
-### 配置
+两个文档 agent 将页面缓存在 `~/.claude/cache/rust-docs/`：
 
-| 缓存 | TTL | 用途 |
-|------|-----|------|
-| Crates | 24h | Crate 元数据 |
-| Rust 版本 | 168h | 发布信息 |
-| 文档 | 72h | API 文档 |
-| Clippy Lints | 168h | Lint 数据 |
-
-### 特性
-
-- 自动清理过期条目
-- Stale-while-revalidate 策略
-- 每类别大小限制
+| Agent | TTL | 用途 |
+|-------|-----|------|
+| docs-researcher | 7 天 | Crate API 文档 |
+| std-docs-researcher | 30 天 | std 文档 |
 
 ---
 

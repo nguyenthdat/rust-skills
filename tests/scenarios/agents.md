@@ -6,41 +6,28 @@
 **Prompt:** "What's the latest version of tokio?"
 **Expected Agent:** crate-researcher
 **Expected Sources (priority order):**
-1. cache/crates/tokio.json (if exists and fresh)
-2. crates.io API or lib.rs
-3. cargo search (last resort)
+1. crates.io API or lib.rs
+2. cargo search (last resort)
 
 **Verification:**
 - [ ] Agent launched correctly
 - [ ] Returns version number
 - [ ] Returns features list
-- [ ] Cache updated after fetch
 
 ### Test 2: Less Popular Crate
 **Prompt:** "Info about the 'thirtyfour' crate"
 **Expected Agent:** crate-researcher
 **Verification:**
-- [ ] Falls back correctly if not in cache
 - [ ] Returns accurate info
-
-### Test 3: Cache Hit
-**Setup:** Create cache/crates/serde.json with recent timestamp
-**Prompt:** "serde latest version"
-**Verification:**
-- [ ] Returns cached data
-- [ ] Response indicates "Cached: yes"
-- [ ] No network fetch
 
 ---
 
 ## Rust-Changelog Tests
 
-### Test 4: Specific Version Query
+### Test 3: Specific Version Query
 **Prompt:** "What's new in Rust 1.75?"
 **Expected Agent:** rust-changelog
-**Expected Sources (priority order):**
-1. cache/rust-versions/1.75.json
-2. releases.rs
+**Expected Source:** releases.rs
 
 **Verification:**
 - [ ] Agent launched correctly
@@ -48,7 +35,7 @@
 - [ ] Returns key features
 - [ ] Returns stabilized APIs
 
-### Test 5: Latest Version Query
+### Test 4: Latest Version Query
 **Prompt:** "Latest Rust version features"
 **Expected Agent:** rust-changelog
 **Verification:**
@@ -59,7 +46,7 @@
 
 ## Docs-Researcher Tests
 
-### Test 6: API Documentation Query
+### Test 5: API Documentation Query
 **Prompt:** "How to use tokio::spawn?"
 **Expected Agent:** docs-researcher
 **Verification:**
@@ -68,7 +55,7 @@
 - [ ] Returns examples
 - [ ] Returns parameters
 
-### Test 7: Module Documentation
+### Test 6: Module Documentation
 **Prompt:** "What's in tokio::sync?"
 **Expected Agent:** docs-researcher
 **Verification:**
@@ -79,7 +66,7 @@
 
 ## Clippy-Researcher Tests
 
-### Test 8: Lint Query
+### Test 7: Lint Query
 **Prompt:** "/guideline --clippy redundant_clone"
 **Expected Agent:** clippy-researcher
 **Verification:**
@@ -87,7 +74,7 @@
 - [ ] Maps to guideline rule
 - [ ] Provides fix suggestion
 
-### Test 9: Unknown Lint
+### Test 8: Unknown Lint
 **Prompt:** "/guideline --clippy nonexistent_lint"
 **Verification:**
 - [ ] Graceful error handling
@@ -95,33 +82,9 @@
 
 ---
 
-## Cache Behavior Tests
-
-### Test 10: Cache Expiry
-**Setup:**
-1. Create cache/crates/test.json with timestamp 48 hours ago
-2. Set TTL to 24 hours
-
-**Prompt:** "test crate info"
-**Verification:**
-- [ ] Detects expired cache
-- [ ] Fetches fresh data
-- [ ] Updates cache
-
-### Test 11: Stale-While-Revalidate
-**Setup:**
-1. Create expired cache
-2. Simulate network failure
-
-**Verification:**
-- [ ] Returns stale data with warning
-- [ ] Indicates data may be outdated
-
----
-
 ## Error Handling Tests
 
-### Test 12: Network Failure
+### Test 9: Network Failure
 **Setup:** Simulate no network access to crates.io and lib.rs
 **Prompt:** "latest serde version"
 **Verification:**
@@ -129,25 +92,23 @@
 - [ ] Returns data (possibly less detailed)
 - [ ] Logs the fallback
 
-### Test 13: Invalid Crate
+### Test 10: Invalid Crate
 **Prompt:** "info about nonexistent-crate-xyz"
 **Verification:**
 - [ ] Returns "crate not found"
-- [ ] Does not cache error
 - [ ] Suggests similar crates if possible
 
 ---
 
 ## Concurrent Agent Tests
 
-### Test 14: Parallel Crate Queries
+### Test 11: Parallel Crate Queries
 **Prompt:** "Compare tokio vs async-std"
 **Verification:**
 - [ ] Launches multiple agents if needed
 - [ ] Aggregates results
-- [ ] No race conditions in cache
 
-### Test 15: Agent + Skill Combination
+### Test 12: Agent + Skill Combination
 **Prompt:** "How to use async/await with tokio?"
 **Verification:**
 - [ ] mechanic-concurrency skill content
@@ -158,16 +119,8 @@
 
 ## Performance Tests
 
-### Test 16: Cache Speed
-**Setup:** Warm cache
-**Prompt:** "serde version"
-**Verification:**
-- [ ] Response < 1 second
-- [ ] No network calls
-
-### Test 17: Cold Start
-**Prompt:** New crate query (no cache)
+### Test 13: Cold Start
+**Prompt:** New crate query
 **Verification:**
 - [ ] Agent launches correctly
 - [ ] Reasonable response time
-- [ ] Cache populated for next query

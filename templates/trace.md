@@ -64,7 +64,7 @@
 - **Learning**: <!-- what was learned -->
 
 ### Attempt 3 (Escalation Point)
-<!-- If reaching 3 attempts, escalate per error-protocol.md -->
+<!-- If reaching 3 attempts, move to the next layer -->
 - **Time**: <!-- timestamp -->
 - **Escalation**: <!-- which direction: L1→L2 or L2→L3 -->
 - **New Approach**: <!-- approach after escalation -->

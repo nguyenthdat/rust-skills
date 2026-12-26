@@ -182,13 +182,6 @@ User Question
 | `/rust-review file` | Lightweight clippy review |
 | `/audit [security\|safety\|concurrency\|full]` | Heavy-weight audit |
 
-### Cache Commands
-
-| Command | Purpose |
-|---------|---------|
-| `/cache-status [--verbose]` | Show cache status |
-| `/cache-clean [--all\|--expired\|crate]` | Clean cache |
-
 ### Dynamic Skill Commands
 
 | Command | Purpose |
@@ -242,18 +235,6 @@ unsafe {
 
 ---
 
-## Meta-Cognition Framework (_meta/)
-
-| File | Purpose |
-|------|---------|
-| **reasoning-framework.md** | Three-layer tracing methodology |
-| **layer-definitions.md** | L1/L2/L3 scope and signals |
-| **error-protocol.md** | 3-Strike escalation rule |
-| **externalization.md** | Filesystem as external memory |
-| **hooks-patterns.md** | Cognitive trigger patterns |
-
----
-
 ## Hook System
 
 ### Trigger Keywords (400+)
@@ -278,20 +259,12 @@ unsafe {
 
 ## Caching System
 
-### Configuration
+The two documentation agents cache pages under `~/.claude/cache/rust-docs/`:
 
-| Cache | TTL | Purpose |
+| Agent | TTL | Purpose |
 |-------|-----|---------|
-| Crates | 24h | Crate metadata |
-| Rust Versions | 168h | Release info |
-| Docs | 72h | API documentation |
-| Clippy Lints | 168h | Lint data |
-
-### Features
-
-- Auto-cleanup of expired entries
-- Stale-while-revalidate strategy
-- Size limits per category
+| docs-researcher | 7 days | Crate API documentation |
+| std-docs-researcher | 30 days | std documentation |
 
 ---
 

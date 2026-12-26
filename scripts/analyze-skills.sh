@@ -143,27 +143,6 @@ fi
 echo ""
 
 # =====================================
-# Cache Status
-# =====================================
-echo "## Cache Status"
-echo ""
-
-if [ -d "$ROOT_DIR/cache" ]; then
-    echo "Cache directories:"
-    for cache_dir in "$ROOT_DIR"/cache/*/; do
-        if [ -d "$cache_dir" ]; then
-            dir_name=$(basename "$cache_dir")
-            file_count=$(find "$cache_dir" -type f 2>/dev/null | wc -l | tr -d ' ')
-            echo "  - $dir_name: $file_count entries"
-        fi
-    done
-else
-    echo "Cache not initialized"
-fi
-
-echo ""
-
-# =====================================
 # Summary
 # =====================================
 echo "======================================"

@@ -139,7 +139,6 @@ required_dirs=(
     "skills"
     "agents"
     "commands"
-    "cache"
     "tests"
     "templates"
 )

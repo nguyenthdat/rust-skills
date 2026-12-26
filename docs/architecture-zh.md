@@ -130,19 +130,6 @@ rust-skills/
 │   ├── sync-crate-skills.md
 │   └── ...
 │
-├── _meta/                       # 元认知框架
-│   ├── reasoning-framework.md
-│   ├── layer-definitions.md
-│   ├── error-protocol.md
-│   ├── externalization.md
-│   └── hooks-patterns.md
-│
-├── cache/                       # 缓存
-│   ├── config.yaml
-│   ├── crates/
-│   ├── rust-versions/
-│   └── docs/
-│
 ├── docs/                        # 文档
 │   ├── capabilities-summary.md
 │   ├── capabilities-summary-zh.md
@@ -604,7 +591,6 @@ description: "CRITICAL: Use for [domain]. Triggers on: keyword1, keyword2"
 | 知识层 | skills/* | 认知框架，决策指引 |
 | 扩展层 | ~/.claude/skills/ | 动态生成的 crate skills |
 | 数据层 | agents/* | 实时获取最新信息 |
-| 缓存层 | cache/ | 减少重复请求 |
 
 ### 设计原则
 

@@ -6,8 +6,6 @@ Available slash commands.
 |---------|-------|-------------|
 | /achievement | `[list\|stats\|reset]` | View coding achievements, stats, and pro... |
 | /audit | `` | Heavy-weight security and safety audit u... |
-| /cache-clean | `` | Clean cached Rust documentation.... |
-| /cache-status | `` | Show the status of cached Rust documenta... |
 | /clean-crate-skills | `` | Remove dynamically generated crate skill... |
 | /crate-info | `` | Get information about a Rust crate inclu... |
 | /create-llms-for-skills | `` | Read target URLs and write llms.txt |

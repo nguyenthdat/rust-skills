@@ -87,14 +87,7 @@ Complete index of all rust-skills with descriptions.
 | Document | Purpose |
 |----------|---------|
 | [triggers-index.md](./triggers-index.md) | Keyword-to-skill mapping |
-| [meta-questions.md](./meta-questions.md) | Meta-question category definitions |
 | [domain-extensions.md](./domain-extensions.md) | Domain-specific code ranges |
-
-### Framework
-
-| File | Purpose |
-|------|---------|
-| [../_meta/reasoning-framework.md](../_meta/reasoning-framework.md) | Cognitive layer tracing |
 
 ### Router
 
