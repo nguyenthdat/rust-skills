@@ -25,6 +25,11 @@ You will receive:
 | IoT | domain-iot | Offline-first, power, security |
 | Machine Learning | domain-ml | Memory efficiency, GPU |
 | Desktop | domain-desktop | GPUI Kit as the default |
+| macOS | domain-macos | `objc2` family, main thread, signing |
+| Windows | domain-windows | windows-rs crates, UTF-16, handles |
+| Linux | domain-linux | `rustix`, `zbus`, kernel differences |
+| Android | domain-android | `cargo-ndk`, `jni`, 16 KB pages |
+| iOS | domain-ios | XCFramework, `objc2-ui-kit`, main thread |
 
 ## Task
 

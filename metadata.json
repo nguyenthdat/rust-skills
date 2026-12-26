@@ -1,6 +1,6 @@
 {
   "name": "rust-skills",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "Comprehensive Rust learning and development skills for Claude",
   "author": "ZhangHanDong",
   "license": "MIT",
@@ -8,11 +8,11 @@
 
   "stats": {
     "meta_skills": 14,
-    "domain_skills": 8,
-    "core_skills": 8,
+    "domain_skills": 13,
+    "core_skills": 9,
     "utility_skills": 4,
     "experimental_skills": 1,
-    "total_skills": 41,
+    "total_skills": 47,
     "unsafe_rules": 47,
     "coding_guidelines": {
       "p_rules": 80,
@@ -32,6 +32,7 @@
       "rust-modern-features",
       "rust-design-patterns",
       "rust-verify",
+      "rust-obfuscate",
       "ffi-boltffi"
     ],
     "layer1_language_mechanics": [
@@ -60,7 +61,12 @@
       "domain-cloud-native",
       "domain-iot",
       "domain-ml",
-      "domain-desktop"
+      "domain-desktop",
+      "domain-macos",
+      "domain-windows",
+      "domain-linux",
+      "domain-android",
+      "domain-ios"
     ],
     "utility": [
       "rust-daily",

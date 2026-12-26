@@ -5,6 +5,15 @@ All notable changes to rust-skills will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.0] - 2026-12-26
+
+### Added
+- `domain-macos`, `domain-windows`, `domain-linux`, `domain-android`, `domain-ios`: which crates to use for each
+  system's own APIs, and the rules of that system.
+- `rust-obfuscate`: make a Rust binary harder to reverse engineer. It loads only on the word "obfuscate".
+
+---
+
 ## [2.5.0] - 2026-12-26
 
 ### Added

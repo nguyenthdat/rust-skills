@@ -17,7 +17,7 @@ globs: ["**/Cargo.toml", "**/*.rs"]
 
 # Rust Question Router
 
-> **Version:** 2.5.0 | **Last Updated:** 2026-12-26 | **Rust baseline:** 1.101 stable
+> **Version:** 2.6.0 | **Last Updated:** 2026-12-26 | **Rust baseline:** 1.101 stable
 
 ## Meta-Cognition Framework
 
@@ -137,6 +137,11 @@ pedantic = { level = "warn", priority = -1 }
 | fintech, trading, decimal, currency | domain-fintech |
 | ml, tensor, model, inference, MLOps | domain-ml |
 | desktop app, GUI, GPUI | domain-desktop |
+| macOS, AppKit, objc2, Keychain, launchd | domain-macos |
+| Windows API, Win32, COM, registry, Windows service | domain-windows |
+| Linux syscall, D-Bus, systemd, io_uring, eBPF, Landlock | domain-linux |
+| Android, NDK, JNI, logcat | domain-android |
+| iOS, UIKit, Swift, XCFramework | domain-ios |
 | kubernetes, docker, grpc, microservice | domain-cloud-native |
 | embedded, sensor, mqtt, iot | domain-iot |
 | web server, HTTP, REST, axum, actix | domain-web |

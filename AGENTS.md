@@ -32,6 +32,8 @@ Route Rust questions to appropriate skills:
 - Unsafe code, fuzzing → unsafe-checker
 - Proofs with Verus, what to test → rust-verify
 - Desktop GUI apps → domain-desktop (GPUI Kit)
+- One operating system's own APIs → domain-macos, domain-windows, domain-linux, domain-android, domain-ios
+- The word "obfuscate" only → rust-obfuscate
 - ML and MLOps → domain-ml
 
 ### 2. Code Style

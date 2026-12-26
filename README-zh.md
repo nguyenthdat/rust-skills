@@ -4,7 +4,7 @@
 
 > 基于元认知框架的 AI Rust 开发助手
 
-[![Version](https://img.shields.io/badge/version-2.5.0-green.svg)](https://github.com/actionbook/rust-skills/releases)
+[![Version](https://img.shields.io/badge/version-2.6.0-green.svg)](https://github.com/actionbook/rust-skills/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugin-blue)](https://github.com/anthropics/claude-code)
 
@@ -140,7 +140,7 @@ claude --plugin-dir /path/to/rust-skills
 
 | 功能 | Plugin（Marketplace） | Plugin（本地） | Skills-only（NPX/CoWork/手动） |
 |------|---------------------|---------------|-------------------------------|
-| 全部 41 个 Skills | ✅ | ✅ | ✅ |
+| 全部 47 个 Skills | ✅ | ✅ | ✅ |
 | 自动触发元认知 | ✅ | ✅ | ❌（手动调用） |
 | Hook 路由 | ✅ | ✅ | ❌ |
 | 后台 Agents | ✅ | ✅ | ✅（内联回退） |
@@ -213,6 +213,7 @@ Layer 1: 语言机制 (HOW - 怎么做)
 | m15-anti-pattern | 这个模式隐藏了设计问题吗？ | code smell, 常见错误 |
 | rust-design-patterns | 哪种模式适合这个问题？ | 设计模式, state machine, builder |
 | rust-verify | 哪些该证明，哪些该测试？ | Verus, 形式化验证 |
+| rust-obfuscate | 如何让二进制更难逆向？ | 仅限 "obfuscate" 一词 |
 
 ### Layer 3: 领域约束 (domain-*)
 
@@ -221,6 +222,11 @@ Layer 1: 语言机制 (HOW - 怎么做)
 | domain-fintech | 金融科技 | 审计追踪, 精度, 一致性 |
 | domain-ml | 机器学习 | 内存效率, GPU 加速 |
 | domain-desktop | 桌面应用 | GPUI Kit |
+| domain-macos | macOS | `objc2` family, main thread, signing |
+| domain-windows | Windows | windows-rs crates, UTF-16, handles |
+| domain-linux | Linux | `rustix`, `zbus`, kernel differences |
+| domain-android | Android | `cargo-ndk`, `jni`, 16 KB pages |
+| domain-ios | iOS | XCFramework, `objc2-ui-kit`, main thread |
 | domain-cloud-native | 云原生 | 12-Factor, 可观测性, 优雅关闭 |
 | domain-iot | 物联网 | 离线优先, 功耗管理, 安全 |
 | domain-web | Web 服务 | 无状态, 延迟 SLA, 并发 |

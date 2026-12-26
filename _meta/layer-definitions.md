@@ -157,6 +157,11 @@ domain-embedded  → Embedded system constraints
 domain-iot       → IoT device constraints
 domain-ml        → Machine learning constraints
 domain-desktop   → Desktop application constraints
+domain-macos     → macOS system constraints
+domain-windows   → Windows system constraints
+domain-linux     → Linux system constraints
+domain-android   → Android system constraints
+domain-ios       → iOS system constraints
 domain-cloud-native → Cloud infrastructure constraints
 ```
 

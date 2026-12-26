@@ -43,6 +43,7 @@ Complete index of all rust-skills with descriptions.
 | rust-modern-features | Rust 1.86 → 1.101 features | never type, let chains, new std APIs, MSRV |
 | unsafe-checker | Unsafe code review and FFI guidance | unsafe, FFI, raw pointer, transmute |
 | rust-verify | Prove logic with Verus, test the glue | Verus, proof, requires, ensures |
+| rust-obfuscate | Make a binary harder to reverse, only on "obfuscate" | obfstr, strip, trim-paths, LLVM pass |
 
 ---
 
@@ -57,6 +58,11 @@ Complete index of all rust-skills with descriptions.
 | domain-embedded | Embedded Systems | no_std, microcontroller, firmware |
 | domain-ml | Machine Learning | tensor, model, inference, ndarray |
 | domain-desktop | Desktop Apps | GPUI Kit, GUI, native window |
+| domain-macos | macOS | macOS, AppKit, objc2, Keychain, launchd |
+| domain-windows | Windows | Windows API, Win32, COM, registry, Windows service |
+| domain-linux | Linux | Linux syscall, D-Bus, systemd, io_uring, eBPF, Landlock |
+| domain-android | Android | Android, NDK, JNI, logcat |
+| domain-ios | iOS | iOS, UIKit, Swift, XCFramework |
 | domain-iot | Internet of Things | sensor, mqtt, embedded, edge |
 
 ---

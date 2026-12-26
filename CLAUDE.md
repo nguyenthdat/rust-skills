@@ -47,6 +47,12 @@ This is advice, not a requirement.
 | unsafe/FFI/raw pointer/fuzzing/proptest | unsafe-checker |
 | Verus/proof/what to test | rust-verify |
 | desktop GUI app | domain-desktop (GPUI Kit) |
+| macOS, AppKit, objc2, Keychain, launchd | domain-macos |
+| Windows API, Win32, COM, registry, Windows service | domain-windows |
+| Linux syscall, D-Bus, systemd, io_uring, eBPF, Landlock | domain-linux |
+| Android, NDK, JNI, logcat | domain-android |
+| iOS, UIKit, Swift, XCFramework | domain-ios |
+| the word "obfuscate" only | rust-obfuscate |
 | ML/MLOps | domain-ml |
 | design pattern/state machine/builder/strategy/actor | rust-design-patterns |
 | domain model/DDD | m09-domain |

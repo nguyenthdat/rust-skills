@@ -64,6 +64,11 @@ Complete mapping of keywords to skills.
 | embedded, no_std, microcontroller, firmware | domain-embedded |
 | ML, tensor, model, inference, ndarray, MLOps | domain-ml |
 | desktop app, GUI, GPUI | domain-desktop |
+| macOS, AppKit, objc2, Keychain, launchd | domain-macos |
+| Windows API, Win32, COM, registry, Windows service | domain-windows |
+| Linux syscall, D-Bus, systemd, io_uring, eBPF, Landlock | domain-linux |
+| Android, NDK, JNI, logcat | domain-android |
+| iOS, UIKit, Swift, XCFramework | domain-ios |
 | IoT, sensor, mqtt, edge | domain-iot |
 
 ---
