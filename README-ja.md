@@ -4,7 +4,7 @@
 
 **Claude Code、omp、Antigravity 向けの Rust スキル集**
 
-[![Version](https://img.shields.io/badge/version-2.9.0-green.svg)](https://github.com/nguyenthdat/rust-skills/releases)
+[![Version](https://img.shields.io/badge/version-2.9.1-green.svg)](https://github.com/nguyenthdat/rust-skills/releases)
 [![Rust](https://img.shields.io/badge/rust-1.101-orange.svg)](https://releases.rs)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 

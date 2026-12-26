@@ -13,7 +13,7 @@ globs: ["**/Cargo.toml", "**/*.rs"]
 
 # Rust Router
 
-> **Version:** 2.9.0 | **Last Updated:** 2026-12-26 | **Rust baseline:** 1.101 stable
+> **Version:** 2.9.1 | **Last Updated:** 2026-12-27 | **Rust baseline:** 1.101 stable
 
 Find the rows that match, **read those skills before you answer**, and only those. Every skill below is manual.
 

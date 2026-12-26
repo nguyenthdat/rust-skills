@@ -1,6 +1,6 @@
 {
   "name": "rust-skills",
-  "version": "2.9.0",
+  "version": "2.9.1",
   "description": "Comprehensive Rust learning and development skills for Claude Code, omp and Antigravity",
   "author": "nguyenthdat",
   "license": "MIT",
@@ -120,7 +120,7 @@
     "rust_version_coverage": "1.0 - 1.101"
   },
 
-  "last_updated": "2026-12-26",
+  "last_updated": "2026-12-27",
   "quality_checks": {
     "skill_frontmatter": true,
     "agent_tools_declared": true,
