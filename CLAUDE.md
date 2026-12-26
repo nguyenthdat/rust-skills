@@ -1,160 +1,72 @@
 # Rust Skills - Claude Instructions
 
-## CRITICAL: Negotiation Protocol Check (BEFORE ANY SKILL)
+## How to use these skills
 
-**STOP! Before loading ANY skill, check if negotiation is required:**
+1. For a Rust question or Rust code, load the skill that fits (table below). If unsure, start with `rust-router`.
+2. If the project belongs to a domain (web, CLI, fintech, embedded, ...), load that `domain-*` skill too. Its
+   constraints decide between fixes that all compile.
+3. For versions and release news, check a live source (`rust-learner` and its agents, or the web). Do not answer
+   from memory.
+4. Answer directly: the recommendation first, then the reason. No fixed report format.
 
-| Query Contains | Action |
-|----------------|--------|
-| "比较", "对比", "compare", "vs", "versus", "区别", "difference" | **MUST invoke rust-router FIRST** |
-| "最佳实践", "best practice", "推荐", "recommend" | **MUST invoke rust-router FIRST** |
-| Domain keyword + error (e.g., "交易系统 E0382", "web API Send") | **MUST invoke rust-router FIRST** |
-| Two or more technologies (e.g., "tokio 和 async-std") | **MUST invoke rust-router FIRST** |
+## Enum first
 
-**When negotiation is required, your response MUST include:**
+If every valid value is known, the type is an `enum`, not a string.
 
-```markdown
-## Negotiation Analysis
+- No `status: String`, `kind: &str`, `const MODES: &[&str]` or `match s.as_str()` for a fixed set.
+- Parse text into the enum once, at the boundary (`FromStr`, serde, clap `ValueEnum`, sqlx).
+- Match on variants without `_ =>`, so a new variant shows every place to update.
+- Return an error enum, not `Result<_, String>`.
+- Keep strings for open data: names, paths, URLs, user text, word lists.
 
-**Query Type:** [Comparative | Cross-domain | Synthesis | Ambiguous]
-**Negotiation:** Enabled
+Template and migration steps: `skills/m05-type-driven/enum-first.md`.
 
-### Source Assessment
-[For each information source:]
-- **Confidence:** HIGH | MEDIUM | LOW | UNCERTAIN
-- **Gaps:** [What's missing]
-- **Coverage:** [X]%
-
-## Synthesized Answer
-[Your answer]
-
-**Overall Confidence:** [Level]
-**Disclosed Gaps:** [What user should know is missing]
-```
-
-**DO NOT skip directly to tokio-basics, ratatui-*, or other specialized skills for comparison queries!**
-
----
-
-## CRITICAL: Rust-Router First
-
-**For ANY Rust-related question, ALWAYS invoke `rust-router` skill FIRST.**
-
-This is NON-NEGOTIABLE. Do NOT:
-- Use WebSearch for Rust questions
-- Answer from memory without invoking skill
-- Skip to specialized skills without checking router
-
-### What Triggers Rust-Router?
-
-ANY question containing:
-- Rust, cargo, crate, rustc, Cargo.toml
-- Question words + Rust context
-- Error codes: E0XXX
-- Code writing requests in Rust
-- ANY question while in a Rust project (*.rs, Cargo.toml)
-
-### Workflow
-
-```
-User Question
-     |
-[1] Invoke: Skill(rust-router)
-     |
-[2] Read rust-router content -> Identify category (m01-m15, etc.)
-     |
-[3] Invoke specialized skill if needed (e.g., m01-ownership)
-     |
-[4] Answer based on skill knowledge
-```
-
-## Routing Table (in rust-router)
+## Routing
 
 | User Intent | Route To |
 |-------------|----------|
 | ownership/borrow/lifetime/E0382/E0597 | m01-ownership |
 | Box/Rc/Arc/smart pointers | m02-resource |
 | mut/Cell/RefCell/interior mutability | m03-mutability |
-| generic/trait/E0277/E0308 | m04-zero-cost |
-| newtype/type state/PhantomData | m05-type-driven |
+| generic/trait/dyn/E0277/E0308 | m04-zero-cost |
+| enum vs string/newtype/type state/PhantomData | m05-type-driven |
 | Result/Option/error handling/panic | m06-error-handling |
-| async/await/concurrency/thread/Send/Sync | m07-concurrency |
+| async/await/concurrency/thread/Send/Sync/tokio | m07-concurrency |
 | unsafe/FFI/raw pointer | unsafe-checker |
+| design pattern/state machine/builder/strategy/actor | rust-design-patterns |
 | domain model/DDD | m09-domain |
 | performance/benchmark | m10-performance |
-| crate/dependency/ecosystem | m11-ecosystem |
+| crate/dependency/ecosystem/serialization format | m11-ecosystem |
 | RAII/Drop/resource lifecycle | m12-lifecycle |
 | domain error/retry/circuit breaker | m13-domain-error |
 | learning Rust/mental model/why | m14-mental-model |
 | anti-pattern/code smell/common mistakes | m15-anti-pattern |
 | Rust version/crate version/latest features | rust-learner |
 | code style/naming/clippy/Google style | coding-guidelines |
-| tokio related | tokio-* skills |
 | never type/let chains/new std APIs/MSRV idioms | rust-modern-features |
 | bindings/export to Swift, Kotlin, Python, C#, WASM | ffi-boltffi |
-| serialization format (capnp/protobuf/json) | m11-ecosystem |
 
-## Special Cases
-
-### Rust Version / Crate Info
-```
-User: "What's new in latest Rust" / "tokio latest version"
--> Invoke: rust-learner
--> Use agent: rust-changelog / crate-researcher
--> DO NOT use WebSearch
-```
-
-### Writing Rust Code
-```
-User: "Help me write an async HTTP server"
--> Invoke: rust-router (identify: async + web)
--> Invoke: m07-concurrency + domain-web
--> Check rust-learner for latest patterns
--> Write code
-```
-
-### Error Debugging
-```
-User: "How to fix E0382"
--> Invoke: rust-router (identify: ownership error)
--> Invoke: m01-ownership
--> Explain fix patterns
-```
-
-## Agent Priority
-
-After invoking skills, use these agents for live data:
-
-| Need | Agent |
-|------|-------|
-| Rust release info | rust-changelog |
-| Crate version/info | crate-researcher |
-| API documentation | docs-researcher |
-| Clippy lint details | clippy-researcher |
-
-**Fallback to WebSearch ONLY if all agents fail.**
+Agents for live data: `rust-changelog` (releases), `crate-researcher` (crate versions), `docs-researcher` (API docs),
+`clippy-researcher` (lints).
 
 ## Default Project Settings
 
-When creating new Rust projects or Cargo.toml files, use these defaults:
+For new Rust projects:
 
 ```toml
 [package]
-edition = "2024"  # ALWAYS use latest stable edition
-rust-version = "1.100"  # Current stable (2026-11-12): never type `!`, allocator API, DropGuard
+edition = "2024"
+rust-version = "1.101"  # current stable (2026-12-24)
 
 [lints.rust]
 unsafe_code = "warn"
 
 [lints.clippy]
-all = "warn"
-pedantic = "warn"
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
 ```
 
-**Rules:**
-- ALWAYS use `edition = "2024"` (not 2021 or earlier)
-- Include `rust-version` for MSRV clarity (default `1.100`; write code using 1.100 idioms → see `rust-modern-features`)
-- Code style follows `coding-guidelines` incl. Google Rust Style Guide (`google-style.md`)
-- Rust → other languages (Swift/Kotlin/Java/C#/Python/WASM): use **BoltFFI** → see `ffi-boltffi`
-- Serialization priority: **Cap'n Proto → Protobuf → JSON** → see `m11-ecosystem/serialization.md`
-- Enable clippy lints by default
+- In an existing project, keep its `edition` and `rust-version`, and use only features that version has.
+- Code style follows `coding-guidelines`, including the Google Rust Style Guide (`google-style.md`).
+- Rust → other languages (Swift/Kotlin/Java/C#/Python/WASM): **BoltFFI**, see `ffi-boltffi`.
+- Serialization priority: **Cap'n Proto → Protobuf → JSON**, see `m11-ecosystem/serialization.md`.

@@ -26,7 +26,7 @@ Before choosing between generics and trait objects:
 | E0277 | "Add trait bound" | Is this abstraction at the right level? |
 | E0308 | "Fix the type" | Should types be unified or distinct? |
 | E0599 | "Import the trait" | Is the trait the right abstraction? |
-| E0038 | "Make object-safe" | Do we really need dynamic dispatch? |
+| E0038 | "Make it dyn compatible" | Do we really need dynamic dispatch? |
 
 ---
 
@@ -64,7 +64,7 @@ E0277 (trait bound not satisfied)
 | Persistent Error | Trace To | Question |
 |-----------------|----------|----------|
 | Complex trait bounds | m09-domain | Is the abstraction right? |
-| Object safety issues | m05-type-driven | Can typestate help? |
+| Dyn compatibility issues | m05-type-driven | Can typestate help? |
 | Type explosion | m10-performance | Accept dyn overhead? |
 
 ---
@@ -84,7 +84,8 @@ From design to implementation:
 
 "Need to return different types"
     ↓ Same type → impl Trait
-    ↓ Different types → Box<dyn Trait>
+    ↓ Closed set → enum
+    ↓ Open set → Box<dyn Trait>
 ```
 
 ---
@@ -118,7 +119,7 @@ fn process(x: Box<dyn Display>) { }  // owned
 | E0277 | Type doesn't impl trait | Add impl or change bound |
 | E0308 | Type mismatch | Check generic params |
 | E0599 | No method found | Import trait with `use` |
-| E0038 | Trait not object-safe | Use generics or redesign |
+| E0038 | Trait not dyn compatible | Use generics or redesign |
 
 ---
 
@@ -127,20 +128,21 @@ fn process(x: Box<dyn Display>) { }  // owned
 | Scenario | Choose | Why |
 |----------|--------|-----|
 | Performance critical | Generics | Zero runtime cost |
-| Heterogeneous collection | `dyn Trait` | Different types at runtime |
+| Heterogeneous collection, open set | `dyn Trait` | Different types at runtime |
 | Plugin architecture | `dyn Trait` | Unknown types at compile |
 | Reduce compile time | `dyn Trait` | Less monomorphization |
 | Small, known type set | `enum` | No indirection |
 
 ---
 
-## Object Safety
+## Dyn Compatibility (formerly "object safety")
 
-A trait is object-safe if it:
+A trait works as `dyn Trait` if it:
 - Doesn't have `Self: Sized` bound
 - Doesn't return `Self`
 - Doesn't have generic methods
-- Uses `where Self: Sized` for non-object-safe methods
+- Has no `async fn` or `-> impl Trait` methods (box the future, or use an enum)
+- Marks any method that breaks these rules `where Self: Sized`
 
 ---
 
@@ -151,7 +153,6 @@ A trait is object-safe if it:
 | Over-generic everything | Compile time, complexity | Concrete types when possible |
 | `dyn` for known types | Unnecessary indirection | Generics |
 | Complex trait hierarchies | Hard to understand | Simpler design |
-| Ignore object safety | Limits flexibility | Plan for dyn if needed |
 
 ---
 

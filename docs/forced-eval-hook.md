@@ -1,5 +1,8 @@
 # Forced Eval Hook 原理
 
+> **Since 2.2.0** the hook is a short reminder that runs only for Rust work. The forced output format, the matcher and the
+> negotiation protocol described in older documents are gone. This page is kept for history.
+
 > 解决 Claude Code Skills 自动触发不可靠的问题
 
 ## 问题背景

@@ -1,6 +1,6 @@
 ---
 name: m15-anti-pattern
-description: "Use when reviewing code for anti-patterns. Keywords: anti-pattern, common mistake, pitfall, code smell, bad practice, code review, is this an anti-pattern, better way to do this, common mistake to avoid, why is this bad, idiomatic way, beginner mistake, fighting borrow checker, clone everywhere, unwrap in production, should I refactor, 反模式, 常见错误, 代码异味, 最佳实践, 地道写法"
+description: "Use when reviewing code for anti-patterns. Keywords: stringly typed, anti-pattern, common mistake, pitfall, code smell, bad practice, code review, is this an anti-pattern, better way to do this, common mistake to avoid, why is this bad, idiomatic way, beginner mistake, fighting borrow checker, clone everywhere, unwrap in production, should I refactor, 反模式, 常见错误, 代码异味, 最佳实践, 地道写法"
 user-invocable: false
 ---
 
@@ -28,8 +28,10 @@ When reviewing code:
 | `Rc` when single owner | Unnecessary overhead | Simple ownership |
 | `unsafe` for convenience | UB risk | Find safe pattern |
 | OOP via `Deref` | Misleading API | Composition, traits |
+| Strings for a fixed set (`status: String`, `&[&str]`) | Typos compile, cases are missed | `enum`, see `../m05-type-driven/enum-first.md` |
+| `_ =>` on your own enum | Hides a new variant | List the variants |
 | Giant match arms | Unmaintainable | Extract to methods |
-| `String` everywhere | Allocation waste | `&str`, `Cow<str>` |
+| `String` parameter that is only read | Allocation waste | `&str` |
 | Ignoring `#[must_use]` | Lost errors | Handle or `let _ =` |
 
 ---
@@ -95,7 +97,7 @@ To implementation (Layer 1):
 |------|---------|-----|
 | 1 | Clone to escape borrow checker | Use references |
 | 2 | Unwrap in production | Propagate with `?` |
-| 3 | String for everything | Use `&str` |
+| 3 | Strings for status, kind, mode | `enum`, parsed once at the edge |
 | 4 | Index loops | Use iterators |
 | 5 | Fighting lifetimes | Restructure to own data |
 
@@ -105,10 +107,11 @@ To implementation (Layer 1):
 |-------|-----------|-------------|
 | Many `.clone()` | Ownership unclear | Clarify data flow |
 | Many `.unwrap()` | Error handling missing | Add proper handling |
-| Many `pub` fields | Encapsulation broken | Private + accessors |
+| `pub` fields that must agree | Invariant can break | Private fields, or one enum |
 | Deep nesting | Complex logic | Extract methods |
 | Long functions | Multiple responsibilities | Split |
-| Giant enums | Missing abstraction | Trait + types |
+| Several `bool`s and `Option`s describing one state | Impossible states allowed | State enum with data |
+| Same `match` on strings in many places | Missing type | Enum with methods |
 
 ---
 
@@ -118,7 +121,7 @@ To implementation (Layer 1):
 |-------|-------------------|-----|
 | E0382 use after move | Cloning vs ownership | Proper references |
 | Panic in production | Unwrap everywhere | ?, matching |
-| Slow performance | String for all text | &str, Cow |
+| Slow performance | Needless allocation | `&str`, `Cow` |
 | Borrow checker fights | Wrong structure | Restructure |
 | Memory bloat | Rc/Arc everywhere | Simple ownership |
 
@@ -129,11 +132,11 @@ To implementation (Layer 1):
 | Deprecated | Better |
 |------------|--------|
 | Index-based loops | `.iter()`, `.enumerate()` |
-| `collect::<Vec<_>>()` then iterate | Chain iterators |
+| `collect::<Vec<_>>()` only to loop once | Keep the iterator in a named variable |
 | Manual unsafe cell | `Cell`, `RefCell` |
-| `mem::transmute` for casts | `as` or `TryFrom` |
+| `mem::transmute` for casts | `From` / `TryFrom`; `as` only when truncation is meant |
 | Custom linked list | `Vec`, `VecDeque` |
-| `lazy_static!` | `std::sync::OnceLock` |
+| `lazy_static!` | `std::sync::LazyLock` |
 
 ---
 
@@ -143,10 +146,10 @@ To implementation (Layer 1):
 - [ ] No `.unwrap()` in library code
 - [ ] No `pub` fields with invariants
 - [ ] No index loops when iterator works
-- [ ] No `String` where `&str` suffices
+- [ ] No string where the valid values are a fixed set (use an enum)
+- [ ] No `String` parameter where `&str` suffices
 - [ ] No ignored `#[must_use]` warnings
 - [ ] No `unsafe` without SAFETY comment
-- [ ] No giant functions (>50 lines)
 
 ---
 
@@ -156,5 +159,6 @@ To implementation (Layer 1):
 |------|-----|
 | Ownership patterns | m01-ownership |
 | Error handling | m06-error-handling |
+| Choosing a pattern | rust-design-patterns |
 | Mental models | m14-mental-model |
 | Performance | m10-performance |

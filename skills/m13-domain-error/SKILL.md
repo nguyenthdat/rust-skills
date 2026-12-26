@@ -86,7 +86,7 @@ To implementation (Layer 1):
 
 "Need retry logic"
     ↓ m07-concurrency: async retry patterns
-    ↓ Crates: tokio-retry, backoff
+    ↓ Crates: backon, tokio-retry
 ```
 
 ---
@@ -107,8 +107,8 @@ To implementation (Layer 1):
 #[derive(thiserror::Error, Debug)]
 pub enum AppError {
     // User-facing
-    #[error("Invalid input: {0}")]
-    Validation(String),
+    #[error("invalid input: {0}")]
+    Validation(#[from] ValidationError), // an enum too, not a String
 
     // Transient (retryable)
     #[error("Service temporarily unavailable")]

@@ -28,6 +28,7 @@ Before modeling in code, understand:
 | Aggregate Root | struct owns children | Clear ownership tree |
 | Repository | trait | Abstracts persistence |
 | Domain Event | enum | Captures state changes |
+| Status, category, role | enum | `Copy`, matched exhaustively |
 | Service | impl block / free fn | Stateless operations |
 
 ---
@@ -157,7 +158,7 @@ mod order {
 
 | Mistake | Why Wrong | Better |
 |---------|-----------|--------|
-| Primitive obsession | No type safety | Newtype wrappers |
+| Primitive obsession | No type safety | Enum for a fixed set, newtype for the rest |
 | Public fields with invariants | Invariants violated | Private + accessor |
 | Leaked aggregate internals | Broken encapsulation | Methods on root |
 | String for semantic types | No validation | Validated newtype |
@@ -168,7 +169,8 @@ mod order {
 
 | When | See |
 |------|-----|
-| Type-driven implementation | m05-type-driven |
+| Enum, newtype, type state | m05-type-driven |
+| Pattern catalogue | rust-design-patterns |
 | Ownership for aggregates | m01-ownership |
 | Domain error handling | m13-domain-error |
 | Specific domain rules | domain-* |

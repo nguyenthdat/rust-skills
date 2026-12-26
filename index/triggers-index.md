@@ -21,7 +21,7 @@ Complete mapping of keywords to skills.
 | E0277 | Trait bound not satisfied | m04-zero-cost / m07-concurrency |
 | E0308 | Type mismatch | m04-zero-cost |
 | E0599 | No method found | m04-zero-cost |
-| E0038 | Trait not object-safe | m04-zero-cost |
+| E0038 | Trait not dyn compatible | m04-zero-cost |
 | E0433 | Cannot find crate/module | m11-ecosystem |
 
 ---
@@ -93,11 +93,12 @@ Complete mapping of keywords to skills.
 
 | Pattern | Action |
 |---------|--------|
-| "比较 X 和 Y" / "compare" / "vs" | Enable Negotiation Protocol |
-| "最佳实践" / "best practice" | Enable Negotiation Protocol |
-| Domain + Error (e.g., "交易系统 E0382") | Enable Negotiation Protocol |
-| Single error code (e.g., "E0382") | Direct lookup, no negotiation |
-| Single version query (e.g., "tokio 版本") | Direct lookup, no negotiation |
+| "比较 X 和 Y" / "compare" / "vs" | Load the skill for each side, answer with a recommendation |
+| Domain + Error (e.g., "交易系统 E0382") | Load both the domain and the error skill |
+| Single error code (e.g., "E0382") | Direct lookup |
+| Single version query (e.g., "tokio 版本") | Direct lookup |
+| status/kind/mode as string, `match` on strings | m05-type-driven `enum-first.md` |
+| "design pattern", "state machine", "builder" | rust-design-patterns |
 
 ---
 
@@ -107,7 +108,7 @@ When multiple skills match, use this priority:
 
 1. **Error codes** take highest priority (direct mapping)
 2. **Domain keywords** + error → load BOTH domain skill and error skill
-3. **Comparison queries** → enable negotiation, load multiple skills
+3. **Comparison queries** → load multiple skills
 4. **General keywords** → route to most specific skill
 
 ### Conflict Resolution
@@ -133,7 +134,6 @@ When multiple skills match, use this priority:
 | File | Purpose |
 |------|---------|
 | [../_meta/reasoning-framework.md](../_meta/reasoning-framework.md) | How to trace through cognitive layers |
-| [../_meta/negotiation-protocol.md](../_meta/negotiation-protocol.md) | When negotiation triggers |
 
 ### Router
 

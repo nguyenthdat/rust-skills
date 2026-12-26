@@ -22,7 +22,7 @@ scope:
 
 These rules are binding for library code, meaning code other projects use. For application code they are a strong recommendation, but simplicity beats reusability there, so do not generalize prematurely. Where this guide is silent, follow the Rust API Guidelines (rust-lang.github.io/api-guidelines).
 
-- **Use an `enum` instead of a `bool` parameter** when the meaning is not obvious at the call site: write `open(path, Mode::ReadOnly)`, not `open(path, true)`. If a `bool` stays, annotate it at the call: `f(/* recursive= */ true)`.
+- **Use an `enum` instead of a `bool` parameter** when the meaning is not obvious at the call site: write `open(path, Mode::ReadOnly)`, not `open(path, true)`. The same holds for a string parameter with a fixed set of values: `Mode`, not `mode: &str`. If a `bool` stays, annotate it at the call: `f(/* recursive= */ true)`.
 - **Take `impl Into<T>` only when call-site ergonomics are paramount** in a library API, and weigh it against code bloat. Application code should almost never take `impl Into<T>`.
 - **Prefer generics to `dyn Trait` parameters** in libraries (`T: Trait` or `impl Trait`): no vtable indirection, and calls can be inlined. Use `dyn` when code size matters.
 - **Prefer named fields to tuples** and to tuple structs with more than one field, because `.0` and `.1` quickly become unreadable. One-field newtypes and very local tuples are fine.

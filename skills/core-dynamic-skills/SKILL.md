@@ -9,7 +9,6 @@ agent: general-purpose
 
 # Dynamic Skills Manager
 
-> **Version:** 2.1.0 | **Last Updated:** 2025-01-27
 
 Orchestrates on-demand generation of crate-specific skills based on project dependencies.
 

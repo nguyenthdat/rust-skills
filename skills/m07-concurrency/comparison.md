@@ -170,7 +170,7 @@ impl SafeCounter {
 
 | Language | Model | Runtime |
 |----------|-------|---------|
-| Rust | async/await, zero-cost | tokio, async-std (bring your own) |
+| Rust | async/await, zero-cost | tokio, smol (bring your own) |
 | Go | goroutines | Built-in scheduler |
 | JavaScript | async/await, Promises | Event loop (single-threaded) |
 | Python | async/await | asyncio (single-threaded) |

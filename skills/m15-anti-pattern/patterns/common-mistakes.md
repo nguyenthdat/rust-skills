@@ -129,21 +129,8 @@ fn greet(name: &str) {
 greet("world");  // no allocation
 ```
 
-### 8. Format for Simple Concatenation
 
-```rust
-// ANTI-PATTERN: format overhead
-let greeting = format!("{}{}", "Hello, ", name);
-
-// BETTER for simple cases: push_str
-let mut greeting = String::from("Hello, ");
-greeting.push_str(name);
-
-// Or use + for String + &str
-let greeting = String::from("Hello, ") + name;
-```
-
-### 9. Repeated String Operations
+### 8. Repeated String Operations
 
 ```rust
 // ANTI-PATTERN: O(n²) allocations
@@ -167,7 +154,7 @@ for word in words {
 
 ## Collection Anti-Patterns
 
-### 10. Index Instead of Iterator
+### 9. Index Instead of Iterator
 
 ```rust
 // ANTI-PATTERN: bounds checking overhead
@@ -181,7 +168,7 @@ for item in &vec {
 }
 ```
 
-### 11. Collect Then Iterate
+### 10. Collect Then Iterate
 
 ```rust
 // ANTI-PATTERN: unnecessary allocation
@@ -196,36 +183,28 @@ for item in items.iter().filter(|x| x.valid) {
 }
 ```
 
-### 12. Wrong Collection Type
+### 11. String List as a Type
 
 ```rust
-// ANTI-PATTERN: Vec for frequent membership checks
-let allowed: Vec<&str> = vec!["a", "b", "c"];
-if allowed.contains(&input) { ... }  // O(n)
+// ANTI-PATTERN: the valid values are fixed, but the type is still text
+const MODES: &[&str] = &["fast", "safe"];
+if !MODES.contains(&input) { return Err("bad mode".to_string()); }
+run(input);  // every later `match` needs a `_ =>` arm
 
-// BETTER: HashSet for membership
-use std::collections::HashSet;
-let allowed: HashSet<&str> = ["a", "b", "c"].into();
-if allowed.contains(input) { ... }  // O(1)
+// BETTER: parse into an enum once
+enum Mode { Fast, Safe }
+let mode: Mode = input.parse()?;
+run(mode);
 ```
+
+For open data (words, hosts, ids) keep strings. Use a `HashSet` when the list is large; a short slice is fine.
 
 ---
 
 ## Concurrency Anti-Patterns
 
-### 13. Mutex for Read-Heavy Data
 
-```rust
-// ANTI-PATTERN: Mutex when mostly reading
-let data = Arc::new(Mutex::new(config));
-// All readers block each other
-
-// BETTER: RwLock for read-heavy workloads
-let data = Arc::new(RwLock::new(config));
-// Multiple readers can proceed in parallel
-```
-
-### 14. Holding Lock Across Await
+### 12. Holding Lock Across Await
 
 ```rust
 // ANTI-PATTERN: lock held across await
@@ -246,7 +225,7 @@ async fn good() {
 }
 ```
 
-### 15. Blocking in Async
+### 13. Blocking in Async
 
 ```rust
 // ANTI-PATTERN: blocking call in async
@@ -269,53 +248,52 @@ async fn compute() {
 
 ## Type System Anti-Patterns
 
-### 16. Stringly Typed
+### 14. Stringly Typed
 
 ```rust
 // ANTI-PATTERN: strings for everything
+struct Job { status: String, severity: String }
 fn connect(host: &str, port: &str, timeout: &str) { ... }
-connect("8080", "localhost", "30");  // wrong order!
+if job.status == "runing" { ... }  // typo compiles
 
-// BETTER: strong types
-struct Host(String);
-struct Port(u16);
-struct Timeout(Duration);
-
-fn connect(host: Host, port: Port, timeout: Timeout) { ... }
+// BETTER: enum for a fixed set, real types for the rest
+enum Status { Queued, Running, Done }
+struct Job { status: Status, severity: Severity }
+fn connect(host: &str, port: u16, timeout: Duration) { ... }
+if job.status == Status::Running { ... }
 ```
 
-### 17. Boolean Parameters
+Full template and migration steps: `../../m05-type-driven/enum-first.md`.
+
+### 15. Boolean Parameters
 
 ```rust
 // ANTI-PATTERN: what does true mean?
-fn fetch(url: &str, use_cache: bool, validate_ssl: bool) { ... }
+fn fetch(url: &str, use_cache: bool, validate_tls: bool) { ... }
 fetch("https://...", true, false);  // unclear
 
-// BETTER: builder or named parameters
-struct FetchOptions {
-    use_cache: bool,
-    validate_ssl: bool,
-}
+// BETTER: enums that read at the call site
+enum Cache { Use, Bypass }
+enum Tls { Verify, SkipVerify }
 
-fn fetch(url: &str, options: FetchOptions) { ... }
-fetch("https://...", FetchOptions {
-    use_cache: true,
-    validate_ssl: false,
-});
+fn fetch(url: &str, cache: Cache, tls: Tls) { ... }
+fetch("https://...", Cache::Use, Tls::Verify);
 ```
 
-### 18. Option<Option<T>>
+With more than about three settings, use an options struct with `Default`.
+
+### 16. Option<Option<T>>
 
 ```rust
 // ANTI-PATTERN: nested Option
-fn find(id: u32) -> Option<Option<User>> { ... }
-// What does None vs Some(None) mean?
+fn update(name: Option<Option<String>>) { ... }
+// None = keep, Some(None) = clear, Some(Some(x)) = set?
 
-// BETTER: use Result or custom enum
-enum FindResult {
-    Found(User),
-    NotFound,
-    Error(String),
+// BETTER: name the cases
+enum Change<T> {
+    Keep,
+    Clear,
+    Set(T),
 }
 ```
 
@@ -323,7 +301,7 @@ enum FindResult {
 
 ## API Design Anti-Patterns
 
-### 19. Taking Ownership Unnecessarily
+### 17. Taking Ownership Unnecessarily
 
 ```rust
 // ANTI-PATTERN: takes ownership but doesn't need it
@@ -337,7 +315,7 @@ fn validate(config: &Config) -> bool {
 }
 ```
 
-### 20. Returning References to Temporaries
+### 18. Returning References to Temporaries
 
 ```rust
 // ANTI-PATTERN: impossible lifetime
@@ -357,7 +335,7 @@ fn get_default() -> &'static str {
 }
 ```
 
-### 21. Overly Generic Functions
+### 19. Overly Generic Functions
 
 ```rust
 // ANTI-PATTERN: complex generics for simple function
@@ -376,7 +354,7 @@ fn process(input: &str) -> String { ... }
 
 ## Macro Anti-Patterns
 
-### 22. Macro When Function Works
+### 20. Macro When Function Works
 
 ```rust
 // ANTI-PATTERN: macro for simple operation
@@ -388,7 +366,7 @@ macro_rules! add {
 fn add(a: i32, b: i32) -> i32 { a + b }
 ```
 
-### 23. Complex Macro Without Tests
+### 21. Complex Macro Without Tests
 
 ```rust
 // ANTI-PATTERN: complex macro with no tests
@@ -414,8 +392,7 @@ fn test_macro_expansion() {
 | `String` parameters | `&str` parameters |
 | Index loops | Iterator loops |
 | Collect then process | Chain iterators |
-| Mutex for reads | RwLock for read-heavy |
 | Lock across await | Scope the lock |
 | Blocking in async | spawn_blocking |
-| Stringly typed | Strong types |
-| Boolean params | Builders or enums |
+| Strings for a fixed set | Enum, parsed at the edge |
+| Boolean params | Enums, or an options struct |

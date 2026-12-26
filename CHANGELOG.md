@@ -5,6 +5,44 @@ All notable changes to rust-skills will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-26
+
+### Added
+- **Enum first:** `m05-type-driven/enum-first.md` (decision table, compiled template, serde/clap forms, migration steps)
+  and the TTSR rule `rust-enum-over-strings`. The rule is also in `CLAUDE.md`, `AGENTS.md`, the router and the guidelines.
+- **New skill `rust-design-patterns`:** pick a pattern by problem, classic patterns in Rust, and patterns to avoid.
+- **Rust 1.101** in `rust-modern-features`: new APIs, Cargo changes, upgrade notes, and compiled `examples.md`.
+- `tests/validation/check-examples.py` compiles the examples of the new files.
+
+### Changed
+- Default baseline is Rust 1.101.
+- The prompt hook is a short reminder that runs only for Rust work. It no longer forces a report format.
+- `CLAUDE.md` is shorter and lets agents use the web for live data.
+- `rust-public-api`: enums inside an application or workspace stay exhaustive.
+
+### Fixed
+- `lazy_static!` maps to `LazyLock`, not `OnceLock`.
+- `assert_matches!` import path, `DropGuard::dismiss(g)` syntax, and the edition 2024 `static mut` example.
+- `rust-workspace-dependencies`: since Rust 1.99 an edition 2024 member can turn default features off.
+- The nonexistent lint `needless_clone` is now `redundant_clone`; "object safety" is now "dyn compatibility".
+- async-std is no longer suggested (discontinued); `backoff` is replaced by `backon`.
+
+### Removed
+- The negotiation protocol: a forced report for every "compare" or "best practice" question.
+- Rules that were wrong, too absolute or obsolete: "giant enums → trait", "`String` everywhere → `&str`",
+  "no functions over 50 lines", "`RwLock` for read-heavy", "avoid `format!`", "prefer bytes over chars",
+  "assert at function entry", "`try_borrow` for `RefCell`", `try!()` and `failure`/`error-chain` rows.
+
+---
+
+## [2.1.0] - 2026-11-19
+
+### Added
+- Rust 1.100 features (`rust-modern-features`), the Google Rust Style Guide, `ffi-boltffi`, serialization priority.
+- TTSR rules for omp in `rules/`, including workspace dependencies and embedded assets.
+
+---
+
 ## [2.0.9] - 2025-01-22
 
 ### Changed

@@ -9,7 +9,6 @@ agent: general-purpose
 
 # Fix Skill Documentation
 
-> **Version:** 2.1.0 | **Last Updated:** 2025-01-27
 
 Check and fix missing reference files in dynamic skills.
 

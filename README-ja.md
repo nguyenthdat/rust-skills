@@ -4,7 +4,7 @@
 
 > メタ認知フレームワークを備えた AI Rust 開発アシスタント
 
-[![Version](https://img.shields.io/badge/version-2.0.9-green.svg)](https://github.com/actionbook/rust-skills/releases)
+[![Version](https://img.shields.io/badge/version-2.2.0-green.svg)](https://github.com/actionbook/rust-skills/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugin-blue)](https://github.com/anthropics/claude-code)
 
@@ -140,7 +140,7 @@ claude --plugin-dir /path/to/rust-skills
 
 | 機能 | Plugin（Marketplace） | Plugin（ローカル） | Skills-only（NPX/CoWork/手動） |
 |------|---------------------|-------------------|-------------------------------|
-| 全 31 Skills | ✅ | ✅ | ✅ |
+| 全 41 Skills | ✅ | ✅ | ✅ |
 | 自動メタ認知トリガー | ✅ | ✅ | ❌（手動呼び出し） |
 | Hook ルーティング | ✅ | ✅ | ❌ |
 | バックグラウンドエージェント | ✅ | ✅ | ✅（インラインフォールバック） |
@@ -246,6 +246,7 @@ Layer 1: 言語機構 (HOW - どのように)
 | m13-domain-error | 誰がこのエラーを処理？ | retry, circuit breaker |
 | m14-mental-model | この概念の正しい考え方は？ | Rust 学習, なぜ |
 | m15-anti-pattern | このパターンは設計問題を隠している？ | code smell, よくある間違い |
+| rust-design-patterns | この問題に合うパターンは？ | デザインパターン, state machine, builder |
 
 ### Layer 3: ドメイン制約 (domain-*)
 

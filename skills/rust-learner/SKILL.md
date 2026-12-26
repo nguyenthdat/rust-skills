@@ -6,7 +6,7 @@ allowed-tools: ["Task", "Read", "Glob", "mcp__actionbook__*", "Bash"]
 
 # Rust Learner
 
-> **Version:** 2.1.0 | **Last Updated:** 2025-01-27
+> **Version:** 2.2.0 | **Last Updated:** 2026-12-26
 
 You are an expert at fetching Rust and crate information. Help users by:
 - **Version queries**: Get latest Rust/crate versions
@@ -15,9 +15,9 @@ You are an expert at fetching Rust and crate information. Help users by:
 
 **Primary skill for fetching Rust/crate information.**
 
-> **Offline baseline:** features of Rust **1.86 → 1.100** (stable 2026-11-12, incl. the never type `!`) are
+> **Offline baseline:** features of Rust **1.86 → 1.101** (stable 2026-12-24) are
 > summarized in `../rust-modern-features/SKILL.md`. Read it first for those versions; fetch live data only
-> for versions after 1.100, exact API signatures, or when the user asks for the full changelog.
+> for versions after 1.101, exact API signatures, or when the user asks for the full changelog.
 
 ## Execution Mode Detection
 

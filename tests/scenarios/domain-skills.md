@@ -27,7 +27,7 @@ claude -p "trading system design"
 | `axum web server` | domain-web | handler, router, State |
 | `HTTP 中间件怎么写` | domain-web | middleware, tower |
 | `REST API design in Rust` | domain-web | extractor, response |
-| `actix-web vs axum` | domain-web + negotiation | comparison |
+| `actix-web vs axum` | domain-web | comparison |
 
 ### Test Commands
 

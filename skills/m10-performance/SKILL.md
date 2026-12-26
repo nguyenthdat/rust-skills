@@ -143,7 +143,7 @@ To implementation (Layer 1):
 | Clone to avoid lifetimes | Performance cost | Proper ownership |
 | Box everything | Indirection cost | Stack when possible |
 | HashMap for small sets | Overhead | Vec with linear search |
-| String concat in loop | O(n^2) | `String::with_capacity` or `format!` |
+| String concat in loop | O(n^2) | `push_str` / `write!` into one `String` |
 
 ---
 

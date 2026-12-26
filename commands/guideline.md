@@ -20,7 +20,7 @@ Query Rust coding guidelines and best practices.
 /guideline P.NAM.01          # Get specific rule
 /guideline naming            # Search naming conventions
 /guideline clippy            # Search clippy-related rules
-/guideline --clippy needless_clone  # Map clippy lint to rule
+/guideline --clippy redundant_clone  # Map clippy lint to rule
 ```
 
 ## Workflow

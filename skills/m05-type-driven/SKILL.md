@@ -1,6 +1,6 @@
 ---
 name: m05-type-driven
-description: "CRITICAL: Use for type-driven design. Triggers: type state, PhantomData, newtype, marker trait, builder pattern, make invalid states unrepresentable, compile-time validation, sealed trait, ZST, 类型状态, 新类型模式, 类型驱动设计"
+description: "CRITICAL: Use for type-driven design. Triggers: enum vs string, stringly typed, status/kind/mode field, closed set of values, type state, PhantomData, newtype, marker trait, builder pattern, make invalid states unrepresentable, compile-time validation, sealed trait, ZST, 类型状态, 新类型模式, 类型驱动设计"
 user-invocable: false
 ---
 
@@ -11,6 +11,9 @@ user-invocable: false
 ## Core Question
 
 **How can the type system prevent invalid states?**
+
+**First check: can you list every valid value?** Then it is an `enum`, not a string. Read `enum-first.md` for the
+decision table, a compiled template, serde/clap/strum forms and migration steps.
 
 Before reaching for runtime checks:
 - Can the compiler catch this error?
@@ -23,7 +26,8 @@ Before reaching for runtime checks:
 
 | Pattern | Don't Just Say | Ask Instead |
 |---------|----------------|-------------|
-| Primitive obsession | "It's just a string" | What does this value represent? |
+| `status: String`, `&[&str]`, `match` on text | "It's just a string" | Is the set of values fixed? → enum |
+| Primitive obsession | "Wrap it later" | What does this value represent? |
 | Boolean flags | "Add an is_valid flag" | Can states be types? |
 | Optional everywhere | "Check for None" | Is absence really possible? |
 | Validation at runtime | "Return Err if invalid" | Can we validate at construction? |
@@ -35,6 +39,7 @@ Before reaching for runtime checks:
 Before adding runtime validation:
 
 1. **Can the type encode the constraint?**
+   - Fixed set of values → enum
    - Numeric range → bounded types or newtypes
    - Valid states → type state pattern
    - Semantic meaning → newtype
@@ -97,6 +102,7 @@ From design to implementation:
 
 | Pattern | Purpose | Example |
 |---------|---------|---------|
+| Enum | Closed set, each case with its own data | `enum Status { Queued, Failed(Reason) }` |
 | Newtype | Type safety | `struct UserId(u64);` |
 | Type State | State machine | `Connection<Connected>` |
 | PhantomData | Variance/lifetime | `PhantomData<&'a T>` |
@@ -144,6 +150,8 @@ impl Connection<Connected> {
 
 | Need | Pattern |
 |------|---------|
+| Fixed set of values | Enum (`enum-first.md`) |
+| State stored or decided at run time | Enum state machine |
 | Type safety for primitives | Newtype |
 | Compile-time state validation | Type State |
 | Lifetime/variance markers | PhantomData |
@@ -158,8 +166,9 @@ impl Connection<Connected> {
 
 | Anti-Pattern | Why Bad | Better |
 |--------------|---------|--------|
-| Boolean flags for states | Runtime errors | Type state |
-| String for semantic types | No type safety | Newtype |
+| Boolean flags for states | Impossible combinations | Enum, or type state |
+| String for a fixed set | Typos compile, cases missed | Enum |
+| String for text with rules | No type safety | Newtype |
 | Option for uninitialized | Unclear invariant | Builder |
 | Public fields with invariants | Invariant violation | Private + validated new() |
 
@@ -169,6 +178,7 @@ impl Connection<Connected> {
 
 | When | See |
 |------|-----|
+| Choosing a design pattern | rust-design-patterns |
 | Domain modeling | m09-domain |
 | Trait design | m04-zero-cost |
 | Error handling in constructors | m06-error-handling |

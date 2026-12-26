@@ -9,7 +9,7 @@ When creating Rust projects or Cargo.toml files, ALWAYS use:
 ```toml
 [package]
 edition = "2024"
-rust-version = "1.100"
+rust-version = "1.101"
 
 [lints.rust]
 unsafe_code = "warn"

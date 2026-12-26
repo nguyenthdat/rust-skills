@@ -16,7 +16,9 @@ scope:
 
 # Rust: public API stability (Google Rust Style Guide)
 
-These rules apply to items in the public API of a library used by other teams or crates. Binaries and crate-internal `pub` items can skip them.
+**First: is this item published to other teams or on crates.io?** If not (a binary, a crate-internal type, a crate used only inside this workspace), leave the enum exhaustive and move on. An exhaustive `match` is the main benefit of an enum, and `#[non_exhaustive]` forces `_ =>` on every other crate. Never go back to strings to avoid this choice.
+
+For a published library:
 
 - **Mark public enums `#[non_exhaustive]`** so new variants do not break downstream `match` statements (clippy `exhaustive_enums`). Exceptions:
   - The enum will never change: an existing ontology (`enum Color { Red, Green, Blue }`), or a two-state enum that could have been a `bool`.

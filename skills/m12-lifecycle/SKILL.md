@@ -26,7 +26,7 @@ Before implementing lifecycle:
 | RAII | Auto cleanup | `Drop` trait |
 | Lazy init | Deferred creation | `OnceLock`, `LazyLock` |
 | Pool | Reuse expensive resources | `r2d2`, `deadpool` |
-| Guard | Scoped access | `MutexGuard` pattern |
+| Guard | Scoped access | `MutexGuard` pattern, `std::mem::DropGuard` (1.100) |
 | Scope | Transaction boundary | Custom struct + Drop |
 
 ---
@@ -131,16 +131,13 @@ impl Drop for FileGuard {
 ### Lazy Singleton
 
 ```rust
-use std::sync::OnceLock;
+use std::sync::LazyLock;
 
-static CONFIG: OnceLock<Config> = OnceLock::new();
-
-fn get_config() -> &'static Config {
-    CONFIG.get_or_init(|| {
-        Config::load().expect("config required")
-    })
-}
+static CONFIG: LazyLock<Config> =
+    LazyLock::new(|| Config::load().expect("config is checked at startup"));
 ```
+
+Use `OnceLock` when the value is set later. Prefer passing `&Config` as an argument.
 
 ---
 
@@ -161,7 +158,7 @@ fn get_config() -> &'static Config {
 | Anti-Pattern | Why Bad | Better |
 |--------------|---------|--------|
 | Manual cleanup | Easy to forget | RAII/Drop |
-| `lazy_static!` | External dep | `std::sync::OnceLock` |
+| `lazy_static!` | External dep | `std::sync::LazyLock` |
 | Global mutable state | Thread unsafety | `OnceLock` or proper sync |
 | Forget to close | Resource leak | Drop impl |
 

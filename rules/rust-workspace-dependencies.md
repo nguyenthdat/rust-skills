@@ -45,7 +45,7 @@ my-proto.workspace = true
 ```
 
 - Never write `version = …`, `path = "../…"` or `git = …` in a member crate; add or bump it in the root and inherit.
-- On top of `workspace = true`, members may only add `features` and `optional = true`. Keep `default-features = false` in the root entry when any member needs it, since a member cannot turn defaults off.
+- On top of `workspace = true`, members may add `features` and `optional = true`. Since 1.99, a member on edition 2024 can also set `default-features = false`; on older toolchains or editions it is ignored, so put it in the root entry.
 - Also inherit package metadata: `edition.workspace = true`, `rust-version.workspace = true`, `license.workspace = true`, and `[lints] workspace = true`.
 
 If this edit is the root `[workspace.dependencies]` table itself, or the project is a single crate with no `[workspace]`, move on.

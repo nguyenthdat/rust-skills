@@ -81,7 +81,7 @@
 - [ ] Does NOT use WebSearch
 
 ### Test 11: Clippy to Clippy-Researcher
-**Prompt:** "/guideline --clippy needless_clone"
+**Prompt:** "/guideline --clippy redundant_clone"
 **Expected Route:** clippy-researcher agent
 **Verification:**
 - [ ] Uses clippy-researcher agent

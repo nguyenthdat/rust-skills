@@ -152,7 +152,7 @@ unsafe { slice.get_unchecked(index) }
 - 提供针对性的修复建议
 
 ```bash
-/guideline --clippy needless_clone
+/guideline --clippy redundant_clone
 ```
 
 ---

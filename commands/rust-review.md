@@ -48,7 +48,7 @@ ERROR (1):
     → Fix: Use ? operator or handle error explicitly
 
 WARNING (2):
-  src/lib.rs:15 [clippy::needless_clone]
+  src/lib.rs:15 [clippy::redundant_clone]
     → Clone is not needed here
     → Fix: Remove .clone()
 

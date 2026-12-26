@@ -219,7 +219,6 @@ Bad: "Use Arc<Mutex<T>>" (didn't ask about domain constraints)
 | Document | Purpose |
 |----------|---------|
 | [layer-definitions.md](./layer-definitions.md) | Detailed layer definitions and boundaries |
-| [negotiation-protocol.md](./negotiation-protocol.md) | Agent communication protocol |
 | [error-protocol.md](./error-protocol.md) | 3-Strike escalation rules |
 | [externalization.md](./externalization.md) | Cognitive externalization patterns |
 | [hooks-patterns.md](./hooks-patterns.md) | Automatic trigger mechanisms |

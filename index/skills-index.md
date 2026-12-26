@@ -12,7 +12,7 @@ Complete index of all rust-skills with descriptions.
 | m02 | Resource Management | "How to balance determinism vs flexibility?" | Box, Rc, Arc, Cell, RefCell, smart pointers |
 | m03 | Mutability | "Where are the immutability boundaries?" | mut, interior mutability, E0596, E0499, E0502 |
 | m04 | Zero-Cost Abstraction | "What can the compiler optimize away?" | generics, trait, inline, monomorphization, E0277, E0308 |
-| m05 | Type-Driven Design | "How do types encode constraints?" | type state, phantom data, newtype |
+| m05 | Type-Driven Design | "How do types encode constraints?" | enum vs string, type state, phantom data, newtype |
 | m06 | Error Handling | "Are failures expected or exceptional?" | Result, Option, panic, ?, anyhow, thiserror |
 | m07 | Concurrency | "How to ensure concurrency safety at compile time?" | Send, Sync, async, await, thread, channel |
 
@@ -39,6 +39,8 @@ Complete index of all rust-skills with descriptions.
 | rust-router | Master router for ALL Rust questions | Rust, cargo, rustc, crate, error codes |
 | rust-learner | Rust version and crate information | version, changelog, crate info |
 | coding-guidelines | Code style and best practices | style, naming, clippy, formatting |
+| rust-design-patterns | Pick and write the right pattern | design pattern, state machine, builder, strategy, actor |
+| rust-modern-features | Rust 1.86 → 1.101 features | never type, let chains, new std APIs, MSRV |
 | unsafe-checker | Unsafe code review and FFI guidance | unsafe, FFI, raw pointer, transmute |
 
 ---
@@ -96,7 +98,6 @@ Complete index of all rust-skills with descriptions.
 | File | Purpose |
 |------|---------|
 | [../_meta/reasoning-framework.md](../_meta/reasoning-framework.md) | Cognitive layer tracing |
-| [../_meta/negotiation-protocol.md](../_meta/negotiation-protocol.md) | Agent communication protocol |
 
 ### Router
 

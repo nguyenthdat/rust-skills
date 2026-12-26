@@ -109,10 +109,10 @@ agent_files=(
 
 for file in "${agent_files[@]}"; do
     if [ -f "$ROOT_DIR/$file" ]; then
-        if grep -q "^tools:" "$ROOT_DIR/$file"; then
+        if grep -q "^description:" "$ROOT_DIR/$file"; then
             pass "$file valid"
         else
-            fail "$file missing tools section"
+            fail "$file missing description"
         fi
     else
         fail "$file missing"

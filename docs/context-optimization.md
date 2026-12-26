@@ -32,8 +32,6 @@ Rust Skills 采用三种方法优化上下文消耗，综合可节省约 **68%**
 ```
 skills/rust-router/
 ├── SKILL.md (8.1KB - 核心路由，始终加载)
-├── patterns/
-│   └── negotiation.md (协商协议，按需加载)
 ├── examples/
 │   └── workflow.md (工作流示例，按需加载)
 └── integrations/
@@ -44,7 +42,6 @@ skills/rust-router/
 
 | 内容 | 移动到 | 大小 |
 |------|--------|------|
-| Negotiation Protocol | `patterns/negotiation.md` | 4.5 KB |
 | Workflow Example | `examples/workflow.md` | 2.3 KB |
 | OS-Checker Integration | `integrations/os-checker.md` | 1.3 KB |
 | Skill File Paths | 删除（冗余） | 1.5 KB |

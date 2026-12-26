@@ -4,7 +4,7 @@
 
 > AI-powered Rust development assistant with meta-cognition framework
 
-[![Version](https://img.shields.io/badge/version-2.0.9-green.svg)](https://github.com/actionbook/rust-skills/releases)
+[![Version](https://img.shields.io/badge/version-2.2.0-green.svg)](https://github.com/actionbook/rust-skills/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugin-blue)](https://github.com/anthropics/claude-code)
 
@@ -140,7 +140,7 @@ claude --plugin-dir /path/to/rust-skills
 
 | Feature | Plugin (Marketplace) | Plugin (Local) | Skills-only (NPX/CoWork/Manual) |
 |---------|---------------------|----------------|--------------------------------|
-| All 31 Skills | ✅ | ✅ | ✅ |
+| All 41 Skills | ✅ | ✅ | ✅ |
 | Auto meta-cognition trigger | ✅ | ✅ | ❌ (manual invoke) |
 | Hook-based routing | ✅ | ✅ | ❌ |
 | Background agents | ✅ | ✅ | ✅ (inline fallback) |
@@ -182,8 +182,8 @@ See [.claude/settings.example.json](.claude/settings.example.json) for reference
 
 `rules/*.md` are [oh-my-pi](https://github.com/can1357/oh-my-pi) Time-Traveling Stream Rules, loaded automatically
 when this repo is installed as an omp plugin. They watch Rust edits (`*.rs`, `Cargo.toml`) and inject a reminder when
-code drifts from the skills: Google Rust Style Guide (`rust-imports`, `rust-naming`, `rust-unwrap`, …), Rust 1.100
-idioms (`rust-never-type`, `rust-modern-std`), BoltFFI (`rust-ffi-boltffi`, `rust-ffi-boltffi-route`) and the
+code drifts from the skills: Google Rust Style Guide (`rust-imports`, `rust-naming`, `rust-unwrap`, …), Rust 1.101
+idioms (`rust-never-type`, `rust-modern-std`), enums over strings (`rust-enum-over-strings`), BoltFFI (`rust-ffi-boltffi`, `rust-ffi-boltffi-route`) and the
 serialization priority Cap'n Proto → Protobuf → JSON (`rust-serialization-priority`), and workspace-managed
 dependencies, internal path crates included (`rust-workspace-dependencies`). Test one with
 `omp ttsr test --rule rules/<name>.md --path src/lib.rs '<snippet>'`.
@@ -256,6 +256,7 @@ Layer 1: Language Mechanics (HOW)
 | m13-domain-error | Who handles this error? | retry, circuit breaker |
 | m14-mental-model | How to think about this correctly? | learning Rust, why |
 | m15-anti-pattern | Does this pattern hide design issues? | code smell, common mistakes |
+| rust-design-patterns | Which pattern solves this problem in Rust? | design pattern, state machine, builder |
 
 ### Layer 3: Domain Constraints (domain-*)
 

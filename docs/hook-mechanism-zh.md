@@ -1,5 +1,8 @@
 # Hook 机制详解
 
+> **Since 2.2.0** the hook is a short reminder that runs only for Rust work. The forced output format, the matcher and the
+> negotiation protocol described in older documents are gone. This page is kept for history.
+
 > 如何利用 Hook 强制触发 Skills
 
 ## 问题背景

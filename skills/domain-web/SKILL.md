@@ -74,7 +74,7 @@ From constraints to design (Layer 2):
 | Framework | Style | Best For |
 |-----------|-------|----------|
 | axum | Functional, tower | Modern APIs |
-| actix-web | Actor-based | High performance |
+| actix-web | Own runtime model, extractors | High performance |
 | warp | Filter composition | Composable APIs |
 | rocket | Macro-driven | Rapid development |
 

@@ -82,7 +82,7 @@
 ## Clippy-Researcher Tests
 
 ### Test 8: Lint Query
-**Prompt:** "/guideline --clippy needless_clone"
+**Prompt:** "/guideline --clippy redundant_clone"
 **Expected Agent:** clippy-researcher
 **Verification:**
 - [ ] Returns lint description

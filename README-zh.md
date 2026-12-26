@@ -4,7 +4,7 @@
 
 > 基于元认知框架的 AI Rust 开发助手
 
-[![Version](https://img.shields.io/badge/version-2.0.9-green.svg)](https://github.com/actionbook/rust-skills/releases)
+[![Version](https://img.shields.io/badge/version-2.2.0-green.svg)](https://github.com/actionbook/rust-skills/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugin-blue)](https://github.com/anthropics/claude-code)
 
@@ -140,7 +140,7 @@ claude --plugin-dir /path/to/rust-skills
 
 | 功能 | Plugin（Marketplace） | Plugin（本地） | Skills-only（NPX/CoWork/手动） |
 |------|---------------------|---------------|-------------------------------|
-| 全部 31 个 Skills | ✅ | ✅ | ✅ |
+| 全部 41 个 Skills | ✅ | ✅ | ✅ |
 | 自动触发元认知 | ✅ | ✅ | ❌（手动调用） |
 | Hook 路由 | ✅ | ✅ | ❌ |
 | 后台 Agents | ✅ | ✅ | ✅（内联回退） |
@@ -246,6 +246,7 @@ Layer 1: 语言机制 (HOW - 怎么做)
 | m13-domain-error | 谁处理这个错误？ | retry, circuit breaker |
 | m14-mental-model | 如何正确思考这个概念？ | 学习 Rust, 为什么 |
 | m15-anti-pattern | 这个模式隐藏了设计问题吗？ | code smell, 常见错误 |
+| rust-design-patterns | 哪种模式适合这个问题？ | 设计模式, state machine, builder |
 
 ### Layer 3: 领域约束 (domain-*)
 

@@ -36,7 +36,7 @@ Before adding concurrency:
 
 1. **What's the workload?**
    - CPU-bound → threads (std::thread, rayon)
-   - I/O-bound → async (tokio, async-std)
+   - I/O-bound → async (tokio)
    - Mixed → hybrid approach
 
 2. **What's the sharing model?**
@@ -190,15 +190,17 @@ Async context?
 
 ```rust
 // Bad: guard held across await
-let guard = mutex.lock().await;
-do_async().await;  // guard still held!
+let guard = mutex.lock().expect("not poisoned");  // std::sync::Mutex
+do_async().await;  // guard still held: blocks others, future is not Send
 
 // Good: scope the lock
 {
-    let guard = mutex.lock().await;
+    let guard = mutex.lock().expect("not poisoned");
     // use guard
 }  // guard dropped
 do_async().await;
+
+// Only if the lock must stay held during the await: tokio::sync::Mutex
 ```
 
 ### Non-Send Types in Async

@@ -327,29 +327,18 @@ fn condvar_example() {
 }
 ```
 
-### Once (One-Time Initialization)
+### One-Time Initialization
 ```rust
-use std::sync::Once;
+use std::sync::{LazyLock, OnceLock};
 
-static INIT: Once = Once::new();
-static mut CONFIG: Option<Config> = None;
+// The initializer is known here
+static CONFIG: LazyLock<Config> = LazyLock::new(load_config);
 
-fn get_config() -> &'static Config {
-    INIT.call_once(|| {
-        unsafe {
-            CONFIG = Some(load_config());
-        }
-    });
-    unsafe { CONFIG.as_ref().unwrap() }
-}
-
-// Better: use once_cell or lazy_static
-use once_cell::sync::Lazy;
-
-static CONFIG: Lazy<Config> = Lazy::new(|| {
-    load_config()
-});
+// The value arrives later, for example from main()
+static ARGS: OnceLock<Args> = OnceLock::new();
 ```
+
+Do not use `static mut` for this: references to it are an error in edition 2024.
 
 ---
 

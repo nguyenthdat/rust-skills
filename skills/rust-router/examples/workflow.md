@@ -47,11 +47,9 @@ User: "How should I handle user authentication?"
 ```
 User: "Compare tokio and async-std"
 
-1. Detect: "compare" → Enable negotiation
-2. Load both runtime knowledge sources
-3. Assess confidence for each
-4. Synthesize with disclosed gaps
-5. Answer: Structured comparison table
+1. Detect: comparison → load m07-concurrency and m11-ecosystem
+2. Note that async-std is discontinued
+3. Answer: tokio by default, smol for a minimal runtime, and why
 ```
 
 ## Example 4: Multi-Layer Trace

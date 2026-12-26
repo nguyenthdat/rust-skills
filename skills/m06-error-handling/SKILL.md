@@ -161,6 +161,7 @@ See `rust-modern-features` for details.
 
 | Anti-Pattern | Why Bad | Better |
 |--------------|---------|--------|
+| `Result<_, String>` | Caller cannot tell failures apart | Error enum (`thiserror`) |
 | `.unwrap()` everywhere | Panics in production | `.expect("reason")` or `?` |
 | Ignore errors silently | Bugs hidden | Handle or propagate |
 | `panic!` for expected errors | Bad UX, no recovery | Result |

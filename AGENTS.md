@@ -9,14 +9,14 @@ When creating Rust projects or Cargo.toml files, ALWAYS use:
 ```toml
 [package]
 edition = "2024"
-rust-version = "1.100"
+rust-version = "1.101"
 
 [lints.rust]
 unsafe_code = "warn"
 
 [lints.clippy]
-all = "warn"
-pedantic = "warn"
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
 ```
 
 ## Core Capabilities
@@ -27,17 +27,21 @@ Route Rust questions to appropriate skills:
 - Smart pointers → m02-resource
 - Error handling → m06-error-handling
 - Concurrency → m07-concurrency
+- Enum vs string, newtype, type state → m05-type-driven
+- Design patterns, state machines → rust-design-patterns
 - Unsafe code → unsafe-checker
 
 ### 2. Code Style
 Follow Rust coding guidelines:
+- **Enum first**: a fixed set of values (status, kind, mode, level) is an `enum`, not a `String` or `&[&str]`. Parse once at the boundary, match without `_ =>` — see `skills/m05-type-driven/enum-first.md`
+- Return an error enum, not `Result<_, String>`
 - Use snake_case for variables and functions
 - Use PascalCase for types and traits
 - Use SCREAMING_SNAKE_CASE for constants
 - Max line length: 100 characters
 - Use `?` operator instead of `unwrap()` in library code
 - Follow the Google Rust Style Guide rules in `skills/coding-guidelines/google-style.md`
-- Target Rust 1.100 idioms (`!` never type, let chains, `if let` guards, `cfg_select!`) — see `skills/rust-modern-features`
+- Target Rust 1.101 idioms (`!` never type, let chains, `if let` guards, `cfg_select!`) — see `skills/rust-modern-features`
 - FFI to Swift/Kotlin/Java/C#/Python/WASM: BoltFFI (`skills/ffi-boltffi`)
 - Serialization priority: Cap'n Proto → Protobuf → JSON
 
@@ -46,9 +50,9 @@ Follow Rust coding guidelines:
 // Good: Use Result with context
 fn read_config() -> Result<Config, ConfigError> {
     let content = std::fs::read_to_string("config.toml")
-        .map_err(|e| ConfigError::Io(e))?;
+        .map_err(ConfigError::Io)?;
     toml::from_str(&content)
-        .map_err(|e| ConfigError::Parse(e))
+        .map_err(ConfigError::Parse)
 }
 
 // Avoid: unwrap() in library code

@@ -1,30 +1,38 @@
 ---
 name: rust-modern-features
-description: "Use when writing or reviewing Rust code to apply features stabilized up to Rust 1.100 (stable, 2026-11-12), or when asked what's new / which version a feature needs. Keywords: never type, !, Infallible, Result<T, !>, never type fallback, let chains, if let guard, cfg_select, assert_matches, trait upcasting, async closure, AsyncFn, use<..> precise capturing, naked function, inferred const _, allocator api, Box::new_in, DropGuard, strict_add, array_windows, extract_if, get_disjoint_mut, LazyLock, c-variadic, MSRV, rust-version, edition 2024, 1.86, 1.87, 1.88, 1.89, 1.90, 1.91, 1.92, 1.93, 1.94, 1.95, 1.96, 1.97, 1.98, 1.99, 1.100, 新特性, 最新语法, never 类型"
+description: "Use when writing or reviewing Rust code to apply features stabilized up to Rust 1.101 (stable, 2026-12-24), or when asked what's new / which version a feature needs. Keywords: never type, !, Infallible, Result<T, !>, never type fallback, let chains, if let guard, cfg_select, assert_matches, trait upcasting, async closure, AsyncFn, use<..> precise capturing, naked function, inferred const _, allocator api, Box::new_in, DropGuard, strict_add, array_windows, extract_if, get_disjoint_mut, LazyLock, c-variadic, MSRV, rust-version, edition 2024, 1.86, 1.87, 1.88, 1.89, 1.90, 1.91, 1.92, 1.93, 1.94, 1.95, 1.96, 1.97, 1.98, 1.99, 1.100, 1.101, optimize attribute, SyncView, trim-paths, 新特性, 最新语法, never 类型"
 source: https://doc.rust-lang.org/stable/releases.html
 user-invocable: false
 ---
 
-# Modern Rust (stable 1.100, edition 2024)
+# Modern Rust (stable 1.101, edition 2024)
 
-> Baseline: **Rust 1.100.0 (2026-11-12)**, `edition = "2024"`, `rust-version = "1.100"`.
-> Verified against RELEASES.md, releases.rs and the 1.100 blog post. For anything newer → `rust-learner`.
-> There is **no 2027 edition** (released or stabilized) as of 1.100.
+> Baseline: **Rust 1.101.0 (2026-12-24)**, `edition = "2024"`, `rust-version = "1.101"`.
+> Verified against RELEASES.md and the 1.101 blog post. For anything newer → `rust-learner`.
+> No newer edition than 2024 as of 1.101. Compiled examples: `examples.md`.
 
 ## Rule
 
-Write code for the declared MSRV. With `rust-version = "1.100"`, **use the idioms in the right column** —
+Write code for the declared MSRV. With `rust-version = "1.101"`, **use the idioms in the right column** —
 don't reach for external crates or old workarounds when std/language now has it.
 
 | Instead of | Write (since) |
 |------------|---------------|
+| `iter().position(..)` + two slices | `slice.split_once(\|x\| ..)` / `rsplit_once` (**1.101**) |
+| `if i < v.len() { Some(v.remove(i)) }` | `v.try_remove(i)` (**1.101**) |
+| `s.chars().collect::<Vec<_>>().into_iter()` to own the chars | `s.into_chars()` (**1.101**) |
+| wrapper type only to format one `Debug` field | `debug_struct(..).field_with("x", \|f\| ..)`, `entry_with` (**1.101**) |
+| `c_str.to_string_lossy()` only to print | `c_str.display()` (**1.101**) |
+| `Mutex` or `unsafe impl Sync` around a value used only via `&mut` | `std::sync::SyncView` (**1.101**) |
+| `[profile.*.package]` split to shrink one function | `#[optimize(size)]` / `speed` / `none` (**1.101**, a hint) |
+| `(hi << n) \| (lo >> (BITS - n))` | `hi.funnel_shl(lo, n)` (**1.101**) |
 | `std::convert::Infallible` / custom empty enum | `!` — `Result<T, !>`, `type Err = !` (**1.100**) |
 | `match r { Ok(v) => v, Err(e) => match e {} }` | `let Ok(v) = r;` (irrefutable with `!`) |
 | nested `if let` / `match` pyramids | let chains `if let Some(a) = x && let Ok(b) = f(a) && b > 0` (**1.88, edition 2024**) |
 | `Some(x) if matches!(..)` + nested match in arm | `if let` guard: `Some(x) if let Ok(y) = parse(x) => ..` (**1.95**) |
 | `cfg_if::cfg_if!` | `cfg_select! { unix => {..}, windows => {..}, _ => {..} }` (**1.95**) |
 | `assert!(matches!(v, P))` | `use std::assert_matches;` then `assert_matches!(v, P)` / `debug_assert_matches!` (**1.96**, not in prelude) |
-| `scopeguard` crate | `core::mem::DropGuard` (with `dismiss`) (**1.100**) |
+| `scopeguard` crate | `core::mem::DropGuard`; cancel with `DropGuard::dismiss(g)` (not a method) (**1.100**) |
 | `allocator-api2` / nightly `allocator_api` | `Box::new_in`, `Vec::new_in`, `Vec::with_capacity_in` (**1.100**, only Box/Vec) |
 | `lazy_static!` / `once_cell` | `LazyLock` / `LazyCell` / `OnceLock` (1.70/1.80); `get_mut`/`force_mut` (**1.94**) |
 | `as_any()` hacks to go `&dyn Sub → &dyn Super` | trait upcasting coercion (**1.86**) |
@@ -95,7 +103,7 @@ Fix pattern: **annotate the type** (`::<()>`, `let _: () = ..`). This was warned
 and deny-by-default since 1.92 (`dependency_on_unit_never_type_fallback`, `never_type_fallback_flowing_into_unsafe`).
 Also watch: new `unreachable_code` warnings after expressions that now have type `!`.
 
-## Language Features by Version (1.86 → 1.100)
+## Language Features by Version (1.86 → 1.101)
 
 | Version (date) | Language / compiler | Notable std / tooling |
 |---|---|---|
@@ -114,20 +122,30 @@ Also watch: new `unreachable_code` warnings after expressions that now have type
 | **1.98** (2026-08-20) | `repr(transparent)` stricter; lint `c_void_returns` | `map_or_default`, `NumBuffer`/`format_into`, algebraic floats, `str::substr_range` |
 | **1.99** (2026-10-01) | **C-variadic fn definitions**; attr macros on `mod foo;` | `Vec::into_parts/from_parts`, `Box::into_non_null`, `fs::set_times`; legacy int modules deprecated; Cargo `debug` profile |
 | **1.100** (2026-11-12) | **never type `!`**; fallback `!` in all editions; **allocator API** (Box/Vec); `extern "custom"`; `box` patterns removed | `mem::DropGuard`, `bool::toggle`, `Box::take`, `Box/Rc/Arc::map`, `trim_prefix/suffix`, `Vec::from_fn`; **`[lints.cargo]`** (`unused_dependencies`), `min-publish-age` cooldowns |
+| **1.101** (2026-12-24) | `#[optimize(..)]`; `Fn` traits for safe fns of any ABI; `#[inline(always)]` with `#[target_feature]`; lint `let_underscore_drop_guard` | `slice::split_once`, `Vec::try_remove`, `String::into_chars`, `SyncView`, `Debug*::field_with`, `funnel_shl/shr`, `NonZero` slice/array conversions, `CStr::display`; Cargo **`trim-paths`**, `build.profile`, `install.profile` |
 
-## Still Unstable at 1.100 (do NOT use in production — Google style G.FEA.2)
+### Watch out when moving to 1.101
+
+- `let _ = DropGuard::new(..)` runs the cleanup at once. Bind it: `let _guard = ..` (new lint).
+- `#[cfg]` on an expression is rejected if removing the expression would leave invalid syntax.
+- A match guard can no longer change the matched place by assigning to its fields.
+- `OUT_DIR` is no longer set in `cargo run`. Use `env!("OUT_DIR")` at compile time.
+- Cargo fetches git dependencies with the `git` CLI when it is installed (`net.git-fetch-with-cli = false` to go back).
+- `std::vec::from_elem` is deprecated: write `vec![x; n]`.
+
+## Still Unstable at 1.101 (do NOT use in production — Google style G.FEA.2)
 
 `gen` blocks, `try` blocks, specialization / `min_specialization`, default field values, ergonomic clones / `use`
 closures, return-type notation, `impl Trait` in associated types / TAIT, async drop, `async fn` in `dyn` traits,
 `super let`, deref patterns, pin ergonomics, arbitrary self types, unsafe fields, `f16`/`f128`, `const` trait impls,
 cargo-script frontmatter. Use the stable workarounds (`async-trait`/`trait-variant` for dyn async, boxing, etc.).
 
-## Cargo.toml Baseline (1.100)
+## Cargo.toml Baseline (1.101)
 
 ```toml
 [package]
 edition = "2024"
-rust-version = "1.100"
+rust-version = "1.101"
 
 [lints.rust]
 unsafe_code = "warn"
@@ -139,6 +157,9 @@ pedantic = { level = "warn", priority = -1 }
 
 [lints.cargo]                    # Cargo lint system (1.100)
 unused_dependencies = "warn"
+
+[profile.release]
+trim-paths = "object"            # no local paths in shipped binaries (1.101)
 ```
 
 ```toml
@@ -152,14 +173,15 @@ global-min-publish-age = "3 days"  # supply-chain cooldown for new releases (1.1
 
 Notes:
 - `cargo install` now uses the packaged lockfile by default (1.100); `--locked` is a no-op.
-- Lowering `rust-version` below 1.100 means: no `!` in type position (use `Infallible`), no `DropGuard`,
+- A workspace member on edition 2024 can turn off inherited defaults: `{ workspace = true, default-features = false }` (1.99).
+- `rust-version` below 1.101: no `split_once` on slices, `try_remove`, `SyncView`, `#[optimize]`; below 1.100: no `!` in type position (use `Infallible`), no `DropGuard`,
   no allocator API; below 1.95 no `if let` guards / `cfg_select!`; below 1.88 no let chains.
 
 ## Related Skills
 
 | When | See |
 |------|-----|
-| Version questions beyond 1.100 / live data | rust-learner (rust-changelog agent) |
+| Version questions beyond 1.101 / live data | rust-learner (rust-changelog agent) |
 | Style & lint policy | coding-guidelines (`google-style.md`) |
 | Error types (`!` vs `Infallible`) | m06-error-handling |
 | Allocator API / custom allocation | m10-performance, m02-resource |

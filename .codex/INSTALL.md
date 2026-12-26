@@ -48,7 +48,7 @@ After installation, ask Codex about:
 
 ## Requirements
 
-- Rust 1.100+ (edition 2024)
+- Rust 1.101+ (edition 2024)
 - Cargo
 
 ## Default Project Settings
@@ -58,7 +58,7 @@ When creating Rust projects, use:
 ```toml
 [package]
 edition = "2024"
-rust-version = "1.100"
+rust-version = "1.101"
 
 [lints.rust]
 unsafe_code = "warn"
