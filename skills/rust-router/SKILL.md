@@ -17,7 +17,7 @@ globs: ["**/Cargo.toml", "**/*.rs"]
 
 # Rust Question Router
 
-> **Version:** 2.2.1 | **Last Updated:** 2026-12-26 | **Rust baseline:** 1.101 stable
+> **Version:** 2.2.2 | **Last Updated:** 2026-12-26 | **Rust baseline:** 1.101 stable
 
 ## Meta-Cognition Framework
 
@@ -77,7 +77,7 @@ Before writing `status: String`, `const X: &[&str]` or `match s.as_str()`: if ev
 ### Look for existing work first
 
 For something complex, consider searching the web and GitHub first to see if someone has already built it. If it meets
-the need, reuse it (check license and upkeep). If not, use it as a reference and write your own from there.
+the need, reuse it. If not, use it as a reference and write your own from there.
 This is advice, not a requirement.
 
 ### Default Project Settings
