@@ -81,15 +81,15 @@ Before adding concurrency:
 "Send not satisfied for my type"
     ↑ Ask: What domain is this? Load domain-* skill
     ↑ Ask: Does this type need to cross thread boundaries?
-    ↑ Check: m09-domain (is the data model correct?)
+    ↑ Check: design-domain (is the data model correct?)
 ```
 
 | Situation | Trace To | Question |
 |-----------|----------|----------|
 | Send/Sync in Web | **domain-web** | What's the state management pattern? |
 | Send/Sync in CLI | **domain-cli** | Is multi-thread really needed? |
-| Mutex vs channels | m09-domain | Shared state or message passing? |
-| Async vs threads | m10-performance | What's the workload profile? |
+| Mutex vs channels | design-domain | Shared state or message passing? |
+| Async vs threads | design-performance | What's the workload profile? |
 
 ---
 
@@ -220,5 +220,5 @@ do_async().await;
 |------|-----|
 | Smart pointer choice | m02-resource |
 | Interior mutability | m03-mutability |
-| Performance tuning | m10-performance |
+| Performance tuning | design-performance |
 | Domain concurrency needs | domain-* |

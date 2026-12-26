@@ -275,7 +275,7 @@ When context feels "lost":
 | Situation | Read Skill |
 |-----------|-----------|
 | Layer 1 error | m01-m07 skill for that error |
-| Design question | m09-m15 skill for that pattern |
+| Design question | design-* skill for that pattern |
 | Domain context | domain-* skill for that domain |
 | Before writing fix | Related skill(s) |
 

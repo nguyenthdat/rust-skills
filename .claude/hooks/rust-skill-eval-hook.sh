@@ -32,9 +32,10 @@ count=0 used=0
 while IFS=$'\t' read -r skill pattern; do
     [[ -z "$pattern" || "$skill" == \#* ]] && continue
     grep -qiE -- "$pattern" <<<"$prompt" || continue
-    file="$root/skills/$skill/SKILL.md"
+    file="$root/skills/$skill"
+    [[ "$skill" == */* ]] || file+=/SKILL.md
     if ! in_context "$skill"; then
-        body=$(awk 'n > 1; /^---$/ {n++}' "$file")
+        body=$(awk 'NR == 1 && !/^---$/ {n = 2} n > 1; /^---$/ {n++}' "$file")
         if ((used + ${#body} < limit)); then
             printf '\n[rust-skill %s] from %s\n%s\n' "$skill" "$file" "$body"
             used=$((used + ${#body}))

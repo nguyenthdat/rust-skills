@@ -22,13 +22,13 @@ Complete index of all rust-skills with descriptions.
 
 | ID | Name | Core Question | Key Concepts |
 |----|------|---------------|--------------|
-| m09 | Domain Modeling | "How do domain rules become types?" | DDD, domain model, business logic |
-| m10 | Performance Optimization | "What are the performance bottlenecks?" | profiling, optimization, benchmark |
-| m11 | Ecosystem Integration | "How to integrate with existing systems?" | crate, interop, bindings, FFI |
-| m12 | Resource Lifecycle | "What are domain-specific resource patterns?" | RAII, Drop, resource patterns |
-| m13 | Domain Error Strategy | "What are domain failure and recovery strategies?" | domain errors, retry, circuit breaker |
-| m14 | Mental Models | "What is the correct mental model?" | mental models, learning, how to think |
-| m15 | Anti-Patterns | "What are common cognitive pitfalls?" | anti-patterns, common mistakes, pitfalls |
+| design-domain | Domain Modeling | "How do domain rules become types?" | DDD, domain model, business logic |
+| design-performance | Performance Optimization | "What are the performance bottlenecks?" | profiling, optimization, benchmark |
+| design-ecosystem | Ecosystem Integration | "How to integrate with existing systems?" | crate, interop, bindings, FFI |
+| design-lifecycle | Resource Lifecycle | "What are domain-specific resource patterns?" | RAII, Drop, resource patterns |
+| design-domain-error | Domain Error Strategy | "What are domain failure and recovery strategies?" | domain errors, retry, circuit breaker |
+| design-mental-model | Mental Models | "What is the correct mental model?" | mental models, learning, how to think |
+| design-anti-pattern | Anti-Patterns | "What are common cognitive pitfalls?" | anti-patterns, common mistakes, pitfalls |
 
 ---
 
@@ -39,10 +39,10 @@ Complete index of all rust-skills with descriptions.
 | rust-router | Master router for ALL Rust questions | Rust, cargo, rustc, crate, error codes |
 | rust-learner | Rust version and crate information | version, changelog, crate info |
 | coding-guidelines | Code style and best practices | style, naming, clippy, formatting |
-| rust-design-patterns | Pick and write the right pattern | design pattern, state machine, builder, strategy, actor |
+| design-patterns | Pick and write the right pattern | design pattern, state machine, builder, strategy, actor |
 | rust-modern-features | Rust 1.86 → 1.101 features | never type, let chains, new std APIs, MSRV |
 | unsafe-checker | Unsafe code review and FFI guidance | unsafe, FFI, raw pointer, transmute |
-| rust-verify | Prove logic with Verus, test the glue | Verus, proof, requires, ensures |
+| design-verify | Prove logic with Verus, test the glue | Verus, proof, requires, ensures |
 | rust-obfuscate | Make a binary harder to reverse, only on "obfuscate" | obfstr, strip, trim-paths, LLVM pass |
 
 ---
@@ -64,6 +64,13 @@ Complete index of all rust-skills with descriptions.
 | domain-android | Android | Android, NDK, JNI, logcat |
 | domain-ios | iOS | iOS, UIKit, Swift, XCFramework |
 | domain-iot | Internet of Things | sensor, mqtt, embedded, edge |
+| domain-browser | Browser Automation | chromiumoxide, headless Chrome, WebDriver, scraping |
+| domain-crypto | Cryptography | encryption, password vault, Argon2id, post-quantum, ML-KEM |
+| domain-data | Data Engineering | data warehouse, ETL, DataFusion, Polars, Parquet, Iceberg |
+| domain-game | Games | Bevy, ECS, physics, wgpu |
+| domain-kernel | Kernel | Rust for Linux, kernel module, device driver, eBPF |
+| domain-network | Network Programming | TCP, UDP, QUIC, hyper, TLS, DNS, smoltcp |
+| domain-proxy | Reverse Proxy | Pingora, load balancer, API gateway |
 
 ---
 
@@ -73,21 +80,7 @@ Complete index of all rust-skills with descriptions.
 |------|-------------|
 | core-dynamic-skills | Dynamic skill loading and management |
 | core-fix-skill-docs | Fix and update skill documentation |
-| rust-daily | Daily Rust news and updates |
 | rust-skill-creator | Create new skills |
-
----
-
-## Skill Count Summary
-
-| Category | Count |
-|----------|-------|
-| Meta-Question (L1) | 7 |
-| Meta-Question (L2) | 7 |
-| Core | 4 |
-| Domain (L3) | 7 |
-| Utility | 6 |
-| **Total** | **31** |
 
 ---
 

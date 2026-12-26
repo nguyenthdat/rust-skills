@@ -147,7 +147,7 @@ purpose: Error-driven skill loading
 trigger: pattern keywords in question
 patterns: repository, factory, builder, state machine
 actions:
-  - Load m09-domain skill
+  - Load design-domain skill
   - Load relevant m0x for implementation
   - Set Layer 2 focus
 purpose: Pattern-aware reasoning

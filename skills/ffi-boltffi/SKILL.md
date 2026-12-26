@@ -179,13 +179,13 @@ call boundary** — never persist it or send it over the network. When an FFI AP
 stored, sent over IPC/network, or shared with non-Rust services, pass it as `Vec<u8>` / `&[u8]`
 (→ `Data` / `ByteArray` / `Uint8Array`) encoded with the project serialization priority:
 
-**Cap'n Proto → Protobuf → JSON** (see `m11-ecosystem/serialization.md`).
+**Cap'n Proto → Protobuf → JSON** (see `design-ecosystem/serialization.md`).
 
 ## Related Skills
 
 | When | See |
 |------|-----|
 | Hand-written `unsafe extern "C"`, `#[repr(C)]` | unsafe-checker |
-| Choosing serialization formats | m11-ecosystem (`serialization.md`) |
+| Choosing serialization formats | design-ecosystem (`serialization.md`) |
 | Async runtime inside the library | m07-concurrency |
 | Error type design for `#[error]` | m06-error-handling |

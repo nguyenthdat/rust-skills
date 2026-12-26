@@ -64,15 +64,15 @@ m[XX][YYY][ZZZZZ]
 - "FFI design?" → unsafe-checker
 
 **Learning**
-- "How to think about X?" → m14
-- "Common mistakes?" → m15
+- "How to think about X?" → design-mental-model
+- "Common mistakes?" → design-anti-pattern
 
 ### By Domain
 
-- Web Development → m06, m07, m11
+- Web Development → m06, m07, design-ecosystem
 - Systems Programming → m01, m07, unsafe-checker
-- Embedded → m01, unsafe-checker, m10
-- Data Processing → m04, m10, m11
+- Embedded → m01, unsafe-checker, design-performance
+- Data Processing → m04, design-performance, design-ecosystem
 
 ---
 

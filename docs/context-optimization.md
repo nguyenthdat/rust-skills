@@ -33,7 +33,6 @@ Rust Skills 采用三种方法优化上下文消耗，综合可节省约 **68%**
 skills/rust-router/
 ├── SKILL.md (8.1KB - 核心路由，始终加载)
 ├── examples/
-│   └── workflow.md (工作流示例，按需加载)
 └── integrations/
     └── os-checker.md (集成说明，按需加载)
 ```
@@ -42,7 +41,6 @@ skills/rust-router/
 
 | 内容 | 移动到 | 大小 |
 |------|--------|------|
-| Workflow Example | `examples/workflow.md` | 2.3 KB |
 | OS-Checker Integration | `integrations/os-checker.md` | 1.3 KB |
 | Skill File Paths | 删除（冗余） | 1.5 KB |
 
@@ -92,7 +90,6 @@ agent: general-purpose  # 或 Explore
 | `rust-skill-creator` | ~3,000 | ~500 (摘要) | **~83%** |
 | `core-dynamic-skills` | ~2,000 | ~400 | **~80%** |
 | `core-fix-skill-docs` | ~1,500 | ~300 | **~80%** |
-| `rust-daily` | ~2,500 | ~500 | **~80%** |
 
 ### Fork 特性
 
@@ -186,7 +183,7 @@ Cross-Layer Synthesis (主上下文)
 
 - `skills/meta-cognition-parallel/SKILL.md` - 协调 Skill
 - `agents/layer1-analyzer.md` - 语言机制分析 (m01-m07)
-- `agents/layer2-analyzer.md` - 设计选择分析 (m09-m15)
+- `agents/layer2-analyzer.md` - 设计选择分析 (design-*)
 - `agents/layer3-analyzer.md` - 领域约束分析 (domain-*)
 
 ### 使用命令
@@ -282,7 +279,6 @@ Cross-Layer Synthesis (主上下文)
 - [ ] Fork skill 执行测试
   ```bash
   /sync-crate-skills
-  /rust-daily
   ```
 
 ### 方法三验证

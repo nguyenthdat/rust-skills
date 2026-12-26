@@ -1,38 +1,56 @@
-# skill<TAB>extended regex, matched case-insensitively against the prompt. The first three matches are used.
+# skill or skill/file.md<TAB>extended regex, matched case-insensitively against the prompt. The first three matches are used.
 rust-obfuscate	obfuscat|làm rối (code|mã)
 m01-ownership	e0382|e0597|e050[567]|e0515|e0716|e0106|ownership|lifetime|borrow check|所有权|借用|生命周期
 m03-mutability	e0596|e0499|e0502|interior mutab|refcell
 m02-resource	\b(box|rc|arc)<|smart pointer|智能指针
 m04-zero-cost	e0277|e0308|e0599|e0038|\bgenerics?\b|monomorph|\bdyn\b|trait bound
+domain-crypto	cryptograph|\bencrypt|\bdecrypt|password (manager|hash|vault)|argon2|\baead\b|post-?quantum|\bpqc\b|ml-(kem|dsa)|mã hóa|加密|kyber|x25519|chacha20|aes-gcm|zeroize|mật mã|lượng tử
+domain-browser	browser automation|headless|chromium|chrome|devtools|webdriver|fantoccini|scrap(e|ing)
+domain-fintech/quant.md	\bquant|back-?test|nautilus|hftbacktest|order ?book|market making|slippage|algo(rithmic)? trading|trading (bot|strategy|system|engine)
+domain-web/access-control.md	\brbac\b|\babac\b|access control|authoriz|permission|phân quyền|权限|\bcedar\b|casbin|multi-?tenant
+domain-web/wasm.md	\bwasm|web ?assembly|leptos|\btrunk\b|web-sys|wasmtime
+domain-proxy	reverse proxy|pingora|load balanc|\bnginx\b|反向代理
+domain-cloud-native/events.md	event[- ]driven|\beda\b|kafka|redpanda|\biggy\b|\boutbox\b|dead letter
+domain-cloud-native/service-mesh.md	service mesh|\bistio\b|linkerd|sidecar
+design-ecosystem/database.md	\bsqlx\b|sea-?query|\bdatabase\b|\bsql\b|postgres|sqlite|mysql|数据库|migrations?\b|query_as|cơ sở dữ liệu
+design-ecosystem/observability.md	\btracing\b|\blogging\b|open ?telemetry|\botel\b|日志|\botlp\b|rust_log|envfilter|structured log
+design-ecosystem/scripting.md	\brhai\b|quickjs|embed.*(script|python|javascript)|scripting|plugin script|\bmonty\b|script engine
+design-performance/measure.md	\bcriterion\b|benchmark|flame ?graph|profiling|samply|black_box
+design-performance/build-profiles.md	(slow|fast|speed).*(build|compil)|(build|compil).*(slow|fast|speed|time)|\bprofile\.(dev|release)
+domain-cli/tui.md	\btui\b|ratatui|crossterm
+domain-kernel	kernel (module|driver|dev)|\bebpf\b|\baya\b|rust for linux|device driver|内核|\bbpf|\bxdp\b|k(ret)?probe|\bwdk\b|\b[ku]mdf\b
+domain-game	\bgames?\b|\bbevy\b|\becs\b|rapier|\bavian|\bwgpu\b|游戏
+domain-data	data (warehouse|engineering|pipeline|lake)|\betl\b|datafusion|\bpolars\b|parquet|iceberg|delta[- ]?(lake|table)|databend|arroyo|lakehouse|数据仓库
+domain-network	\bsockets?\b|\bquic\b|quinn|smoltcp|pcap|rustls|\bhyper\b|\btcp\b|\budp\b|\bdns\b|packet|network protocol|网络编程
 rust-modern-features	never type|let chains?|cfg_select|msrv|new (std|language) (api|feature)
 rust-learner	latest (rust|version)|rust version|crate version|what'?s new|phiên bản|最新
-rust-design-patterns	design pattern|state machine|\bbuilder\b|strategy pattern|\bactors?\b|设计模式
+design-patterns	design pattern|state machine|\bbuilder\b|strategy pattern|\bactors?\b|设计模式
 m05-type-driven	newtype|type ?state|phantomdata|enum (vs|or|instead)|strings? (to|into) enum
-rust-verify	\bverus\b|\bproofs?\b|\bprove\b|formal verif|what to test
+design-verify	\bverus\b|\blean ?4?\b|\bproofs?\b|\bprove\b|formal verif|what to test|aeneas|charon|chứng minh
 unsafe-checker	\bunsafe\b|raw pointer|transmute|\bmiri\b|fuzz|proptest
 ffi-boltffi	boltffi|bindings?\b|\bffi\b|uniffi|xcframework
 domain-desktop	desktop (app|gui)|\bgui\b|gpui|native window
 domain-macos	\bmac ?os\b|appkit|objc2|keychain|launch(d|agent)
 domain-windows	\bwindows\b|win32|winapi|\bwinrt\b|registry key
-domain-linux	\blinux\b|systemd|d-?bus|io_uring|\bebpf\b|landlock|seccomp|wayland
+domain-linux	\blinux\b|systemd|d-?bus|io_uring|landlock|seccomp|wayland
 domain-android	android|\bjni\b|\bndk\b|logcat
 domain-ios	\bios\b|iphone|ipad|uikit|swiftui
-domain-ml	machine learning|mlops|tensor|inference|\bonnx\b|机器学习
-domain-web	\baxum\b|actix|web (server|api|service)|\brest api\b|http (server|handler)
-domain-cli	\bcli\b|command.?line|\bclap\b|命令行
-domain-cloud-native	kubernetes|\bk8s\b|\bgrpc\b|microservice|微服务
+domain-ml	machine learning|mlops|tensor|inference|\bonnx\b|\btract\b|\bburn(-onnx)?\b.*(model|train|tensor)|linfa|safetensors|机器学习
+domain-web	\baxum\b|actix|web (server|api|service)|\brest api\b|http (server|handler|client)|reqwest|\bwreq\b|fingerprint|\bja[34]\b
+domain-cli	\bcli\b|command.?line|\bclap\b|shell completion|命令行
+domain-cloud-native	kubernetes|\bk8s\b|\bdocker|\bgrpc\b|microservice|微服务
 domain-embedded	no_std|embedded|microcontroller|\bmcu\b|firmware|嵌入式
 domain-iot	\biot\b|\bmqtt\b|物联网
 domain-fintech	fintech|trading|payment|decimal|金融|交易|支付
 m07-concurrency	\basync\b|\bawait\b|\btokio\b|concurren|deadlock|\bsend\b.*\bsync\b|并发|异步
-m13-domain-error	retry|circuit breaker|recovery strategy
+design-domain-error	retry|circuit breaker|recovery strategy
 m06-error-handling	error handling|anyhow|thiserror|\bpanics?\b|unwrap|错误处理|xử lý lỗi
-m10-performance	performance|benchmark|profiling|\bslow\b|optimi[sz]|tối ưu|性能
-m11-ecosystem	which crate|crate nào|dependency|serializ|protobuf|cap'?n ?proto
-m12-lifecycle	\braii\b|\bdrop\b|connection pool|lazy init
-m09-domain	domain model|\bddd\b|aggregate|value object
-m15-anti-pattern	anti-?pattern|code smell|code review
-m14-mental-model	mental model|learning rust|học rust|学习
+design-performance	performance|\bslow\b|optimi[sz]|tối ưu|性能
+design-ecosystem	which crate|crate nào|dependency|serializ|protobuf|cap'?n ?proto
+design-lifecycle	\braii\b|\bdrop\b|connection pool|lazy init
+design-domain	domain model|\bddd\b|aggregate|value object
+design-anti-pattern	anti-?pattern|code smell|code review
+design-mental-model	mental model|learning rust|học rust|学习
 coding-guidelines	code style|naming|clippy|rustfmt|coding guideline|代码规范
 rust-call-graph	call graph|who calls|调用图
 rust-symbol-analyzer	project structure|list (all )?(structs|traits|functions)

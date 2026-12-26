@@ -60,13 +60,13 @@
 
 | Skill | 元问题 |
 |-------|--------|
-| **m09-domain** | 领域规则如何变成类型？ |
-| **m10-performance** | 性能瓶颈在哪里？ |
-| **m11-ecosystem** | 如何与现有系统集成？ |
-| **m12-lifecycle** | 资源生命周期模式？ |
-| **m13-domain-error** | 失败恢复策略？ |
-| **m14-mental-model** | 正确的心智模型？ |
-| **m15-anti-pattern** | 常见认知陷阱？ |
+| **design-domain** | 领域规则如何变成类型？ |
+| **design-performance** | 性能瓶颈在哪里？ |
+| **design-ecosystem** | 如何与现有系统集成？ |
+| **design-lifecycle** | 资源生命周期模式？ |
+| **design-domain-error** | 失败恢复策略？ |
+| **design-mental-model** | 正确的心智模型？ |
+| **design-anti-pattern** | 常见认知陷阱？ |
 
 #### Layer 3: 领域约束 (WHY)
 
@@ -260,7 +260,6 @@
 | Skill | 功能 |
 |-------|------|
 | **rust-learner** | 版本和 crate 信息路由 |
-| **rust-daily** | Rust 生态新闻聚合 |
 
 ### Agents (后台研究员)
 
@@ -271,7 +270,6 @@
 | **docs-researcher** | docs.rs | 第三方 crate API 文档 |
 | **std-docs-researcher** | doc.rust-lang.org | 标准库文档 |
 | **clippy-researcher** | rust-clippy | Lint 规则解释 |
-| **rust-daily-reporter** | Reddit, TWIR, Blog | 生态动态新闻 |
 
 ### 命令
 
@@ -280,7 +278,6 @@
 | `/rust-features [version]` | 查询 Rust 版本特性 |
 | `/crate-info <crate>` | 查询 crate 信息 |
 | `/docs <crate> [item]` | 获取 API 文档 |
-| `/rust-daily [day\|week\|month]` | Rust 生态新闻 |
 
 ### 信息源
 
@@ -373,7 +370,6 @@
 | 标准库文档 (Send, Arc...) | `std-docs-researcher` | doc.rust-lang.org |
 | 第三方 crate 文档 | `docs-researcher` | docs.rs |
 | Clippy lint 规则 | `clippy-researcher` | rust-clippy |
-| Rust 生态新闻 | `rust-daily-reporter` | Reddit, TWIR |
 
 **触发关键词**:
 
@@ -442,7 +438,7 @@ crate info, docs.rs, API documentation, which crate
 
 | 功能类 | 核心价值 | Skills/Agents |
 |--------|----------|---------------|
-| **元认知** | 语义识别，追溯本质 | rust-router, m01-m15, domain-* |
+| **元认知** | 语义识别，追溯本质 | rust-router, m01-m07, design-*, domain-* |
 | **动态 Skills** | 按需生成，热加载 | core-dynamic-skills, rust-skill-creator |
 | **信息获取** | 最新信息，紧跟前沿 | rust-learner, 8 个 agents |
 

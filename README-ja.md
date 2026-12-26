@@ -1,74 +1,101 @@
-# Rust Skills
+<div align="center">
 
-[English](./README.md) | [Tiếng Việt](./README-vi.md) | [中文](./README-zh.md)
+# 🦀 Rust Skills
 
-[![Version](https://img.shields.io/badge/version-2.7.0-green.svg)](https://github.com/nguyenthdat/rust-skills/releases)
+**Claude Code、omp、Antigravity 向けの Rust スキル集**
 
-**Claude Code**、**[omp](https://github.com/can1357/oh-my-pi)**、**Antigravity** 向けの Rust スキル集です。コンパイルを通すだけでなく
-設計上の原因を探し、最新の Rust（1.101）と crate を使うようにします。
+[![Version](https://img.shields.io/badge/version-2.8.0-green.svg)](https://github.com/nguyenthdat/rust-skills/releases)
+[![Rust](https://img.shields.io/badge/rust-1.101-orange.svg)](https://releases.rs)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+<a href="./README.md">English</a> · <a href="./README-vi.md">Tiếng Việt</a> · <a href="./README-zh.md">中文</a> · <b>日本語</b>
+
+</div>
+
+コンパイルを通すだけでなく設計上の原因を探し、最新の Rust（1.101）と crate を使うようにします。
 
 ## インストール
 
-**Claude Code**
-
-```
-/plugin marketplace add nguyenthdat/rust-skills
-/plugin install rust-skills@rust-skills
-```
-
-**omp**
-
-```bash
-omp plugin marketplace add nguyenthdat/rust-skills
-omp plugin install rust-skills@rust-skills
-```
-
-**Antigravity**
-
-```bash
-agy plugin install https://github.com/nguyenthdat/rust-skills
-```
+| | |
+|---|---|
+| **Claude Code** | `/plugin marketplace add nguyenthdat/rust-skills`<br>`/plugin install rust-skills@rust-skills` |
+| **[omp](https://github.com/can1357/oh-my-pi)** | `omp plugin marketplace add nguyenthdat/rust-skills`<br>`omp plugin install rust-skills@rust-skills` |
+| **Antigravity** | `agy plugin install https://github.com/nguyenthdat/rust-skills` |
 
 ## 仕組み
 
-自動で読み込まれるのは `rust-router` だけです。ほかのスキルは手動で、パターンに一致したときに読み込まれます。
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 420}}}%%
+flowchart LR
+    ask(["質問する、またはエージェントが Rust を編集"]) --> router["rust-router<br/>自動で読み込まれる唯一のスキル"]
+    ask --> hook["Claude Code<br/>プロンプトのフック"]
+    ask --> ttsr["omp<br/>ルーターと TTSR ルール"]
+    ask --> agy["Antigravity<br/>スキルの説明"]
+    router --> pick{{"一致したスキルだけ"}}
+    hook --> pick
+    ttsr --> pick
+    agy --> pick
+    pick --> answer(["ドメインに合った回答"])
 
-| Agent | パターンの照合方法 |
-|-------|--------------------------|
-| Claude Code | フックがプロンプトを [`hooks/skill-routes.tsv`](hooks/skill-routes.tsv) と照合 |
-| omp | ルーターと [`rules/`](rules) の TTSR ルール（Rust の編集を監視、プラグインに同梱） |
-| Antigravity | エージェントがスキルの説明から選択（手動モードなし） |
+    classDef main fill:#f97316,stroke:#c2410c,color:#ffffff
+    classDef agent fill:#1e3a5f,stroke:#3b82f6,color:#ffffff
+    classDef result fill:#166534,stroke:#22c55e,color:#ffffff
+    class router main
+    class hook,ttsr,agy agent
+    class pick,answer result
+```
 
-名前で呼び出すこともできます。Claude Code では `/rust-skills:m07-concurrency`、omp では `/skill:m07-concurrency` です。
+ほかのスキルは手動です。名前でも呼び出せます。Claude Code では `/rust-skills:domain-web`、omp では `/skill:domain-web` です。
 
 ## スキル
 
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 420}}}%%
+flowchart LR
+    domain["<b>ドメイン：なぜ</b><br/><br/>Web、プロキシ、ネットワーク、クラウド<br/>暗号、データ、ML、ゲーム<br/>CLI、デスクトップ、カーネル、組み込み<br/>macOS、Windows、Linux、Android、iOS"]
+    design["<b>設計：何を</b><br/><br/>デザインパターン、性能、エコシステム<br/>ライフサイクル、ドメインエラー<br/>証明とテスト"]
+    language["<b>言語：どうやって</b><br/><br/>所有権、型、エラー<br/>並行性、unsafe"]
+    domain ==> design ==> language
+
+    classDef l3 fill:#166534,stroke:#22c55e,color:#ffffff
+    classDef l2 fill:#1e3a5f,stroke:#3b82f6,color:#ffffff
+    classDef l1 fill:#f97316,stroke:#c2410c,color:#ffffff
+    class domain l3
+    class design l2
+    class language l1
+```
+
+<details>
+<summary><b>すべてのスキル</b></summary>
+
 | グループ | スキル |
-|-------|--------|
-| 入口 | `rust-router`, `rust-learner` （バージョン、リリース）, `rust-modern-features`, `coding-guidelines` |
+|---|---|
+| 入口 | `rust-router`, `rust-learner`, `rust-modern-features`, `coding-guidelines` |
 | 言語 | `m01-ownership`, `m02-resource`, `m03-mutability`, `m04-zero-cost`, `m05-type-driven`, `m06-error-handling`, `m07-concurrency` |
-| 設計 | `rust-design-patterns`, `m09-domain`, `m10-performance`, `m11-ecosystem`, `m12-lifecycle`, `m13-domain-error`, `m14-mental-model`, `m15-anti-pattern` |
-| 安全性 | `unsafe-checker` （監査、ファジング）, `rust-verify` (Verus) |
+| 設計 | `design-patterns`, `design-anti-pattern`, `design-domain`, `design-domain-error`, `design-ecosystem`, `design-lifecycle`, `design-mental-model`, `design-performance` |
+| 安全性 | `design-verify`, `unsafe-checker` |
 | OS | `domain-macos`, `domain-windows`, `domain-linux`, `domain-android`, `domain-ios` |
-| ドメイン | `domain-desktop`, `domain-web`, `domain-cli`, `domain-cloud-native`, `domain-ml`, `domain-embedded`, `domain-iot`, `domain-fintech` |
-| バインディング | `ffi-boltffi` (Swift, Kotlin, Java, C#, Python, WASM) |
+| ドメイン | `domain-browser`, `domain-cli`, `domain-cloud-native`, `domain-crypto`, `domain-data`, `domain-desktop`, `domain-embedded`, `domain-fintech`, `domain-game`, `domain-iot`, `domain-kernel`, `domain-ml`, `domain-network`, `domain-proxy`, `domain-web` |
+| バインディング | `ffi-boltffi` |
 | コードナビゲーション | `rust-code-navigator`, `rust-call-graph`, `rust-symbol-analyzer`, `rust-trait-explorer`, `rust-refactor-helper`, `rust-deps-visualizer` |
-| その語を言ったときだけ | `rust-obfuscate` ("obfuscate"), `rust-hardcore` （"hardcore" またはマシンの指定、omp のみ） |
+| その語を言ったときだけ | `rust-obfuscate`（"obfuscate"）、`rust-hardcore`（"hardcore" またはマシンの指定、omp のみ） |
 
 コマンドは [`commands/`](commands) にあります（例: `/crate-info`、`/rust-review`、`/sync-crate-skills`）。
+
+</details>
 
 ## 開発
 
 ```bash
-tests/validation/check-versions.sh        # バージョンの一致
-tests/validation/validate-skills.sh       # 構造
-python3 tests/hook-matcher-test.py        # Claude Code hook
-python3 tests/ttsr-rules-test.py          # TTSR ルール（omp が必要）
+tests/validation/check-versions.sh          # バージョンの一致
+tests/validation/validate-skills.sh         # 構造
+python3 tests/hook-matcher-test.py          # Claude Code hook
+python3 tests/ttsr-rules-test.py            # TTSR ルール（omp が必要）
 python3 tests/validation/check-examples.py  # 例のコンパイル
 ```
 
 `VERSION` を変更して `main` に push すると、[変更履歴](CHANGELOG.md)の該当セクション付きで GitHub リリースが公開されます。
 
-## クレジット
+## クレジットとライセンス
 
-ZhangHanDong とコントリビューターによる [actionbook/rust-skills](https://github.com/actionbook/rust-skills)（MIT ライセンスと表明）を基にしています。このリポジトリは独立して開発されています。
+ZhangHanDong とコントリビューターによる [actionbook/rust-skills](https://github.com/actionbook/rust-skills) を基に、独立して開発しています。[MIT](LICENSE)。

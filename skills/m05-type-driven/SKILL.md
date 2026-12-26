@@ -63,14 +63,14 @@ When type design is unclear:
 ```
 "Need to validate email format"
     ↑ Ask: Is this a domain value object?
-    ↑ Check: m09-domain (Email as Value Object)
+    ↑ Check: design-domain (Email as Value Object)
     ↑ Check: domain-* (validation requirements)
 ```
 
 | Situation | Trace To | Question |
 |-----------|----------|----------|
-| What types to create | m09-domain | What's the domain model? |
-| State machine design | m09-domain | What are valid transitions? |
+| What types to create | design-domain | What's the domain model? |
+| State machine design | design-domain | What are valid transitions? |
 | Marker trait usage | m04-zero-cost | Static or dynamic dispatch? |
 
 ---
@@ -178,8 +178,8 @@ impl Connection<Connected> {
 
 | When | See |
 |------|-----|
-| Choosing a design pattern | rust-design-patterns |
-| Domain modeling | m09-domain |
+| Choosing a design pattern | design-patterns |
+| Domain modeling | design-domain |
 | Trait design | m04-zero-cost |
 | Error handling in constructors | m06-error-handling |
-| Anti-patterns | m15-anti-pattern |
+| Anti-patterns | design-anti-pattern |

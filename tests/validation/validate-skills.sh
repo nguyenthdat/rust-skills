@@ -42,9 +42,9 @@ dirs=(
     "skills/m01-ownership"
     "skills/m06-error-handling"
     "skills/m07-concurrency"
-    "skills/m10-performance"
-    "skills/m14-mental-model"
-    "skills/m15-anti-pattern"
+    "skills/design-performance"
+    "skills/design-mental-model"
+    "skills/design-anti-pattern"
     "skills/unsafe-checker"
     "skills/coding-guidelines"
     "skills/rust-router"
@@ -179,9 +179,9 @@ deep_content=(
     "skills/m01-ownership/comparison.md"
     "skills/m07-concurrency/patterns/common-errors.md"
     "skills/m07-concurrency/patterns/async-patterns.md"
-    "skills/m10-performance/patterns/optimization-guide.md"
-    "skills/m14-mental-model/patterns/thinking-in-rust.md"
-    "skills/m15-anti-pattern/patterns/common-mistakes.md"
+    "skills/design-performance/patterns/optimization-guide.md"
+    "skills/design-mental-model/patterns/thinking-in-rust.md"
+    "skills/design-anti-pattern/patterns/common-mistakes.md"
 )
 
 for file in "${deep_content[@]}"; do

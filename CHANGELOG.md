@@ -5,6 +5,33 @@ All notable changes to rust-skills will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.8.0] - 2026-12-26
+
+### Added
+- `domain-browser`, `domain-crypto` (with post-quantum), `domain-data`, `domain-game`, `domain-kernel`,
+  `domain-network` and `domain-proxy`.
+- `domain-fintech/quant.md`: quantitative trading with NautilusTrader in pure Rust.
+- `domain-cloud-native`: event-driven design (Redpanda) and service mesh.
+- `domain-web`: access control (RBAC, ABAC) and WebAssembly.
+- `domain-cli`: shell completion and terminal UIs.
+- `domain-ml`: model development with Burn.
+- `design-ecosystem`: databases (`sqlx`, then `sea-query`), embedded scripting (Rhai, QuickJS, Python) and tracing.
+- `design-performance/measure.md`: Criterion and flamegraphs.
+- `design-verify`: Lean next to Verus, and how to choose the logic to prove.
+- TTSR rules for tracing, databases, cryptography and domain crates.
+- `LICENSE` file.
+
+### Changed
+- Layer 2 skills are named `design-*` instead of `m09` to `m15`. `rust-design-patterns` is now `design-patterns`, and
+  `rust-verify` is now `design-verify`.
+- Shorter `rust-router`, `rust-modern-features` and `design-patterns`. Details moved to files that load when needed.
+- New README layout with Mermaid diagrams.
+
+### Removed
+- `rust-daily`, its command and its agent.
+
+---
+
 ## [2.7.0] - 2026-12-26
 
 ### Added

@@ -68,7 +68,7 @@ Rust: 使用 Arc<T> 共享，事件溯源模式
 从 domain-fintech 向下追溯:
 ```
 "需要不可变的交易记录"
-    ↓ m09-domain: 建模为 Value Objects
+    ↓ design-domain: 建模为 Value Objects
     ↓ m01-ownership: 使用 Arc 共享不可变数据
 ```
 
@@ -170,7 +170,7 @@ E0382 → 问"谁应该拥有数据?" → 发现是审计记录 →
 |-------|------|
 | m01-ownership | Layer 1 入口，所有权机制 |
 | m02-resource | Arc/Rc 智能指针选择 |
-| m09-domain | Value Object vs Entity 建模 |
+| design-domain | Value Object vs Entity 建模 |
 | domain-fintech | 金融领域约束 |
 
 ---

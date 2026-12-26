@@ -24,7 +24,7 @@ slow on another.
 ## 2. The Loop
 
 1. Benchmark the hot path on that machine, pinned to a core (`taskset -c 2`), with real data sizes.
-2. Fix algorithm, layout and allocation first: `../../skills/m10-performance/SKILL.md`.
+2. Fix algorithm, layout and allocation first: `../../skills/design-performance/SKILL.md`.
 3. Change one thing. Read the assembly (`cargo asm`, `objdump -d`, `llvm-mca`).
 4. Measure again. **Not faster means revert**, above all when it is `unsafe`.
 

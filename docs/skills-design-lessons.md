@@ -33,7 +33,7 @@ Layer 3: Domain Constraints (WHY)
 
 Layer 2: Design Choices (WHAT)
 ├── Architecture patterns, DDD concepts
-├── m09-m15 skills
+├── design-* skills
 └── "What pattern should I use?"
 
 Layer 1: Language Mechanics (HOW)
@@ -132,8 +132,8 @@ skills/
 ├── m01-ownership/SKILL.md     # Layer 1
 ├── m02-resource/SKILL.md
 ├── ...
-├── m09-domain/SKILL.md        # Layer 2
-├── m10-performance/SKILL.md
+├── design-domain/SKILL.md        # Layer 2
+├── design-performance/SKILL.md
 ├── ...
 ├── domain-fintech/SKILL.md    # Layer 3
 ├── domain-web/SKILL.md
@@ -159,7 +159,7 @@ skills/core-fix-skill-docs/SKILL.md
 | Category | Prefix | Example |
 |----------|--------|---------|
 | Layer 1 (Mechanics) | `m0x-` | m01-ownership, m07-concurrency |
-| Layer 2 (Design) | `m1x-` | m09-domain, m15-anti-pattern |
+| Layer 2 (Design) | `m1x-` | design-domain, design-anti-pattern |
 | Layer 3 (Domain) | `domain-` | domain-web, domain-fintech |
 | Core utilities | `core-` | core-fix-skill-docs, core-dynamic-skills |
 | Other | descriptive | rust-router, coding-guidelines |

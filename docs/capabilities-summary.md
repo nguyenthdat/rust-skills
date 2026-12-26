@@ -31,13 +31,13 @@
 │ └── domain-ml: Tensor ops, inference optimization  │
 ├─────────────────────────────────────────────────────┤
 │ Layer 2: Design Choices (WHAT)                      │
-│ ├── m09-domain: DDD, entity vs value object        │
-│ ├── m10-performance: Benchmarking, optimization    │
-│ ├── m11-ecosystem: Crate selection, integration    │
-│ ├── m12-lifecycle: RAII, Drop, resource patterns   │
-│ ├── m13-domain-error: Retry, circuit breaker       │
-│ ├── m14-mental-model: Learning, mental models      │
-│ └── m15-anti-pattern: Code smells, pitfalls        │
+│ ├── design-domain: DDD, entity vs value object        │
+│ ├── design-performance: Benchmarking, optimization    │
+│ ├── design-ecosystem: Crate selection, integration    │
+│ ├── design-lifecycle: RAII, Drop, resource patterns   │
+│ ├── design-domain-error: Retry, circuit breaker       │
+│ ├── design-mental-model: Learning, mental models      │
+│ └── design-anti-pattern: Code smells, pitfalls        │
 ├─────────────────────────────────────────────────────┤
 │ Layer 1: Language Mechanics (HOW)                   │
 │ ├── m01-ownership: Ownership, borrowing, lifetime  │
@@ -108,13 +108,13 @@ User Question
 
 | Skill | Core Question | Focus |
 |-------|---------------|-------|
-| **m09-domain** | How do domain rules become types? | DDD, entity, value object, aggregate, repository |
-| **m10-performance** | What are performance bottlenecks? | Benchmark, profiling, flamegraph, criterion |
-| **m11-ecosystem** | How integrate with existing systems? | Crate selection, FFI, PyO3, WASM, feature flags |
-| **m12-lifecycle** | What are domain resource patterns? | RAII, Drop, connection pools, OnceCell |
-| **m13-domain-error** | What are failure recovery strategies? | Retry, circuit breaker, graceful degradation |
-| **m14-mental-model** | What is the correct mental model? | Learning Rust, visual memory, analogies |
-| **m15-anti-pattern** | What are common cognitive pitfalls? | Code smells, beginner mistakes, idioms |
+| **design-domain** | How do domain rules become types? | DDD, entity, value object, aggregate, repository |
+| **design-performance** | What are performance bottlenecks? | Benchmark, profiling, flamegraph, criterion |
+| **design-ecosystem** | How integrate with existing systems? | Crate selection, FFI, PyO3, WASM, feature flags |
+| **design-lifecycle** | What are domain resource patterns? | RAII, Drop, connection pools, OnceCell |
+| **design-domain-error** | What are failure recovery strategies? | Retry, circuit breaker, graceful degradation |
+| **design-mental-model** | What is the correct mental model? | Learning Rust, visual memory, analogies |
+| **design-anti-pattern** | What are common cognitive pitfalls? | Code smells, beginner mistakes, idioms |
 
 ### Layer 3: Domain Constraints (7 Skills)
 
@@ -136,7 +136,6 @@ User Question
 | **rust-learner** | Fetches latest Rust/crate versions via agents |
 | **coding-guidelines** | 80+ Rust coding rules (naming, style, patterns) |
 | **unsafe-checker** | 47 unsafe rules, SAFETY comments, FFI review |
-| **rust-daily** | Aggregates Rust news from Reddit, TWIR, blogs |
 | **rust-skill-creator** | Generates new skills from documentation |
 | **core-dynamic-skills** | Dynamic skill generation from Cargo.toml |
 | **core-fix-skill-docs** | Skill documentation maintenance |
@@ -152,7 +151,6 @@ User Question
 | **docs-researcher** | docs.rs | Third-party crate API documentation |
 | **std-docs-researcher** | doc.rust-lang.org | Standard library documentation |
 | **clippy-researcher** | rust-clippy | Lint explanations, categories |
-| **rust-daily-reporter** | Reddit, TWIR, Blog | Ecosystem news (day/week/month) |
 | **browser-fetcher** | WebFetch | Generic web content fallback |
 
 ---
@@ -174,7 +172,6 @@ User Question
 |---------|---------|
 | `/rust-features [version]` | Rust changelog/features |
 | `/crate-info crate` | Crate metadata |
-| `/rust-daily [day\|week\|month]` | Ecosystem news |
 
 ### Audit Commands
 

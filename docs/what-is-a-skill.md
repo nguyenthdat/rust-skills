@@ -43,7 +43,7 @@ Skill = Routing Logic
 rust-router:
   "E0382" → Layer 1 entry → m01-ownership
   "Web API" → Layer 3 context → domain-web
-  "How to design" → Layer 2 question → m09-domain
+  "How to design" → Layer 2 question → design-domain
 ```
 
 **Not**: "Here's what E0382 means"
@@ -131,9 +131,9 @@ These are not "ownership tutorials" but **ownership reasoning protocols**.
 **Purpose**: Provide design decision frameworks.
 
 ```
-m09-domain: "How do domain rules become types?"
-m10-performance: "Where are the bottlenecks?"
-m15-anti-pattern: "What cognitive traps to avoid?"
+design-domain: "How do domain rules become types?"
+design-performance: "Where are the bottlenecks?"
+design-anti-pattern: "What cognitive traps to avoid?"
 ```
 
 These are not "design patterns catalog" but **design thinking protocols**.

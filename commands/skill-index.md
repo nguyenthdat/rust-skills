@@ -34,13 +34,13 @@ Query Rust skills by meta-question category or technical subcategory.
 - `m06` - Error Handling Philosophy
 - `m07` - Concurrency Correctness
 - ~~`m08`~~ - Merged into `unsafe-checker`
-- `m09` - Domain Constraint Mapping
-- `m10` - Performance Optimization Model
-- `m11` - Ecosystem Integration
-- `m12` - Domain Lifecycle
-- `m13` - Domain Error Patterns
-- `m14` - Mental Model Construction
-- `m15` - Error Pattern Recognition
+- `design-domain` - Domain Constraint Mapping
+- `design-performance` - Performance Optimization Model
+- `design-ecosystem` - Ecosystem Integration
+- `design-lifecycle` - Domain Lifecycle
+- `design-domain-error` - Domain Error Patterns
+- `design-mental-model` - Mental Model Construction
+- `design-anti-pattern` - Error Pattern Recognition
 
 ### By Tech Category (YYY)
 - `001-099` - Language Core

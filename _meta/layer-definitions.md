@@ -103,13 +103,13 @@ The architectural layer dealing with design patterns, system structure, and trad
 ### Related Skills
 
 ```
-m09-domain       → DDD, domain modeling
-m10-performance  → Optimization patterns
-m11-ecosystem    → Crate integration
-m12-lifecycle    → Resource lifecycle, RAII patterns
-m13-domain-error → Domain error handling
-m14-mental-model → How to think in Rust
-m15-anti-pattern → Common mistakes to avoid
+design-domain       → DDD, domain modeling
+design-performance  → Optimization patterns
+design-ecosystem    → Crate integration
+design-lifecycle    → Resource lifecycle, RAII patterns
+design-domain-error → Domain error handling
+design-mental-model → How to think in Rust
+design-anti-pattern → Common mistakes to avoid
 ```
 
 ### Key Questions
@@ -212,12 +212,12 @@ Layer 3 ←→ Layer 2 ←→ Layer 1
 |---------------|-------|-----------|------------|
 | Compiler error | L1 | UP ↑ | m01-m07 |
 | "How to fix..." | L1 | UP ↑ | m01-m07 |
-| "What pattern..." | L2 | DOWN ↓ | m09-m15 |
-| "Best practice..." | L2 | BOTH ↕ | m09-m15 |
+| "What pattern..." | L2 | DOWN ↓ | design-* |
+| "Best practice..." | L2 | BOTH ↕ | design-* |
 | "Building [domain]..." | L3 | DOWN ↓ | domain-* |
-| "Why in Rust..." | L2 | UP ↑ | m14-mental-model |
-| Performance issue | L1 | UP ↑ | m10-performance |
-| Design review | L2 | BOTH ↕ | m09-m15 |
+| "Why in Rust..." | L2 | UP ↑ | design-mental-model |
+| Performance issue | L1 | UP ↑ | design-performance |
+| Design review | L2 | BOTH ↕ | design-* |
 
 ---
 

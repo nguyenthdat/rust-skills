@@ -110,6 +110,6 @@ my-project v0.1.0
 
 | When | See |
 |------|-----|
-| Crate selection advice | m11-ecosystem |
-| Workspace management | m11-ecosystem |
-| Feature flag decisions | m11-ecosystem |
+| Crate selection advice | design-ecosystem |
+| Workspace management | design-ecosystem |
+| Feature flag decisions | design-ecosystem |

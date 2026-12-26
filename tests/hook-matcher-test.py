@@ -42,6 +42,16 @@ ROUTES = [
     ("rust app reads the registry key on Windows", ["domain-windows"]),
     ("tokio deadlock", ["m07-concurrency"]),
     ("hardcore rust", []),
+    # Both match, but only the first fits in the output limit. The second is named by its path.
+    ("rust service with sqlx and roles, rbac", ["domain-web/access-control.md"]),
+    ("rust sqlx migrations", ["design-ecosystem/database.md"]),
+    ("rust kafka consumer", ["domain-cloud-native/events.md"]),
+    ("write a reverse proxy in rust", ["domain-proxy"]),
+    ("rust password manager vault", ["domain-crypto"]),
+    ("make my rust build faster", ["design-performance/build-profiles.md"]),
+    ("rust backtest engine", ["domain-fintech/quant.md"]),
+    ("headless chrome screenshot in rust", ["domain-browser"]),
+    ("rust tui with ratatui", ["domain-cli/tui.md"]),
 ]
 
 
@@ -49,7 +59,7 @@ def routed(prompt: str, transcript: str = "") -> list[str]:
     data = json.dumps({"prompt": prompt, "cwd": "/", "transcript_path": transcript})
     run = subprocess.run(["bash", HOOK], input=data, capture_output=True, text=True, check=True)
     assert len(run.stdout) < 10_000, f"{prompt!r}: Claude Code cuts longer hook output"
-    return re.findall(r"^\[rust-skill ([a-z0-9-]+)\]", run.stdout, re.M)
+    return re.findall(r"^\[rust-skill ([a-z0-9./-]+)\]", run.stdout, re.M)
 
 
 failed = 0
@@ -76,7 +86,8 @@ with tempfile.NamedTemporaryFile("w", suffix=".jsonl") as transcript:
 
 for line in (Path(HOOK).parents[2] / "hooks/skill-routes.tsv").read_text().splitlines()[1:]:
     skill = line.split("\t")[0]
-    if not (Path(HOOK).parents[2] / f"skills/{skill}/SKILL.md").is_file():
+    file = skill if "/" in skill else f"{skill}/SKILL.md"
+    if not (Path(HOOK).parents[2] / "skills" / file).is_file():
         failed += 1
         print(f"FAIL: route to missing skill {skill}")
 

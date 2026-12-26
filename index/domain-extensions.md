@@ -19,7 +19,7 @@ Special domain codes for industry-specific applications.
 - serde, tokio
 
 ### Related Meta-Questions
-- m01, m06, m07, m10
+- m01, m06, m07, design-performance
 
 ---
 
@@ -38,7 +38,7 @@ Special domain codes for industry-specific applications.
 - tch-rs, polars
 
 ### Related Meta-Questions
-- m04, m07, m10, m11
+- m04, m07, design-performance, design-ecosystem
 
 ---
 
@@ -57,7 +57,7 @@ Special domain codes for industry-specific applications.
 - opentelemetry, bollard
 
 ### Related Meta-Questions
-- m06, m07, m10, m12
+- m06, m07, design-performance, design-lifecycle
 
 ---
 
@@ -76,7 +76,7 @@ Special domain codes for industry-specific applications.
 - rumqttc, defmt
 
 ### Related Meta-Questions
-- m01, m07, unsafe-checker, m10
+- m01, m07, unsafe-checker, design-performance
 
 ### Related Tech Categories
 - 700-759: Embedded Development Layer

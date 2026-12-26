@@ -57,15 +57,15 @@ When type system fights back:
 ```
 E0277 (trait bound not satisfied)
     ↑ Ask: Is the abstraction level correct?
-    ↑ Check: m09-domain (what behavior is being abstracted?)
+    ↑ Check: design-domain (what behavior is being abstracted?)
     ↑ Check: m05-type-driven (should use newtype?)
 ```
 
 | Persistent Error | Trace To | Question |
 |-----------------|----------|----------|
-| Complex trait bounds | m09-domain | Is the abstraction right? |
+| Complex trait bounds | design-domain | Is the abstraction right? |
 | Dyn compatibility issues | m05-type-driven | Can typestate help? |
-| Type explosion | m10-performance | Accept dyn overhead? |
+| Type explosion | design-performance | Accept dyn overhead? |
 
 ---
 
@@ -161,6 +161,6 @@ A trait works as `dyn Trait` if it:
 | When | See |
 |------|-----|
 | Type-driven design | m05-type-driven |
-| Domain abstraction | m09-domain |
-| Performance concerns | m10-performance |
+| Domain abstraction | design-domain |
+| Performance concerns | design-performance |
 | Send/Sync bounds | m07-concurrency |

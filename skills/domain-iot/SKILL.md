@@ -55,12 +55,12 @@ From constraints to design (Layer 2):
 
 ```
 "Need offline-first design"
-    ↓ m12-lifecycle: Local buffer with persistence
-    ↓ m13-domain-error: Retry with backoff
+    ↓ design-lifecycle: Local buffer with persistence
+    ↓ design-domain-error: Retry with backoff
 
 "Need power efficiency"
     ↓ domain-embedded: no_std patterns
-    ↓ m10-performance: Minimal allocations
+    ↓ design-performance: Minimal allocations
 
 "Need reliable messaging"
     ↓ m07-concurrency: Async with timeout
@@ -147,22 +147,11 @@ async fn run_mqtt() -> anyhow::Result<()> {
 
 ---
 
-## Trace to Layer 1
-
-| Constraint | Layer 2 Pattern | Layer 1 Implementation |
-|------------|-----------------|------------------------|
-| Offline-first | Store & forward | Local queue + flush |
-| Power efficiency | Sleep patterns | Timer-based wake |
-| Network reliability | Retry | tokio-retry, backoff |
-| Security | TLS | rustls, native-tls |
-
----
-
 ## Related Skills
 
 | When | See |
 |------|-----|
 | Embedded patterns | domain-embedded |
 | Async patterns | m07-concurrency |
-| Error recovery | m13-domain-error |
-| Performance | m10-performance |
+| Error recovery | design-domain-error |
+| Performance | design-performance |

@@ -56,13 +56,13 @@ When mutability conflicts persist:
 ```
 E0499/E0502 (borrow conflicts)
     ↑ Ask: Is the data structure designed correctly?
-    ↑ Check: m09-domain (should data be split?)
+    ↑ Check: design-domain (should data be split?)
     ↑ Check: m07-concurrency (is async involved?)
 ```
 
 | Persistent Error | Trace To | Question |
 |-----------------|----------|----------|
-| Repeated borrow conflicts | m09-domain | Should data be restructured? |
+| Repeated borrow conflicts | design-domain | Should data be restructured? |
 | RefCell in async | m07-concurrency | Is Send/Sync needed? |
 | Mutex deadlocks | m07-concurrency | Is the lock design right? |
 
@@ -149,5 +149,5 @@ Never both simultaneously.
 |------|-----|
 | Smart pointer choice | m02-resource |
 | Thread safety | m07-concurrency |
-| Data structure design | m09-domain |
-| Anti-patterns | m15-anti-pattern |
+| Data structure design | design-domain |
+| Anti-patterns | design-anti-pattern |

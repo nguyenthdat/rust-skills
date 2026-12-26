@@ -31,6 +31,18 @@ CASES = [
     ("rust-build-profiles", TOML, '[package]\nname = "a"\nedition = "2024"\n', True),
     ("rust-build-profiles", TOML, "[profile.release]\nlto = true\n", True),
     ("rust-build-profiles", TOML, '[dependencies]\nserde = "1"\n', False),
+    ("rust-tracing", RS, 'println!("got {x}");', True),
+    ("rust-tracing", RS, 'tracing::info!(x, "got");', False),
+    ("rust-tracing", TOML, 'log = "0.4"', True),
+    ("rust-database", TOML, 'diesel = "2"', True),
+    ("rust-database", TOML, 'serde = "1"', False),
+    ("rust-crypto", TOML, 'argon2 = "0.5"', True),
+    ("rust-crypto", TOML, 'string = "1"', False),
+    ("rust-domain-stack", TOML, 'pingora = { version = "0.8" }', True),
+    ("rust-domain-stack", TOML, 'hickory-resolver = "1"', True),
+    ("rust-domain-stack", TOML, 'nautilus-backtest = "0.5"', True),
+    ("rust-domain-stack", TOML, 'chromiumoxide = "0.9"', True),
+    ("rust-domain-stack", TOML, 'tokio = "1"', False),
 ]
 
 

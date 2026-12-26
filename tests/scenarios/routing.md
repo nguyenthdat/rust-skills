@@ -25,14 +25,14 @@
 
 ### Test 4: Performance Route
 **Prompt:** "How to profile Rust code?"
-**Expected Route:** m10-performance
+**Expected Route:** design-performance
 **Verification:**
 - [ ] Correct skill triggered
 - [ ] Profiling tools listed
 
 ### Test 5: Anti-Pattern Route
 **Prompt:** "Is .clone() everywhere bad?"
-**Expected Route:** m15-anti-pattern
+**Expected Route:** design-anti-pattern
 **Verification:**
 - [ ] Correct skill triggered
 - [ ] Clone anti-pattern explained

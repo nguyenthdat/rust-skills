@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 FILES = [
     "skills/m05-type-driven/enum-first.md",
-    "skills/rust-design-patterns/SKILL.md",
+    "skills/design-patterns/patterns.md",
     "skills/rust-modern-features/examples.md",
     "omp-skills/rust-hardcore/examples.md",
 ]

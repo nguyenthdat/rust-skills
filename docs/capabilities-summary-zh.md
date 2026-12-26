@@ -31,13 +31,13 @@
 │ └── domain-ml: 张量运算、推理优化                    │
 ├─────────────────────────────────────────────────────┤
 │ Layer 2: 设计选择 (WHAT)                             │
-│ ├── m09-domain: DDD、实体 vs 值对象                  │
-│ ├── m10-performance: 基准测试、优化                  │
-│ ├── m11-ecosystem: Crate 选择、集成                  │
-│ ├── m12-lifecycle: RAII、Drop、资源模式              │
-│ ├── m13-domain-error: 重试、熔断器                   │
-│ ├── m14-mental-model: 学习、心智模型                 │
-│ └── m15-anti-pattern: 代码异味、陷阱                 │
+│ ├── design-domain: DDD、实体 vs 值对象                  │
+│ ├── design-performance: 基准测试、优化                  │
+│ ├── design-ecosystem: Crate 选择、集成                  │
+│ ├── design-lifecycle: RAII、Drop、资源模式              │
+│ ├── design-domain-error: 重试、熔断器                   │
+│ ├── design-mental-model: 学习、心智模型                 │
+│ └── design-anti-pattern: 代码异味、陷阱                 │
 ├─────────────────────────────────────────────────────┤
 │ Layer 1: 语言机制 (HOW)                              │
 │ ├── m01-ownership: 所有权、借用、生命周期            │
@@ -108,13 +108,13 @@
 
 | Skill | 核心问题 | 关注点 |
 |-------|----------|--------|
-| **m09-domain** | 领域规则如何变成类型？ | DDD, 实体, 值对象, 聚合, 仓储 |
-| **m10-performance** | 性能瓶颈在哪里？ | 基准测试, 性能分析, flamegraph, criterion |
-| **m11-ecosystem** | 如何与现有系统集成？ | Crate 选择, FFI, PyO3, WASM, feature flags |
-| **m12-lifecycle** | 领域资源模式是什么？ | RAII, Drop, 连接池, OnceCell |
-| **m13-domain-error** | 失败恢复策略是什么？ | 重试, 熔断器, 优雅降级 |
-| **m14-mental-model** | 正确的心智模型是什么？ | 学习 Rust, 可视化内存, 类比 |
-| **m15-anti-pattern** | 常见认知陷阱有哪些？ | 代码异味, 新手错误, 惯用写法 |
+| **design-domain** | 领域规则如何变成类型？ | DDD, 实体, 值对象, 聚合, 仓储 |
+| **design-performance** | 性能瓶颈在哪里？ | 基准测试, 性能分析, flamegraph, criterion |
+| **design-ecosystem** | 如何与现有系统集成？ | Crate 选择, FFI, PyO3, WASM, feature flags |
+| **design-lifecycle** | 领域资源模式是什么？ | RAII, Drop, 连接池, OnceCell |
+| **design-domain-error** | 失败恢复策略是什么？ | 重试, 熔断器, 优雅降级 |
+| **design-mental-model** | 正确的心智模型是什么？ | 学习 Rust, 可视化内存, 类比 |
+| **design-anti-pattern** | 常见认知陷阱有哪些？ | 代码异味, 新手错误, 惯用写法 |
 
 ### Layer 3: 领域约束 (7 个)
 
@@ -136,7 +136,6 @@
 | **rust-learner** | 通过 agents 获取最新 Rust/crate 版本 |
 | **coding-guidelines** | 80+ Rust 编码规则 (命名, 风格, 模式) |
 | **unsafe-checker** | 47 条 unsafe 规则, SAFETY 注释, FFI 审查 |
-| **rust-daily** | 聚合 Reddit, TWIR, 博客的 Rust 新闻 |
 | **rust-skill-creator** | 从文档生成新 skills |
 | **core-dynamic-skills** | 从 Cargo.toml 动态生成 skills |
 | **core-fix-skill-docs** | Skill 文档维护 |
@@ -152,7 +151,6 @@
 | **docs-researcher** | docs.rs | 第三方 crate API 文档 |
 | **std-docs-researcher** | doc.rust-lang.org | 标准库文档 |
 | **clippy-researcher** | rust-clippy | Lint 解释, 分类 |
-| **rust-daily-reporter** | Reddit, TWIR, Blog | 生态新闻 (日/周/月) |
 | **browser-fetcher** | WebFetch | 通用网页内容回退 |
 
 ---
@@ -174,7 +172,6 @@
 |------|------|
 | `/rust-features [version]` | Rust 更新日志/特性 |
 | `/crate-info crate` | Crate 元数据 |
-| `/rust-daily [day\|week\|month]` | 生态新闻 |
 
 ### 审计命令
 

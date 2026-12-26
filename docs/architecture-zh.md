@@ -35,7 +35,7 @@
 │                        │       │                                    │
 │  skills/               │       │  ~/.claude/skills/ (全局)          │
 │  ├── m01-m07 (L1)     │       │  ├── tokio/                        │
-│  ├── m09-m15 (L2)     │       │  ├── serde/                        │
+│  ├── design-* (L2)     │       │  ├── serde/                        │
 │  ├── domain-* (L3)    │       │  └── std/                          │
 │  ├── rust-router      │       │                                    │
 │  ├── coding-guidelines│       │  .claude/skills/ (项目级)          │
@@ -51,7 +51,6 @@
 │  ├── rust-changelog      (Rust 版本信息)                            │
 │  ├── crate-researcher    (Crate 元数据)                             │
 │  ├── docs-researcher     (API 文档)                                 │
-│  └── rust-daily-reporter (生态新闻)                                 │
 └─────────────────────────────────┬───────────────────────────────────┘
                                   │
                                   ▼
@@ -94,13 +93,13 @@ rust-skills/
 │   ├── m06-error-handling/
 │   ├── m07-concurrency/
 │   │
-│   ├── m09-domain/              # Layer 2: 设计选择
-│   ├── m10-performance/
-│   ├── m11-ecosystem/
-│   ├── m12-lifecycle/
-│   ├── m13-domain-error/
-│   ├── m14-mental-model/
-│   ├── m15-anti-pattern/
+│   ├── design-domain/              # Layer 2: 设计选择
+│   ├── design-performance/
+│   ├── design-ecosystem/
+│   ├── design-lifecycle/
+│   ├── design-domain-error/
+│   ├── design-mental-model/
+│   ├── design-anti-pattern/
 │   │
 │   ├── domain-fintech/          # Layer 3: 领域约束
 │   ├── domain-web/
@@ -113,7 +112,6 @@ rust-skills/
 │   ├── coding-guidelines/       # 编码规范
 │   ├── unsafe-checker/          # Unsafe 审查
 │   ├── rust-learner/            # 信息获取路由
-│   ├── rust-daily/              # 新闻聚合
 │   │
 │   ├── core-dynamic-skills/     # 动态 Skill 框架
 │   └── core-fix-skill-docs/     # 文档维护
@@ -124,7 +122,6 @@ rust-skills/
 │   ├── docs-researcher.md
 │   ├── std-docs-researcher.md
 │   ├── clippy-researcher.md
-│   ├── rust-daily-reporter.md
 │   └── browser-fetcher.md
 │
 ├── commands/                    # 斜杠命令

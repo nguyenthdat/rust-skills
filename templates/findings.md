@@ -40,7 +40,7 @@
 
 ### Selected Pattern
 - **Pattern**: <!-- chosen pattern -->
-- **Skill Source**: <!-- m09-m15 -->
+- **Skill Source**: <!-- design-* -->
 - **Rationale**: <!-- why this pattern fits the constraints -->
 
 ---

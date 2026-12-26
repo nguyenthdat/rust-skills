@@ -17,7 +17,6 @@ Available slash commands.
 | /docs | `` | Fetch API documentation for Rust crates ... |
 | /fix-skill-docs | `` | Check dynamic skills for missing referen... |
 | /guideline | `` | Query Rust coding guidelines and best pr... |
-| /rust-daily | `` | Generate a summarized report of Rust new... |
 | /rust-features | `` | Get Rust version changelog and new featu... |
 | /rust-review | `` | Lightweight Rust code review using clipp... |
 | /skill-index | `` | Query Rust skills by meta-question categ... |

@@ -72,7 +72,7 @@ From constraints to design (Layer 2):
 
 "Need peripheral ownership"
     ↓ m01-ownership: Singleton pattern
-    ↓ m12-lifecycle: RAII for hardware
+    ↓ design-lifecycle: RAII for hardware
 ```
 
 ---
@@ -154,17 +154,6 @@ fn main() -> ! {
 | No critical section | Race with ISR | Mutex + interrupt::free |
 | Blocking in ISR | Missed interrupts | Defer to main loop |
 | Unsafe peripheral | Hardware conflict | HAL ownership |
-
----
-
-## Trace to Layer 1
-
-| Constraint | Layer 2 Pattern | Layer 1 Implementation |
-|------------|-----------------|------------------------|
-| No heap | Static collections | heapless::Vec<T, N> |
-| ISR safety | Critical sections | Mutex<RefCell<T>> |
-| Hardware ownership | Singleton | take().unwrap() |
-| no_std | Core-only | #![no_std], #![no_main] |
 
 ---
 

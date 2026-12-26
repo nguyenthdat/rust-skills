@@ -86,75 +86,75 @@
 
 ## Layer 2: Design Choices
 
-## Domain Modeling (m09-domain)
+## Domain Modeling (design-domain)
 
 | Query | Expected Skill |
 |-------|----------------|
-| `DDD in Rust` | m09-domain |
-| `domain model 设计` | m09-domain |
-| `aggregate root` | m09-domain |
-| `value object vs entity` | m09-domain |
-| `领域建模` | m09-domain |
+| `DDD in Rust` | design-domain |
+| `domain model 设计` | design-domain |
+| `aggregate root` | design-domain |
+| `value object vs entity` | design-domain |
+| `领域建模` | design-domain |
 
-## Performance (m10-performance)
-
-| Query | Expected Skill |
-|-------|----------------|
-| `Rust 性能优化` | m10-performance |
-| `benchmark 怎么写` | m10-performance |
-| `criterion 用法` | m10-performance |
-| `cache locality` | m10-performance |
-| `零拷贝 zero copy` | m10-performance |
-
-## Ecosystem (m11-ecosystem)
+## Performance (design-performance)
 
 | Query | Expected Skill |
 |-------|----------------|
-| `推荐什么 crate` | m11-ecosystem |
-| `依赖选择` | m11-ecosystem |
-| `crate 对比` | m11-ecosystem |
-| `Cargo.toml 依赖管理` | m11-ecosystem |
-| `feature flags 用法` | m11-ecosystem |
+| `Rust 性能优化` | design-performance |
+| `benchmark 怎么写` | design-performance |
+| `criterion 用法` | design-performance |
+| `cache locality` | design-performance |
+| `零拷贝 zero copy` | design-performance |
 
-## Lifecycle (m12-lifecycle)
-
-| Query | Expected Skill |
-|-------|----------------|
-| `RAII pattern` | m12-lifecycle |
-| `Drop trait 实现` | m12-lifecycle |
-| `资源释放顺序` | m12-lifecycle |
-| `scopeguard 用法` | m12-lifecycle |
-| `析构函数` | m12-lifecycle |
-
-## Domain Error (m13-domain-error)
+## Ecosystem (design-ecosystem)
 
 | Query | Expected Skill |
 |-------|----------------|
-| `retry 策略` | m13-domain-error |
-| `circuit breaker 实现` | m13-domain-error |
-| `错误恢复模式` | m13-domain-error |
-| `backoff 重试` | m13-domain-error |
-| `错误分类处理` | m13-domain-error |
+| `推荐什么 crate` | design-ecosystem |
+| `依赖选择` | design-ecosystem |
+| `crate 对比` | design-ecosystem |
+| `Cargo.toml 依赖管理` | design-ecosystem |
+| `feature flags 用法` | design-ecosystem |
 
-## Mental Model (m14-mental-model)
-
-| Query | Expected Skill |
-|-------|----------------|
-| `怎么学 Rust` | m14-mental-model |
-| `Rust 思维方式` | m14-mental-model |
-| `从 Java 转 Rust` | m14-mental-model |
-| `所有权心智模型` | m14-mental-model |
-| `为什么 Rust 这样设计` | m14-mental-model |
-
-## Anti-Pattern (m15-anti-pattern)
+## Lifecycle (design-lifecycle)
 
 | Query | Expected Skill |
 |-------|----------------|
-| `常见 Rust 错误` | m15-anti-pattern |
-| `code smell Rust` | m15-anti-pattern |
-| `Rust 反模式` | m15-anti-pattern |
-| `不要这样写 Rust` | m15-anti-pattern |
-| `clone 滥用` | m15-anti-pattern |
+| `RAII pattern` | design-lifecycle |
+| `Drop trait 实现` | design-lifecycle |
+| `资源释放顺序` | design-lifecycle |
+| `scopeguard 用法` | design-lifecycle |
+| `析构函数` | design-lifecycle |
+
+## Domain Error (design-domain-error)
+
+| Query | Expected Skill |
+|-------|----------------|
+| `retry 策略` | design-domain-error |
+| `circuit breaker 实现` | design-domain-error |
+| `错误恢复模式` | design-domain-error |
+| `backoff 重试` | design-domain-error |
+| `错误分类处理` | design-domain-error |
+
+## Mental Model (design-mental-model)
+
+| Query | Expected Skill |
+|-------|----------------|
+| `怎么学 Rust` | design-mental-model |
+| `Rust 思维方式` | design-mental-model |
+| `从 Java 转 Rust` | design-mental-model |
+| `所有权心智模型` | design-mental-model |
+| `为什么 Rust 这样设计` | design-mental-model |
+
+## Anti-Pattern (design-anti-pattern)
+
+| Query | Expected Skill |
+|-------|----------------|
+| `常见 Rust 错误` | design-anti-pattern |
+| `code smell Rust` | design-anti-pattern |
+| `Rust 反模式` | design-anti-pattern |
+| `不要这样写 Rust` | design-anti-pattern |
+| `clone 滥用` | design-anti-pattern |
 
 ---
 
@@ -222,13 +222,13 @@ claude -p "newtype pattern"              # m05-type-driven
 claude -p "Send Sync trait"              # m07-concurrency
 
 # Layer 2: Design Choices
-claude -p "DDD in Rust"                  # m09-domain
-claude -p "benchmark 怎么写"              # m10-performance
-claude -p "推荐什么 crate"                # m11-ecosystem
-claude -p "RAII pattern"                 # m12-lifecycle
-claude -p "circuit breaker 实现"          # m13-domain-error
-claude -p "怎么学 Rust"                   # m14-mental-model
-claude -p "常见 Rust 错误"                # m15-anti-pattern
+claude -p "DDD in Rust"                  # design-domain
+claude -p "benchmark 怎么写"              # design-performance
+claude -p "推荐什么 crate"                # design-ecosystem
+claude -p "RAII pattern"                 # design-lifecycle
+claude -p "circuit breaker 实现"          # design-domain-error
+claude -p "怎么学 Rust"                   # design-mental-model
+claude -p "常见 Rust 错误"                # design-anti-pattern
 
 # Core Skills
 claude -p "unsafe 代码怎么写"             # unsafe-checker

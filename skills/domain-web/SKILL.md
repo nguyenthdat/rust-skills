@@ -1,6 +1,6 @@
 ---
 name: domain-web
-description: "Use when building web services. Keywords: web server, HTTP, REST API, GraphQL, WebSocket, axum, actix, warp, rocket, tower, hyper, reqwest, middleware, router, handler, extractor, state management, authentication, authorization, JWT, session, cookie, CORS, rate limiting, web 开发, HTTP 服务, API 设计, 中间件, 路由"
+description: "Use when building web services. Keywords: web server, HTTP, REST API, GraphQL, WebSocket, axum, actix, warp, rocket, tower, hyper, reqwest, wreq, TLS fingerprint, middleware, router, handler, extractor, state management, authentication, authorization, RBAC, ABAC, access control, JWT, session, cookie, CORS, rate limiting, WebAssembly, wasm, Leptos, web 开发, HTTP 服务, API 设计, 中间件, 路由"
 globs: ["**/Cargo.toml"]
 disable-model-invocation: true
 ---
@@ -9,148 +9,86 @@ disable-model-invocation: true
 
 > **Layer 3: Domain Constraints**
 
-## Domain Constraints → Design Implications
+**Default: `axum`** with `tower-http` layers on `tokio`. Use `actix-web` in a project that already has it.
 
-| Domain Rule | Design Constraint | Rust Implication |
-|-------------|-------------------|------------------|
-| Stateless HTTP | No request-local globals | State in extractors |
-| Concurrency | Handle many connections | Async, Send + Sync |
-| Latency SLA | Fast response | Efficient ownership |
-| Security | Input validation | Type-safe extractors |
-| Observability | Request tracing | tracing + tower layers |
+| Need | Crate |
+|------|-------|
+| HTTP server | `axum` |
+| Timeouts, CORS, compression, tracing | `tower-http` |
+| HTTP client | `reqwest` for ordinary requests |
+| HTTP client that must look like a browser in TLS and HTTP/2 | `wreq` with a `wreq-util` profile |
+| Public or browser API | JSON: `serde_json` |
+| Service to service | Cap'n Proto, then Protobuf: see `../design-ecosystem/serialization.md` |
+| Database | `sqlx`; `sea-query` when a query is built at run time; no ORM: see `../design-ecosystem/database.md` |
+| Sessions / JWT | `tower-sessions` / `jsonwebtoken` |
+| Who may do what | [access-control.md](access-control.md) |
+| Rust in the browser | [wasm.md](wasm.md) |
 
----
+## Rules
 
-## Critical Constraints
+- A handler must not block. Send CPU work and blocking calls to `tokio::task::spawn_blocking`.
+- Shared state is `Clone + Send + Sync`. A pool or client is already shared inside: clone it, no extra `Arc`.
+- Turn input into checked types at the edge. Reject unknown fields.
+- One error type implements `IntoResponse`. Log the cause, send the client a short message.
+- Set a timeout on the server and on every outgoing request. `reqwest` has none by default.
 
-### Async by Default
+```rust,crates
+use axum::{Json, Router, extract::State, http::StatusCode, response::{IntoResponse, Response}, routing::post};
+use serde::{Deserialize, Serialize};
+use sqlx::PgPool;
+use std::time::Duration;
+use tower_http::{timeout::TimeoutLayer, trace::TraceLayer};
 
-```
-RULE: Web handlers must not block
-WHY: Block one task = block many requests
-RUST: async/await, spawn_blocking for CPU work
-```
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct NewNote { title: String }
 
-### State Management
+#[derive(Serialize, sqlx::FromRow)]
+struct Note { id: i64, title: String }
 
-```
-RULE: Shared state must be thread-safe
-WHY: Handlers run on any thread
-RUST: Arc<T>, Arc<RwLock<T>> for mutable
-```
-
-### Request Lifecycle
-
-```
-RULE: Resources live only for request duration
-WHY: Memory management, no leaks
-RUST: Extractors, proper ownership
-```
-
----
-
-## Trace Down ↓
-
-From constraints to design (Layer 2):
-
-```
-"Need shared application state"
-    ↓ m07-concurrency: Use Arc for thread-safe sharing
-    ↓ m02-resource: Arc<RwLock<T>> for mutable state
-
-"Need request validation"
-    ↓ m05-type-driven: Validated extractors
-    ↓ m06-error-handling: IntoResponse for errors
-
-"Need middleware stack"
-    ↓ m12-lifecycle: Tower layers
-    ↓ m04-zero-cost: Trait-based composition
-```
-
----
-
-## Framework Comparison
-
-| Framework | Style | Best For |
-|-----------|-------|----------|
-| axum | Functional, tower | Modern APIs |
-| actix-web | Own runtime model, extractors | High performance |
-| warp | Filter composition | Composable APIs |
-| rocket | Macro-driven | Rapid development |
-
-## Key Crates
-
-| Purpose | Crate |
-|---------|-------|
-| HTTP server | axum, actix-web |
-| HTTP client | reqwest |
-| Serialization | Public/browser API: serde_json · Internal service-to-service: Cap'n Proto → Protobuf (tonic) — see m11 `serialization.md` |
-| Auth/JWT | jsonwebtoken |
-| Session | tower-sessions |
-| Database | sqlx, diesel |
-| Middleware | tower |
-
-## Design Patterns
-
-| Pattern | Purpose | Implementation |
-|---------|---------|----------------|
-| Extractors | Request parsing | `State(db)`, `Json(payload)` |
-| Error response | Unified errors | `impl IntoResponse` |
-| Middleware | Cross-cutting | Tower layers |
-| Shared state | App config | `Arc<AppState>` |
-
-## Code Pattern: Axum Handler
-
-```rust
-async fn handler(
-    State(db): State<Arc<DbPool>>,
-    Json(payload): Json<CreateUser>,
-) -> Result<Json<User>, AppError> {
-    let user = db.create_user(&payload).await?;
-    Ok(Json(user))
+#[derive(Debug, thiserror::Error)]
+enum ApiError {
+    #[error("title must have 1 to 200 bytes")]
+    BadTitle,
+    #[error("internal error")]
+    Database(#[from] sqlx::Error),
 }
 
-// Error handling
-impl IntoResponse for AppError {
+impl IntoResponse for ApiError {
     fn into_response(self) -> Response {
-        let (status, message) = match self {
-            Self::NotFound => (StatusCode::NOT_FOUND, "Not found"),
-            Self::Internal(_) => (StatusCode::INTERNAL_SERVER_ERROR, "Internal error"),
+        let status = match &self {
+            Self::BadTitle => StatusCode::UNPROCESSABLE_ENTITY,
+            Self::Database(source) => {
+                tracing::error!(%source, "database");
+                StatusCode::INTERNAL_SERVER_ERROR
+            }
         };
-        (status, Json(json!({"error": message}))).into_response()
+        (status, Json(serde_json::json!({ "error": self.to_string() }))).into_response()
     }
 }
+
+async fn create(State(db): State<PgPool>, Json(new): Json<NewNote>) -> Result<(StatusCode, Json<Note>), ApiError> {
+    if !(1..=200).contains(&new.title.len()) {
+        return Err(ApiError::BadTitle);
+    }
+    let insert = sqlx::query_as("INSERT INTO notes (title) VALUES ($1) RETURNING id, title");
+    Ok((StatusCode::CREATED, Json(insert.bind(new.title).fetch_one(&db).await?)))
+}
+
+pub fn app(db: PgPool) -> Router {
+    Router::new()
+        .route("/notes", post(create))
+        .layer(TimeoutLayer::with_status_code(StatusCode::REQUEST_TIMEOUT, Duration::from_secs(10)))
+        .layer(TraceLayer::new_for_http())
+        .with_state(db)
+}
 ```
 
----
+## `wreq`
 
-## Common Mistakes
+`wreq` is a fork of `reqwest` on BoringSSL. `Client::builder().emulation(wreq_util::Emulation::Chrome147)` selects a
+profile; there are Chrome, Edge, Firefox, Safari, Opera and OkHttp ones. Building BoringSSL needs CMake and a C/C++
+compiler.
 
-| Mistake | Domain Violation | Fix |
-|---------|-----------------|-----|
-| Blocking in handler | Latency spike | spawn_blocking |
-| Rc in state | Not Send + Sync | Use Arc |
-| No validation | Security risk | Type-safe extractors |
-| No error response | Bad UX | IntoResponse impl |
-
----
-
-## Trace to Layer 1
-
-| Constraint | Layer 2 Pattern | Layer 1 Implementation |
-|------------|-----------------|------------------------|
-| Async handlers | Async/await | tokio runtime |
-| Thread-safe state | Shared state | Arc<T>, Arc<RwLock<T>> |
-| Request lifecycle | Extractors | Ownership via From<Request> |
-| Middleware | Tower layers | Trait-based composition |
-
----
-
-## Related Skills
-
-| When | See |
-|------|-----|
-| Async patterns | m07-concurrency |
-| State management | m02-resource |
-| Error handling | m06-error-handling |
-| Middleware design | m12-lifecycle |
+Its symbols clash with `openssl-sys`. Best: keep `openssl-sys` out of the program by using rustls features elsewhere.
+Otherwise, on Linux and Android, enable `prefix-symbols`; if linking still fails, give `openssl` its `vendored` feature.

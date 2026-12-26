@@ -154,7 +154,7 @@ Use when:
 | Layer | Related Skills | Purpose |
 |-------|---------------|---------|
 | Layer 1 | m01-m07 | Language mechanics, compiler behavior |
-| Layer 2 | m09-m15 | Design patterns, mental models |
+| Layer 2 | design-* | Design patterns, mental models |
 | Layer 3 | domain-* | Domain-specific constraints |
 
 ### Skill Invocation Flow

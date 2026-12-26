@@ -156,7 +156,7 @@ Before escalating, ensure trace.md has:
 
 | Escalating To | Load |
 |---------------|------|
-| Layer 2 | m09-m15 (design pattern skills) |
+| Layer 2 | design-* (design pattern skills) |
 | Layer 3 | domain-* (domain constraint skills) |
 
 ### Step 4: Re-Trace Downward
@@ -238,7 +238,7 @@ When escalation happens, use 5-Question Reboot:
 
 ### Escalation to Layer 2
 - Question: Why is this data being moved/borrowed so much?
-- Load: m09-domain skill
+- Load: design-domain skill
 - Finding: This data is shared state across multiple components
 - New approach: Use Arc<Data> for shared ownership
 

@@ -20,7 +20,7 @@ cat > "$INDEX_DIR/skills-index.md" << 'EOF'
 
 Auto-generated index of all rust-skills.
 
-## Meta-Question Skills (m01-m15)
+## Meta-Question Skills (m01-m07, design-*)
 
 | ID | Name | Core Question |
 |----|------|---------------|

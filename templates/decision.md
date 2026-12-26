@@ -59,7 +59,7 @@
 | <!-- principle --> | <!-- application --> |
 | <!-- principle --> | <!-- application --> |
 
-**Pattern Used**: <!-- pattern name from m09-m15 -->
+**Pattern Used**: <!-- pattern name from design-* -->
 **Skill Reference**: <!-- skill file and section -->
 
 ### Layer 1 (Implementation)

@@ -64,7 +64,7 @@ When pointer choice is unclear, trace to design:
 |-----------|----------|----------|
 | Rc vs Arc confusion | m07-concurrency | What's the concurrency model? |
 | RefCell panics | m03-mutability | Is interior mutability right here? |
-| Memory leaks | m12-lifecycle | Where should cleanup happen? |
+| Memory leaks | design-lifecycle | Where should cleanup happen? |
 
 ---
 
@@ -156,4 +156,4 @@ Need interior mutability?
 | Ownership errors | m01-ownership |
 | Interior mutability details | m03-mutability |
 | Multi-thread context | m07-concurrency |
-| Resource lifecycle | m12-lifecycle |
+| Resource lifecycle | design-lifecycle |

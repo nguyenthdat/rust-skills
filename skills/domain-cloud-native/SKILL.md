@@ -1,166 +1,106 @@
 ---
 name: domain-cloud-native
-description: "Use when building cloud-native apps. Keywords: kubernetes, k8s, docker, container, grpc, tonic, microservice, service mesh, observability, tracing, metrics, health check, cloud, deployment, 云原生, 微服务, 容器"
+description: "Use when building services for Kubernetes or Docker: images, probes, graceful shutdown, operators, telemetry, events, mesh. Keywords: kubernetes, k8s, kube, operator, CRD, docker, Dockerfile, container, bollard, grpc, tonic, microservice, service mesh, Linkerd, Istio, Kafka, Redpanda, Iggy, event-driven, observability, opentelemetry, health check, SIGTERM, 云原生, 微服务, 容器"
 disable-model-invocation: true
 ---
 
-# Cloud-Native Domain
+# Cloud Native
 
 > **Layer 3: Domain Constraints**
 
-## Domain Constraints → Design Implications
+| Need | Use |
+|------|-----|
+| HTTP / gRPC service | `axum` (see `domain-web`) / `tonic` |
+| Kubernetes API, operators | `kube` with the `runtime` feature, `k8s-openapi` |
+| Docker or Podman API | `bollard` |
+| Traces and metrics | `tracing`, `tracing-opentelemetry`, `opentelemetry-otlp` |
+| Config | `std::env`; the `config` crate for files plus env |
+| Events between services | `events.md` |
+| Service mesh | `service-mesh.md` |
 
-| Domain Rule | Design Constraint | Rust Implication |
-|-------------|-------------------|------------------|
-| 12-Factor | Config from env | Environment-based config |
-| Observability | Metrics + traces | tracing + opentelemetry |
-| Health checks | Liveness/readiness | Dedicated endpoints |
-| Graceful shutdown | Clean termination | Signal handling |
-| Horizontal scale | Stateless design | No local state |
-| Container-friendly | Small binaries | Release optimization |
+## Service
 
----
+Keep state outside the pod. On `SIGTERM`, first turn unready while still serving, because
+load balancers learn about the stop late. Then drain, then flush traces.
 
-## Critical Constraints
+```rust,crates
+use axum::{Router, extract::State, http::StatusCode, routing::get};
+use opentelemetry::trace::TracerProvider as _;
+use opentelemetry_sdk::trace::SdkTracerProvider;
+use std::{env, error::Error, time::Duration};
+use tokio::{net::TcpListener, signal::unix::{SignalKind, signal}, sync::watch, time::sleep};
+use tracing_subscriber::{EnvFilter, layer::SubscriberExt, util::SubscriberInitExt};
 
-### Stateless Design
+type BoxError = Box<dyn Error + Send + Sync>;
+const UNREADY: Duration = Duration::from_secs(5);
+const DRAIN: Duration = Duration::from_secs(20);
 
-```
-RULE: No local persistent state
-WHY: Pods can be killed/rescheduled anytime
-RUST: External state (Redis, DB), no static mut
-```
-
-### Graceful Shutdown
-
-```
-RULE: Handle SIGTERM, drain connections
-WHY: Zero-downtime deployments
-RUST: tokio::signal + graceful shutdown
-```
-
-### Observability
-
-```
-RULE: Every request must be traceable
-WHY: Debugging distributed systems
-RUST: tracing spans, opentelemetry export
-```
-
----
-
-## Trace Down ↓
-
-From constraints to design (Layer 2):
-
-```
-"Need distributed tracing"
-    ↓ m12-lifecycle: Span lifecycle
-    ↓ tracing + opentelemetry
-
-"Need graceful shutdown"
-    ↓ m07-concurrency: Signal handling
-    ↓ m12-lifecycle: Connection draining
-
-"Need health checks"
-    ↓ domain-web: HTTP endpoints
-    ↓ m06-error-handling: Health status
-```
-
----
-
-## Key Crates
-
-| Purpose | Crate |
-|---------|-------|
-| gRPC | tonic + prost (Protobuf); Cap'n Proto (capnp-rpc) when all peers are Rust/controlled |
-| Kubernetes | kube, kube-runtime |
-| Docker | bollard |
-| Tracing | tracing, opentelemetry |
-| Metrics | prometheus, metrics |
-| Config | config, figment |
-| Health | HTTP endpoints |
-
-## Design Patterns
-
-| Pattern | Purpose | Implementation |
-|---------|---------|----------------|
-| gRPC services | Service mesh | tonic + tower |
-| K8s operators | Custom resources | kube-runtime Controller |
-| Observability | Debugging | tracing + OTEL |
-| Health checks | Orchestration | `/health`, `/ready` |
-| Config | 12-factor | Env vars + secrets |
-
-## Code Pattern: Graceful Shutdown
-
-```rust
-use tokio::signal;
-
-async fn run_server() -> anyhow::Result<()> {
+#[tokio::main]
+async fn main() -> Result<(), BoxError> {
+    let addr = env::var("LISTEN_ADDR").unwrap_or("0.0.0.0:8080".into());
+    let traces = init_tracing()?;
+    let (stop, stopping) = watch::channel(false);
     let app = Router::new()
-        .route("/health", get(health))
-        .route("/ready", get(ready));
+        .route("/health", get(StatusCode::OK))
+        .route("/ready", get(ready))
+        .with_state(stopping.clone());
 
-    let addr = SocketAddr::from(([0, 0, 0, 0], 8080));
-
-    axum::Server::bind(&addr)
-        .serve(app.into_make_service())
-        .with_graceful_shutdown(shutdown_signal())
-        .await?;
-
+    let mut sigterm = signal(SignalKind::terminate())?;
+    let server = axum::serve(TcpListener::bind(addr).await?, app).with_graceful_shutdown(async move {
+        tokio::select! { _ = sigterm.recv() => {}, _ = tokio::signal::ctrl_c() => {} }
+        stop.send_replace(true);
+        sleep(UNREADY).await;
+    });
+    let mut deadline = stopping;
+    tokio::select! {
+        result = server.into_future() => result?,
+        _ = async { let _ = deadline.wait_for(|stop| *stop).await; sleep(UNREADY + DRAIN).await } => {}
+    }
+    tokio::task::spawn_blocking(move || traces.shutdown()).await??;
     Ok(())
 }
 
-async fn shutdown_signal() {
-    signal::ctrl_c().await.expect("failed to listen for ctrl+c");
-    tracing::info!("shutdown signal received");
+/// Add a cheap check of what every request needs, such as the database pool.
+async fn ready(State(stopping): State<watch::Receiver<bool>>) -> StatusCode {
+    if *stopping.borrow() { StatusCode::SERVICE_UNAVAILABLE } else { StatusCode::OK }
+}
+
+/// Reads `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_SERVICE_NAME` and `RUST_LOG`.
+fn init_tracing() -> Result<SdkTracerProvider, BoxError> {
+    let exporter = opentelemetry_otlp::SpanExporter::builder().with_http().build()?;
+    let provider = SdkTracerProvider::builder().with_batch_exporter(exporter).build();
+    tracing_subscriber::registry()
+        .with(EnvFilter::from_default_env())
+        .with(tracing_subscriber::fmt::layer().json())
+        .with(tracing_opentelemetry::layer().with_tracer(provider.tracer("service")))
+        .try_init()?;
+    Ok(provider)
 }
 ```
 
-## Health Check Pattern
+- `/health` must not check dependencies: a database outage would restart every pod.
+- The pod's grace period (30 s by default) must be longer than unready plus drain.
 
-```rust
-async fn health() -> StatusCode {
-    StatusCode::OK
-}
+## Image
 
-async fn ready(State(db): State<Arc<DbPool>>) -> StatusCode {
-    match db.ping().await {
-        Ok(_) => StatusCode::OK,
-        Err(_) => StatusCode::SERVICE_UNAVAILABLE,
-    }
-}
+```dockerfile
+FROM rust:1-trixie AS build
+WORKDIR /src
+COPY . .
+RUN --mount=type=cache,target=/usr/local/cargo/registry --mount=type=cache,id=service,target=/src/target \
+    cargo build --release --locked && cp target/release/service /service
+
+FROM gcr.io/distroless/cc-debian13:nonroot
+COPY --from=build /service /service
+ENTRYPOINT ["/service"]
 ```
 
----
+- Use the array form of `ENTRYPOINT`, or a shell receives `SIGTERM` instead of the service.
+- Use the same Debian release in both stages (glibc). Put `target` and `.git` in `.dockerignore`.
 
-## Common Mistakes
+## Operators
 
-| Mistake | Domain Violation | Fix |
-|---------|-----------------|-----|
-| Local file state | Not stateless | External storage |
-| No SIGTERM handling | Hard kills | Graceful shutdown |
-| No tracing | Can't debug | tracing spans |
-| Static config | Not 12-factor | Env vars |
-
----
-
-## Trace to Layer 1
-
-| Constraint | Layer 2 Pattern | Layer 1 Implementation |
-|------------|-----------------|------------------------|
-| Stateless | External state | Arc<Client> for external |
-| Graceful shutdown | Signal handling | tokio::signal |
-| Tracing | Span lifecycle | tracing + OTEL |
-| Health checks | HTTP endpoints | Dedicated routes |
-
----
-
-## Related Skills
-
-| When | See |
-|------|-----|
-| Async patterns | m07-concurrency |
-| HTTP endpoints | domain-web |
-| Error handling | m13-domain-error |
-| Resource lifecycle | m12-lifecycle |
+- `reconcile` gets the object, not the reason. Compare the whole state each time, and make it safe to repeat.
+- Write with `Patch::Apply`. Set `controller_owner_ref` on children and watch them with `.owns()`.
+- Use a finalizer only to clean up things outside the cluster.
+- End with `Controller::shutdown_on_signal`.

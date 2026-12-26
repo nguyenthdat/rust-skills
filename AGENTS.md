@@ -32,19 +32,7 @@ codegen-units = 1           # smaller binary, slower build
 ## Core Capabilities
 
 ### 1. Question Routing
-Route Rust questions to appropriate skills:
-- Ownership/borrowing → m01-ownership
-- Smart pointers → m02-resource
-- Error handling → m06-error-handling
-- Concurrency → m07-concurrency
-- Enum vs string, newtype, type state → m05-type-driven
-- Design patterns, state machines → rust-design-patterns
-- Unsafe code, fuzzing → unsafe-checker
-- Proofs with Verus, what to test → rust-verify
-- Desktop GUI apps → domain-desktop (GPUI Kit)
-- One operating system's own APIs → domain-macos, domain-windows, domain-linux, domain-android, domain-ios
-- The word "obfuscate" only → rust-obfuscate
-- ML and MLOps → domain-ml
+`skills/rust-router/SKILL.md` lists which skill fits which topic. Read it first, then the skills it names.
 
 ### 2. Code Style
 Follow Rust coding guidelines:

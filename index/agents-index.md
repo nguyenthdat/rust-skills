@@ -10,5 +10,4 @@ Auto-generated index of all agents.
 | docs-cache | haiku | 0 | # Cache Directory |
 | docs-researcher | haiku | 0 | # Fetch |
 | rust-changelog | haiku | 0 | # URL |
-| rust-daily-reporter | haiku | 0 | # Data Sources (Required) |
 | std-docs-researcher | haiku | 0 | # URL Patterns |

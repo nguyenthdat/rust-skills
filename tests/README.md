@@ -11,7 +11,7 @@ tests/
 ├── README.md
 ├── scenarios/              # Test scenarios by category
 │   ├── ownership.md        # m01-m04 ownership/resource tests
-│   ├── layer2-skills.md    # m05, m09-m15 design skills
+│   ├── layer2-skills.md    # m05, design-* design skills
 │   ├── domain-skills.md    # Layer 3 domain skills
 │   ├── unsafe.md           # unsafe-checker tests
 │   ├── routing.md          # rust-router tests
@@ -44,10 +44,10 @@ claude -p "newtype pattern"              # m05-type-driven
 claude -p "Send Sync trait"              # m07-concurrency
 
 # Layer 2: Design Choices
-claude -p "DDD in Rust"                  # m09-domain
-claude -p "benchmark 怎么写"              # m10-performance
-claude -p "RAII pattern"                 # m12-lifecycle
-claude -p "常见 Rust 错误"                # m15-anti-pattern
+claude -p "DDD in Rust"                  # design-domain
+claude -p "benchmark 怎么写"              # design-performance
+claude -p "RAII pattern"                 # design-lifecycle
+claude -p "常见 Rust 错误"                # design-anti-pattern
 
 # Layer 3: Domain Constraints
 claude -p "axum web server"              # domain-web
@@ -76,7 +76,7 @@ claude -p "tokio 最新版本"                # rust-learner
 - Error handling
 - Concurrency
 
-### 2. Layer 2 - Design Choices (m09-m15)
+### 2. Layer 2 - Design Choices (design-*)
 - Domain modeling
 - Performance optimization
 - Ecosystem integration

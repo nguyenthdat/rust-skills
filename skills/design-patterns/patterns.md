@@ -1,0 +1,262 @@
+# Pattern Code
+
+When to use which: `SKILL.md`.
+
+## Enum state machine
+
+Use it when the state is stored, sent, or decided at run time. Each state owns only its own data. The transition
+takes `self`, so the old state is gone.
+
+```rust
+#[derive(Debug, PartialEq, Eq)]
+pub enum Download {
+    Idle,
+    Running { received: u64, total: u64 },
+    Done { total: u64 },
+}
+
+#[derive(Debug, Clone, Copy)]
+pub enum Event {
+    Start { total: u64 },
+    Chunk(u64),
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub struct InvalidTransition;
+
+impl Download {
+    pub fn on(self, event: Event) -> Result<Self, InvalidTransition> {
+        match (self, event) {
+            (Self::Idle, Event::Start { total }) => Ok(Self::Running { received: 0, total }),
+            (Self::Running { received, total }, Event::Chunk(n)) => {
+                let received = received + n;
+                if received >= total {
+                    Ok(Self::Done { total })
+                } else {
+                    Ok(Self::Running { received, total })
+                }
+            }
+            (Self::Idle, Event::Chunk(_))
+            | (Self::Running { .. } | Self::Done { .. }, Event::Start { .. })
+            | (Self::Done { .. }, Event::Chunk(_)) => Err(InvalidTransition),
+        }
+    }
+}
+```
+
+Behind `&mut self`, take the state out with `std::mem::replace(&mut self.state, State::Idle)`, then store the new one.
+
+## Typestate
+
+Use it for a short, fixed protocol inside one function or API. A wrong order does not compile. Do not use it when
+the state must sit in a collection or a database: use the enum.
+
+```rust
+use std::marker::PhantomData;
+
+pub struct Unsigned;
+pub struct Signed;
+
+pub struct Request<S> {
+    body: String,
+    _state: PhantomData<S>,
+}
+
+impl Request<Unsigned> {
+    #[must_use]
+    pub fn new(body: String) -> Self {
+        Self { body, _state: PhantomData }
+    }
+
+    #[must_use]
+    pub fn sign(self, key: &str) -> Request<Signed> {
+        Request { body: format!("{}.{key}", self.body), _state: PhantomData }
+    }
+}
+
+impl Request<Signed> {
+    #[must_use]
+    pub fn send(self) -> usize {
+        self.body.len()
+    }
+}
+```
+
+## Parse, don't validate
+
+Check once, and return a type that proves it. Functions that take `Port` never check again.
+
+```rust
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Port(u16);
+
+#[derive(Debug, PartialEq, Eq)]
+pub enum PortError {
+    Reserved(u16),
+}
+
+impl TryFrom<u16> for Port {
+    type Error = PortError;
+
+    fn try_from(n: u16) -> Result<Self, Self::Error> {
+        if n < 1024 { Err(PortError::Reserved(n)) } else { Ok(Self(n)) }
+    }
+}
+
+impl Port {
+    #[must_use]
+    pub const fn get(self) -> u16 {
+        self.0
+    }
+}
+```
+
+With serde, add `#[serde(try_from = "u16")]`, or deserialization goes around the check.
+
+## Options struct, then builder
+
+1. Up to about three required arguments: plain `new(a, b)`.
+2. Optional settings with defaults: public fields and `Default`.
+3. Checks at the end, or a published API that must grow: a builder. With many fields and `bon` already in the
+   project, derive it.
+
+```rust
+use std::time::Duration;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Cache {
+    #[default]
+    Use,
+    Bypass,
+}
+
+#[derive(Debug, Clone)]
+pub struct FetchOptions {
+    pub timeout: Duration,
+    pub cache: Cache,
+}
+
+impl Default for FetchOptions {
+    fn default() -> Self {
+        Self { timeout: Duration::from_secs(30), cache: Cache::default() }
+    }
+}
+
+#[must_use]
+pub fn no_cache() -> FetchOptions {
+    FetchOptions { cache: Cache::Bypass, ..Default::default() }
+}
+```
+
+## RAII guard
+
+`Drop` runs on return, `?` and panic. For a one-off cleanup use `DropGuard` (1.100). `Drop` cannot return an error or
+await, so offer an explicit `close()` / `commit()` as well when those matter.
+
+```rust
+use std::fs;
+use std::io;
+use std::mem::DropGuard;
+use std::path::Path;
+
+pub fn write_atomic(tmp: &Path, dst: &Path, data: &[u8]) -> io::Result<()> {
+    let cleanup = DropGuard::new(tmp, |tmp| {
+        let _ = fs::remove_file(tmp); // best effort: the first error is already on its way up
+    });
+    fs::write(tmp, data)?;
+    fs::rename(tmp, dst)?;
+    DropGuard::dismiss(cleanup); // associated function, not a method
+    Ok(())
+}
+```
+
+## Actor
+
+One task owns the state, and others send it an enum of messages. No lock, no `Arc<Mutex<_>>`, and all changes are in
+one `match`. Use a bounded channel so a slow owner slows its senders.
+
+```rust
+use std::sync::mpsc::{Receiver, Sender, SyncSender, sync_channel};
+use std::thread;
+
+pub enum Msg {
+    Add(u64),
+    Total { reply: Sender<u64> },
+}
+
+fn run(rx: Receiver<Msg>) {
+    let mut total = 0;
+    for msg in rx {
+        match msg {
+            Msg::Add(n) => total += n,
+            Msg::Total { reply } => {
+                let _ = reply.send(total); // the caller may have gone away
+            }
+        }
+    }
+}
+
+#[must_use]
+pub fn spawn() -> SyncSender<Msg> {
+    let (tx, rx) = sync_channel(64);
+    thread::spawn(move || run(rx));
+    tx
+}
+```
+
+With tokio: `mpsc::channel(64)` for messages and `oneshot` for the reply. For a counter use an atomic. For a map that
+is read often and changed briefly, a `Mutex` or `RwLock` is simpler than an actor.
+
+## Functional core, imperative shell
+
+Put decisions in pure functions that take values and return values, often an enum of actions. A thin outer layer does
+the I/O. Tests then need no mocks.
+
+```rust
+use std::time::Duration;
+
+#[derive(Debug, PartialEq, Eq)]
+pub enum Action {
+    Retry { after: Duration },
+    GiveUp,
+}
+
+/// Pure: no clock, no network, no sleep.
+#[must_use]
+pub fn next_action(attempt: u32, max: u32) -> Action {
+    if attempt >= max {
+        Action::GiveUp
+    } else {
+        Action::Retry { after: Duration::from_millis(100 << attempt.min(6)) }
+    }
+}
+```
+
+## Split the struct
+
+If two methods need different fields at the same time, group the fields into smaller structs. The borrow checker
+tracks separate fields. This is better than `clone()` or `RefCell`.
+
+```rust
+pub struct Index(Vec<String>);
+pub struct Stats(usize);
+
+pub struct App {
+    index: Index,
+    stats: Stats,
+}
+
+impl Stats {
+    fn record(&mut self, word: &str) {
+        self.0 += word.len();
+    }
+}
+
+impl App {
+    pub fn scan(&mut self) {
+        for word in &self.index.0 {
+            self.stats.record(word); // borrows `stats`, not all of `self`
+        }
+    }
+}
+```

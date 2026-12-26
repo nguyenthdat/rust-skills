@@ -16,13 +16,13 @@ You will receive:
 
 | Aspect | Skills to Reference |
 |--------|---------------------|
-| Domain Modeling | m09-domain |
-| Performance Patterns | m10-performance |
-| Ecosystem/Crate Selection | m11-ecosystem |
-| Resource Lifecycle | m12-lifecycle |
-| Error Strategy | m13-domain-error |
-| Mental Models | m14-mental-model |
-| Anti-patterns | m15-anti-pattern |
+| Domain Modeling | design-domain |
+| Performance Patterns | design-performance |
+| Ecosystem/Crate Selection | design-ecosystem |
+| Resource Lifecycle | design-lifecycle |
+| Error Strategy | design-domain-error |
+| Mental Models | design-mental-model |
+| Anti-patterns | design-anti-pattern |
 
 ## Task
 

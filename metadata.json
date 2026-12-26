@@ -1,6 +1,6 @@
 {
   "name": "rust-skills",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "Comprehensive Rust learning and development skills for Claude Code, omp and Antigravity",
   "author": "nguyenthdat",
   "license": "MIT",
@@ -8,11 +8,11 @@
 
   "stats": {
     "meta_skills": 14,
-    "domain_skills": 13,
+    "domain_skills": 20,
     "core_skills": 9,
     "utility_skills": 4,
     "experimental_skills": 1,
-    "total_skills": 47,
+    "total_skills": 53,
     "unsafe_rules": 47,
     "coding_guidelines": {
       "p_rules": 80,
@@ -30,8 +30,8 @@
       "coding-guidelines",
       "unsafe-checker",
       "rust-modern-features",
-      "rust-design-patterns",
-      "rust-verify",
+      "design-patterns",
+      "design-verify",
       "rust-obfuscate",
       "ffi-boltffi"
     ],
@@ -45,13 +45,13 @@
       "m07-concurrency"
     ],
     "layer2_design_choices": [
-      "m09-domain",
-      "m10-performance",
-      "m11-ecosystem",
-      "m12-lifecycle",
-      "m13-domain-error",
-      "m14-mental-model",
-      "m15-anti-pattern"
+      "design-domain",
+      "design-performance",
+      "design-ecosystem",
+      "design-lifecycle",
+      "design-domain-error",
+      "design-mental-model",
+      "design-anti-pattern"
     ],
     "layer3_domain_constraints": [
       "domain-fintech",
@@ -66,10 +66,16 @@
       "domain-windows",
       "domain-linux",
       "domain-android",
-      "domain-ios"
+      "domain-ios",
+      "domain-browser",
+      "domain-crypto",
+      "domain-data",
+      "domain-game",
+      "domain-kernel",
+      "domain-network",
+      "domain-proxy"
     ],
     "utility": [
-      "rust-daily",
       "rust-skill-creator",
       "core-dynamic-skills",
       "core-fix-skill-docs"

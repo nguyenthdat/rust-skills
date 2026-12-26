@@ -58,14 +58,14 @@ When errors persist, trace to design layer:
 ```
 E0382 (moved value)
     ↑ Ask: What design choice led to this ownership pattern?
-    ↑ Check: m09-domain (is this Entity or Value Object?)
+    ↑ Check: design-domain (is this Entity or Value Object?)
     ↑ Check: domain-* (what constraints apply?)
 ```
 
 | Persistent Error | Trace To | Question |
 |-----------------|----------|----------|
 | E0382 repeated | m02-resource | Should use Arc/Rc for sharing? |
-| E0597 repeated | m09-domain | Is scope boundary at right place? |
+| E0597 repeated | design-domain | Is scope boundary at right place? |
 | E0506/E0507 | m03-mutability | Should use interior mutability? |
 
 ---
@@ -130,5 +130,5 @@ From design decisions to implementation:
 |------|-----|
 | Need smart pointers | m02-resource |
 | Need interior mutability | m03-mutability |
-| Data is domain entity | m09-domain |
-| Learning ownership concepts | m14-mental-model |
+| Data is domain entity | design-domain |
+| Learning ownership concepts | design-mental-model |

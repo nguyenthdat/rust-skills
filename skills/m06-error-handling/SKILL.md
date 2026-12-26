@@ -60,15 +60,15 @@ When error strategy is unclear:
 ```
 "Should I return Result or Option?"
     ↑ Ask: Is absence/failure normal or exceptional?
-    ↑ Check: m09-domain (what does domain say?)
+    ↑ Check: design-domain (what does domain say?)
     ↑ Check: domain-* (error handling requirements)
 ```
 
 | Situation | Trace To | Question |
 |-----------|----------|----------|
-| Too many unwraps | m09-domain | Is the data model right? |
-| Error context design | m13-domain-error | What recovery is needed? |
-| Library vs app errors | m11-ecosystem | Who are the consumers? |
+| Too many unwraps | design-domain | Is the data model right? |
+| Error context design | design-domain-error | What recovery is needed? |
+| Library vs app errors | design-ecosystem | Who are the consumers? |
 
 ---
 
@@ -173,7 +173,7 @@ See `rust-modern-features` for details.
 
 | When | See |
 |------|-----|
-| Domain error strategy | m13-domain-error |
-| Crate boundaries | m11-ecosystem |
+| Domain error strategy | design-domain-error |
+| Crate boundaries | design-ecosystem |
 | Type-safe errors | m05-type-driven |
-| Mental models | m14-mental-model |
+| Mental models | design-mental-model |

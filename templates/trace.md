@@ -23,7 +23,7 @@
 
 ### Layer 1 → Layer 2
 - **Question**: What design choice led to this?
-- **Skill Consulted**: <!-- m09-m15 -->
+- **Skill Consulted**: <!-- design-* -->
 - **Finding**: <!-- discovered pattern or design issue -->
 
 ### Layer 2 → Layer 3
@@ -39,7 +39,7 @@
 
 ### Layer 3 → Layer 2
 - **Constraint**: <!-- domain rule that applies -->
-- **Skill Consulted**: <!-- m09-m15 -->
+- **Skill Consulted**: <!-- design-* -->
 - **Design Implication**: <!-- pattern choice based on constraint -->
 
 ### Layer 2 → Layer 1

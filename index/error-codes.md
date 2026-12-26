@@ -37,13 +37,13 @@ Quick lookup table: Error code → Skill routing
 | E0277 (Send) | `X` cannot be sent between threads safely | m07-concurrency | Use `Arc`, ensure `Send` |
 | E0277 (Sync) | `X` cannot be shared between threads safely | m07-concurrency | Use `Mutex`, ensure `Sync` |
 
-## Ecosystem (m11)
+## Ecosystem (design-ecosystem)
 
 | Error Code | Message | Skill | Common Fix |
 |------------|---------|-------|------------|
-| E0425 | cannot find value `X` in this scope | m11-ecosystem | Import with `use`, check visibility |
-| E0433 | failed to resolve: could not find `X` | m11-ecosystem | Add dependency, fix path |
-| E0603 | `X` is private | m11-ecosystem | Use public API, check exports |
+| E0425 | cannot find value `X` in this scope | design-ecosystem | Import with `use`, check visibility |
+| E0433 | failed to resolve: could not find `X` | design-ecosystem | Add dependency, fix path |
+| E0603 | `X` is private | design-ecosystem | Use public API, check exports |
 
 ## Quick Diagnosis Flow
 
@@ -63,7 +63,7 @@ Contains "trait bound" or "type"?
     → m04-zero-cost
     ↓
 Contains "cannot find" or "private"?
-    → m11-ecosystem
+    → design-ecosystem
 ```
 
 ## Common Error Patterns

@@ -1,7 +1,7 @@
 ---
 name: rust-serialization-priority
 description: "Rust serialization format priority: Cap'n Proto → Protobuf → JSON; no other wire formats without a measured reason."
-# TTSR: rust-skills `m11-ecosystem/serialization.md`. Inherits the
+# TTSR: rust-skills `design-ecosystem/serialization.md`. Inherits the
 # profile-wide `interruptMode: never`.
 # Conditions: adding a non-Cap'n-Proto serialization crate to Cargo.toml
 # (capnp itself stays quiet), or encoding with one of them in Rust source.

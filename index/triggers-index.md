@@ -22,7 +22,7 @@ Complete mapping of keywords to skills.
 | E0308 | Type mismatch | m04-zero-cost |
 | E0599 | No method found | m04-zero-cost |
 | E0038 | Trait not dyn compatible | m04-zero-cost |
-| E0433 | Cannot find crate/module | m11-ecosystem |
+| E0433 | Cannot find crate/module | design-ecosystem |
 
 ---
 
@@ -45,13 +45,13 @@ Complete mapping of keywords to skills.
 
 | Keywords | Route To |
 |----------|----------|
-| domain model, DDD, business logic | m09-domain |
-| performance, optimization, benchmark, profiling | m10-performance |
-| crate, dependency, interop, ecosystem | m11-ecosystem |
-| RAII, Drop, resource lifecycle | m12-lifecycle |
-| domain error, retry, circuit breaker, recovery | m13-domain-error |
-| mental model, how to think, learning Rust | m14-mental-model |
-| anti-pattern, common mistake, pitfall, code smell | m15-anti-pattern |
+| domain model, DDD, business logic | design-domain |
+| performance, optimization, benchmark, profiling | design-performance |
+| crate, dependency, interop, ecosystem | design-ecosystem |
+| RAII, Drop, resource lifecycle | design-lifecycle |
+| domain error, retry, circuit breaker, recovery | design-domain-error |
+| mental model, how to think, learning Rust | design-mental-model |
+| anti-pattern, common mistake, pitfall, code smell | design-anti-pattern |
 
 ### Layer 3: Domain Constraints
 
@@ -70,6 +70,13 @@ Complete mapping of keywords to skills.
 | Android, NDK, JNI, logcat | domain-android |
 | iOS, UIKit, Swift, XCFramework | domain-ios |
 | IoT, sensor, mqtt, edge | domain-iot |
+| chromiumoxide, headless Chrome, WebDriver, scraping | domain-browser |
+| encryption, password vault, Argon2id, post-quantum, ML-KEM | domain-crypto |
+| data warehouse, ETL, DataFusion, Polars, Parquet, Iceberg | domain-data |
+| Bevy, ECS, physics, wgpu | domain-game |
+| Rust for Linux, kernel module, device driver, eBPF | domain-kernel |
+| TCP, UDP, QUIC, hyper, TLS, DNS, smoltcp | domain-network |
+| Pingora, load balancer, API gateway | domain-proxy |
 
 ---
 
@@ -85,13 +92,13 @@ Complete mapping of keywords to skills.
 | 错误处理, 结果类型 | m06-error-handling |
 | 并发, 异步, 线程安全 | m07-concurrency |
 | 不安全, FFI | unsafe-checker |
-| 领域模型 | m09-domain |
-| 性能优化, 基准测试 | m10-performance |
-| 生态系统, 依赖 | m11-ecosystem |
-| 资源生命周期, RAII | m12-lifecycle |
-| 领域错误 | m13-domain-error |
-| 心智模型, 如何思考 | m14-mental-model |
-| 反模式, 常见错误 | m15-anti-pattern |
+| 领域模型 | design-domain |
+| 性能优化, 基准测试 | design-performance |
+| 生态系统, 依赖 | design-ecosystem |
+| 资源生命周期, RAII | design-lifecycle |
+| 领域错误 | design-domain-error |
+| 心智模型, 如何思考 | design-mental-model |
+| 反模式, 常见错误 | design-anti-pattern |
 
 ---
 
@@ -104,8 +111,8 @@ Complete mapping of keywords to skills.
 | Single error code (e.g., "E0382") | Direct lookup |
 | Single version query (e.g., "tokio 版本") | Direct lookup |
 | status/kind/mode as string, `match` on strings | m05-type-driven `enum-first.md` |
-| "design pattern", "state machine", "builder" | rust-design-patterns |
-| Verus, proof, formal verification | rust-verify |
+| "design pattern", "state machine", "builder" | design-patterns |
+| Verus, proof, formal verification | design-verify |
 | fuzzing, cargo-fuzz, proptest | unsafe-checker `fuzzing-and-audit.md` |
 
 ---
@@ -123,9 +130,9 @@ When multiple skills match, use this priority:
 
 | Conflict | Resolution |
 |----------|------------|
-| unsafe in m11 vs unsafe-checker | unsafe-checker (more specific) |
-| error in m06 vs m13 | m06 for general, m13 for domain-specific |
-| RAII in m01 vs m12 | m12 for design, m01 for implementation |
+| unsafe in design-ecosystem vs unsafe-checker | unsafe-checker (more specific) |
+| error in m06 vs design-domain-error | m06 for general, design-domain-error for domain-specific |
+| RAII in m01 vs design-lifecycle | design-lifecycle for design, m01 for implementation |
 
 ---
 

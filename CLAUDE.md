@@ -2,7 +2,7 @@
 
 ## How to use these skills
 
-1. For a Rust question or Rust code, load the skill that fits (table below). If unsure, start with `rust-router`.
+1. For a Rust question or Rust code, load the skill that fits. If unsure, start with `rust-router`.
 2. If the project belongs to a domain (web, CLI, fintech, embedded, ...), load that `domain-*` skill too. Its
    constraints decide between fixes that all compile.
 3. For versions and release news, check a live source (`rust-learner` and its agents, or the web). Do not answer
@@ -35,37 +35,8 @@ This is advice, not a requirement.
 
 ## Routing
 
-| User Intent | Route To |
-|-------------|----------|
-| ownership/borrow/lifetime/E0382/E0597 | m01-ownership |
-| Box/Rc/Arc/smart pointers | m02-resource |
-| mut/Cell/RefCell/interior mutability | m03-mutability |
-| generic/trait/dyn/E0277/E0308 | m04-zero-cost |
-| enum vs string/newtype/type state/PhantomData | m05-type-driven |
-| Result/Option/error handling/panic | m06-error-handling |
-| async/await/concurrency/thread/Send/Sync/tokio | m07-concurrency |
-| unsafe/FFI/raw pointer/fuzzing/proptest | unsafe-checker |
-| Verus/proof/what to test | rust-verify |
-| desktop GUI app | domain-desktop (GPUI Kit) |
-| macOS, AppKit, objc2, Keychain, launchd | domain-macos |
-| Windows API, Win32, COM, registry, Windows service | domain-windows |
-| Linux syscall, D-Bus, systemd, io_uring, eBPF, Landlock | domain-linux |
-| Android, NDK, JNI, logcat | domain-android |
-| iOS, UIKit, Swift, XCFramework | domain-ios |
-| the word "obfuscate" only | rust-obfuscate |
-| ML/MLOps | domain-ml |
-| design pattern/state machine/builder/strategy/actor | rust-design-patterns |
-| domain model/DDD | m09-domain |
-| performance/benchmark | m10-performance |
-| crate/dependency/ecosystem/serialization format | m11-ecosystem |
-| RAII/Drop/resource lifecycle | m12-lifecycle |
-| domain error/retry/circuit breaker | m13-domain-error |
-| learning Rust/mental model/why | m14-mental-model |
-| anti-pattern/code smell/common mistakes | m15-anti-pattern |
-| Rust version/crate version/latest features | rust-learner |
-| code style/naming/clippy/Google style | coding-guidelines |
-| never type/let chains/new std APIs/MSRV idioms | rust-modern-features |
-| bindings/export to Swift, Kotlin, Python, C#, WASM | ffi-boltffi |
+`skills/rust-router/SKILL.md` lists which skill fits which topic. It is the only such table: update it, and
+`hooks/skill-routes.tsv` for Claude Code, when you add a skill.
 
 Agents for live data: `rust-changelog` (releases), `crate-researcher` (crate versions), `docs-researcher` (API docs),
 `clippy-researcher` (lints).
@@ -98,7 +69,7 @@ codegen-units = 1           # smaller binary, slower build
 ```
 
 - In an existing project, keep its `edition` and `rust-version`, and use only features that version has.
-- Profiles: measurements and other options are in `m10-performance/build-profiles.md`.
+- Profiles: measurements and other options are in `design-performance/build-profiles.md`.
 - Code style follows `coding-guidelines`, including the Google Rust Style Guide (`google-style.md`).
 - Rust → other languages (Swift/Kotlin/Java/C#/Python/WASM): **BoltFFI**, see `ffi-boltffi`.
-- Serialization priority: **Cap'n Proto → Protobuf → JSON**, see `m11-ecosystem/serialization.md`.
+- Serialization priority: **Cap'n Proto → Protobuf → JSON**, see `design-ecosystem/serialization.md`.

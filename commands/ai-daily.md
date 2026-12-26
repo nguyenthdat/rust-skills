@@ -454,9 +454,3 @@ Based on today's discussions, consider:
 🔄 **Refresh:** `/ai-daily` | 💾 **Save:** `/ai-daily --save`
 📅 **Weekly:** `/ai-daily week` | 📆 **Monthly:** `/ai-daily month`
 ```
-
----
-
-## Related Commands
-
-- `/rust-daily` - Rust programming news

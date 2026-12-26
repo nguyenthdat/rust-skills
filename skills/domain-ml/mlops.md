@@ -1,15 +1,15 @@
 # MLOps in Rust
 
-Running a model in production: ship, serve, watch, retrain. For choosing an inference or training framework, see
-`SKILL.md`. Versions checked on 2026-12-26.
+Running a model in production: ship, serve, watch, retrain. Crate choice and the inference thread are in
+`SKILL.md`, training is in `development.md`. Versions checked on 2026-12-26.
 
 | Stage | Use | Note |
 |-------|-----|------|
 | Data pipeline | `polars`, `datafusion`, `arrow` | Same feature code for training and serving |
-| Training | `burn`, or Python | Export to ONNX or safetensors |
+| Training | `burn`, or Python | Export to ONNX, or safetensors when the export fails |
 | Experiment tracking | MLflow over its REST API | The `mlflow_rs` crate has had no release since 2024 |
 | Model files | `safetensors`, `hf-hub` 1.0 | Pin the revision, never "latest" |
-| Serving | `tract-onnx`, or `ort` (still 2.0 release candidates) | Behind an axum service, see `domain-web` |
+| Serving | `tract`, or `ort` (still 2.0 release candidates) | Behind an axum service, see `domain-web` |
 | Monitoring | `metrics` or `opentelemetry` | Latency, errors, and score distribution for drift |
 | Deployment | Container and rollout | See `domain-cloud-native` |
 

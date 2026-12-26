@@ -1,182 +1,107 @@
 ---
 name: domain-ml
-description: "Use when building ML/AI apps in Rust. Keywords: machine learning, ML, AI, tensor, model, inference, neural network, deep learning, training, prediction, ndarray, tch-rs, burn, candle, MLOps, model serving, model registry, drift, 机器学习, 人工智能, 模型推理"
+description: "Use when building ML/AI apps in Rust: writing and training models, running them, MLOps. Keywords: machine learning, ML, AI, tensor, model, inference, neural network, deep learning, training, prediction, burn, candle, tract, ONNX, linfa, ndarray, MLOps, model serving, model registry, drift, 机器学习, 人工智能, 模型推理"
 disable-model-invocation: true
 ---
 
-# Machine Learning Domain
+# Machine Learning
 
 > **Layer 3: Domain Constraints**
 
-## Domain Constraints → Design Implications
+| Side | Read |
+|------|------|
+| Development: write, train, evaluate, export | `development.md` |
+| MLOps: ship, serve, watch, retrain | `mlops.md` |
 
-| Domain Rule | Design Constraint | Rust Implication |
-|-------------|-------------------|------------------|
-| Large data | Efficient memory | Zero-copy, streaming |
-| GPU acceleration | CUDA/Metal support | candle, tch-rs |
-| Model portability | Standard formats | ONNX |
-| Batch processing | Throughput over latency | Batched inference |
-| Numerical precision | Float handling | ndarray, careful f32/f64 |
-| Reproducibility | Deterministic | Seeded random, versioning |
+**Default: `burn` to train, `tract` to serve ONNX, `candle` to run a published model.** All three are Rust.
 
----
+| Need | Crate |
+|------|-------|
+| Write and train a neural network | `burn` |
+| Run an ONNX file | `tract` (not `tract-onnx`, which is internal) |
+| Run a known model from Hugging Face (LLM, Whisper, BERT) | `candle-core` with `candle-transformers` |
+| Text embeddings, ready made | `fastembed` |
+| Classic ML: regression, trees, clustering, SVM | `linfa` |
+| Tables and features | `polars`, see `domain-data` |
+| Plain arrays | `ndarray` |
 
-## Critical Constraints
+Fallback only: `ort` when `tract` lacks an operator, `tch` when the model must stay in PyTorch.
 
-### Memory Efficiency
+## Pattern: Batching Inference Thread
 
-```
-RULE: Avoid copying large tensors
-WHY: Memory bandwidth is bottleneck
-RUST: References, views, in-place ops
-```
+Inference blocks, so it gets its own thread. The queue is bounded, and requests that wait together run as one batch.
+This model takes `[N, 4]` floats.
 
-### GPU Utilization
+```rust,crates
+use std::{path::Path, thread};
+use tokio::sync::{mpsc, oneshot};
+use tract::prelude::*;
 
-```
-RULE: Batch operations for GPU efficiency
-WHY: GPU overhead per kernel launch
-RUST: Batch sizes, async data loading
-```
+const FEATURES: usize = 4;
+const MAX_BATCH: usize = 32;
+const MAX_WAITING: usize = 1024;
 
-### Model Portability
-
-```
-RULE: Use standard model formats
-WHY: Train in Python, deploy in Rust
-RUST: ONNX via tract or candle
-```
-
----
-
-## Trace Down ↓
-
-From constraints to design (Layer 2):
-
-```
-"Need efficient data pipelines"
-    ↓ m10-performance: Streaming, batching
-    ↓ polars: Lazy evaluation
-
-"Need GPU inference"
-    ↓ m07-concurrency: Async data loading
-    ↓ candle/tch-rs: CUDA backend
-
-"Need model loading"
-    ↓ m12-lifecycle: Lazy init, caching
-    ↓ tract: ONNX runtime
-```
-
----
-
-## Use Case → Framework
-
-| Use Case | Recommended | Why |
-|----------|-------------|-----|
-| Inference only | tract (ONNX) | Lightweight, portable |
-| Training + inference | candle, burn | Pure Rust, GPU |
-| PyTorch models | tch-rs | Direct bindings |
-| Data pipelines | polars | Fast, lazy eval |
-
-## Key Crates
-
-| Purpose | Crate |
-|---------|-------|
-| Tensors | ndarray |
-| ONNX inference | tract |
-| ML framework | candle, burn |
-| PyTorch bindings | tch-rs |
-| Data processing | polars |
-| Embeddings | fastembed |
-
-## Design Patterns
-
-| Pattern | Purpose | Implementation |
-|---------|---------|----------------|
-| Model loading | Once, reuse | `OnceLock<Model>` |
-| Batching | Throughput | Collect then process |
-| Streaming | Large data | Iterator-based |
-| GPU async | Parallelism | Data loading parallel to compute |
-
-## Code Pattern: Inference Server
-
-```rust
-use std::sync::OnceLock;
-use tract_onnx::prelude::*;
-
-static MODEL: OnceLock<SimplePlan<TypedFact, Box<dyn TypedOp>, Graph<TypedFact, Box<dyn TypedOp>>>> = OnceLock::new();
-
-fn get_model() -> &'static SimplePlan<...> {
-    MODEL.get_or_init(|| {
-        tract_onnx::onnx()
-            .model_for_path("model.onnx")
-            .unwrap()
-            .into_optimized()
-            .unwrap()
-            .into_runnable()
-            .unwrap()
-    })
+#[derive(Debug, thiserror::Error)]
+pub enum PredictError {
+    #[error("too many requests are waiting")]
+    Overloaded,
+    #[error("inference failed")]
+    Failed,
 }
 
-async fn predict(input: Vec<f32>) -> anyhow::Result<Vec<f32>> {
-    let model = get_model();
-    let input = tract_ndarray::arr1(&input).into_shape((1, input.len()))?;
-    let result = model.run(tvec!(input.into()))?;
-    Ok(result[0].to_array_view::<f32>()?.iter().copied().collect())
+struct Request {
+    features: [f32; FEATURES],
+    reply: oneshot::Sender<Vec<f32>>,
 }
-```
 
-## Code Pattern: Batched Inference
+/// Cheap to clone. The thread stops when the last clone is dropped.
+#[derive(Clone)]
+pub struct Predictor(mpsc::Sender<Request>);
 
-```rust
-async fn batch_predict(inputs: Vec<Vec<f32>>, batch_size: usize) -> Vec<Vec<f32>> {
-    let mut results = Vec::with_capacity(inputs.len());
+impl Predictor {
+    pub fn load(path: &Path) -> anyhow::Result<Self> {
+        let model = tract::onnx()?.load(path)?.into_model()?.into_runnable()?;
+        run(&model, &[[0.0; FEATURES]])?; // warm up; a wrong input shape fails here
 
-    for batch in inputs.chunks(batch_size) {
-        // Stack inputs into batch tensor
-        let batch_tensor = stack_inputs(batch);
-
-        // Run inference on batch
-        let batch_output = model.run(batch_tensor).await;
-
-        // Unstack results
-        results.extend(unstack_outputs(batch_output));
+        let (queue, mut waiting) = mpsc::channel::<Request>(MAX_WAITING);
+        thread::Builder::new().name("inference".into()).spawn(move || {
+            let mut batch = Vec::with_capacity(MAX_BATCH);
+            while waiting.blocking_recv_many(&mut batch, MAX_BATCH) > 0 {
+                let inputs: Vec<_> = batch.iter().map(|r| r.features).collect();
+                match run(&model, &inputs) {
+                    Ok(rows) => batch.drain(..).zip(rows).for_each(|(request, row)| {
+                        let _ = request.reply.send(row); // the caller may be gone
+                    }),
+                    Err(error) => {
+                        tracing::error!("inference failed: {error:#}");
+                        batch.clear(); // callers get PredictError::Failed
+                    }
+                }
+            }
+        })?;
+        Ok(Self(queue))
     }
 
-    results
+    pub async fn predict(&self, features: [f32; FEATURES]) -> Result<Vec<f32>, PredictError> {
+        let (reply, row) = oneshot::channel();
+        self.0.try_send(Request { features, reply }).map_err(|error| match error {
+            mpsc::error::TrySendError::Full(_) => PredictError::Overloaded,
+            mpsc::error::TrySendError::Closed(_) => PredictError::Failed,
+        })?;
+        row.await.map_err(|_| PredictError::Failed)
+    }
+}
+
+fn run(model: &Runnable, inputs: &[[f32; FEATURES]]) -> anyhow::Result<Vec<Vec<f32>>> {
+    let input = Tensor::from_slice(&[inputs.len(), FEATURES], inputs.as_flattened())?;
+    let output = model.run([input])?;
+    let values = output[0].as_slice::<f32>()?;
+    Ok(values.chunks_exact(values.len() / inputs.len()).map(<[f32]>::to_vec).collect())
 }
 ```
 
----
+## Rules
 
-## Common Mistakes
-
-| Mistake | Domain Violation | Fix |
-|---------|-----------------|-----|
-| Clone tensors | Memory waste | Use views |
-| Single inference | GPU underutilized | Batch processing |
-| Load model per request | Slow | Singleton pattern |
-| Sync data loading | GPU idle | Async pipeline |
-
----
-
-## Trace to Layer 1
-
-| Constraint | Layer 2 Pattern | Layer 1 Implementation |
-|------------|-----------------|------------------------|
-| Memory efficiency | Zero-copy | ndarray views |
-| Model singleton | Lazy init | OnceLock<Model> |
-| Batch processing | Chunked iteration | chunks() + parallel |
-| GPU async | Concurrent loading | tokio::spawn + GPU |
-
----
-
-## Related Skills
-
-| When | See |
-|------|-----|
-| MLOps: ship, serve, monitor models | `mlops.md` |
-| Performance | m10-performance |
-| Lazy initialization | m12-lifecycle |
-| Async patterns | m07-concurrency |
-| Memory efficiency | m01-ownership |
+- Load the model once, at start. Never per request.
+- Use the same feature code for training and serving.
+- Measure and ship `--release` builds.
