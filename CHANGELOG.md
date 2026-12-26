@@ -5,6 +5,16 @@ All notable changes to rust-skills will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.0] - 2026-12-26
+
+### Added
+- `domain-desktop`: GPUI Kit as the default for desktop apps.
+- `domain-ml/mlops.md`: data, model files, serving and monitoring in Rust.
+- `unsafe-checker/fuzzing-and-audit.md`: when `unsafe` is allowed, how to audit it, proptest and cargo-fuzz.
+- `rust-verify`: prove logic with Verus, keep tests for glue code.
+
+---
+
 ## [2.2.2] - 2026-12-26
 
 ### Changed

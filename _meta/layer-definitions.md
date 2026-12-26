@@ -156,6 +156,7 @@ domain-cli       → CLI application constraints
 domain-embedded  → Embedded system constraints
 domain-iot       → IoT device constraints
 domain-ml        → Machine learning constraints
+domain-desktop   → Desktop application constraints
 domain-cloud-native → Cloud infrastructure constraints
 ```
 

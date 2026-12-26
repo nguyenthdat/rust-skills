@@ -17,7 +17,7 @@ globs: ["**/Cargo.toml", "**/*.rs"]
 
 # Rust Question Router
 
-> **Version:** 2.2.2 | **Last Updated:** 2026-12-26 | **Rust baseline:** 1.101 stable
+> **Version:** 2.3.0 | **Last Updated:** 2026-12-26 | **Rust baseline:** 1.101 stable
 
 ## Meta-Cognition Framework
 
@@ -119,6 +119,8 @@ pedantic = { level = "warn", priority = -1 }
 | Pattern | Route To |
 |---------|----------|
 | design pattern, state machine, builder, strategy, actor, how to structure | **rust-design-patterns** |
+| Verus, proof, formal verification, what to test | **rust-verify** |
+| fuzzing, cargo-fuzz, proptest, unsafe audit | **unsafe-checker** (`fuzzing-and-audit.md`) |
 | domain model, business logic | m09-domain |
 | performance, optimization, benchmark | m10-performance |
 | integration, interop, crate choice | m11-ecosystem |
@@ -133,7 +135,8 @@ pedantic = { level = "warn", priority = -1 }
 | Domain Keywords | Route To |
 |-----------------|----------|
 | fintech, trading, decimal, currency | domain-fintech |
-| ml, tensor, model, inference | domain-ml |
+| ml, tensor, model, inference, MLOps | domain-ml |
+| desktop app, GUI, GPUI | domain-desktop |
 | kubernetes, docker, grpc, microservice | domain-cloud-native |
 | embedded, sensor, mqtt, iot | domain-iot |
 | web server, HTTP, REST, axum, actix | domain-web |

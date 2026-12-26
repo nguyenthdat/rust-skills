@@ -1,6 +1,6 @@
 ---
 name: unsafe-checker
-description: "CRITICAL: Use for unsafe Rust code review and FFI. Triggers on: unsafe, raw pointer, FFI, extern, transmute, *mut, *const, union, #[repr(C)], libc, std::ffi, MaybeUninit, NonNull, SAFETY comment, soundness, undefined behavior, UB, safe wrapper, memory layout, bindgen, cbindgen, boltffi, CString, CStr, 安全抽象, 裸指针, 外部函数接口, 内存布局, 不安全代码, FFI 绑定, 未定义行为"
+description: "CRITICAL: Use for unsafe Rust code review and FFI. Triggers on: unsafe, raw pointer, FFI, extern, transmute, *mut, *const, union, #[repr(C)], libc, std::ffi, MaybeUninit, NonNull, SAFETY comment, soundness, undefined behavior, UB, safe wrapper, memory layout, fuzzing, cargo-fuzz, proptest, Miri, unsafe audit, bindgen, cbindgen, boltffi, CString, CStr, 安全抽象, 裸指针, 外部函数接口, 内存布局, 不安全代码, FFI 绑定, 未定义行为"
 globs: ["**/*.rs"]
 allowed-tools: ["Read", "Grep", "Glob"]
 ---
@@ -29,6 +29,8 @@ Display the following ASCII art exactly as shown. Do not modify spaces or line b
 | Performance | Measured bottleneck with safe alternative too slow |
 
 **NOT valid:** Escaping borrow checker without understanding why.
+
+Auditing unsafe code, proptest and cargo-fuzz: `fuzzing-and-audit.md`.
 
 ## Required Documentation
 

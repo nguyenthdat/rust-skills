@@ -42,6 +42,7 @@ Complete index of all rust-skills with descriptions.
 | rust-design-patterns | Pick and write the right pattern | design pattern, state machine, builder, strategy, actor |
 | rust-modern-features | Rust 1.86 → 1.101 features | never type, let chains, new std APIs, MSRV |
 | unsafe-checker | Unsafe code review and FFI guidance | unsafe, FFI, raw pointer, transmute |
+| rust-verify | Prove logic with Verus, test the glue | Verus, proof, requires, ensures |
 
 ---
 
@@ -55,6 +56,7 @@ Complete index of all rust-skills with descriptions.
 | domain-cloud-native | Cloud-Native | kubernetes, docker, grpc, microservice |
 | domain-embedded | Embedded Systems | no_std, microcontroller, firmware |
 | domain-ml | Machine Learning | tensor, model, inference, ndarray |
+| domain-desktop | Desktop Apps | GPUI Kit, GUI, native window |
 | domain-iot | Internet of Things | sensor, mqtt, embedded, edge |
 
 ---

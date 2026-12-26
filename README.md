@@ -4,7 +4,7 @@
 
 > AI-powered Rust development assistant with meta-cognition framework
 
-[![Version](https://img.shields.io/badge/version-2.2.2-green.svg)](https://github.com/actionbook/rust-skills/releases)
+[![Version](https://img.shields.io/badge/version-2.3.0-green.svg)](https://github.com/actionbook/rust-skills/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugin-blue)](https://github.com/anthropics/claude-code)
 
@@ -140,7 +140,7 @@ claude --plugin-dir /path/to/rust-skills
 
 | Feature | Plugin (Marketplace) | Plugin (Local) | Skills-only (NPX/CoWork/Manual) |
 |---------|---------------------|----------------|--------------------------------|
-| All 41 Skills | ✅ | ✅ | ✅ |
+| All 43 Skills | ✅ | ✅ | ✅ |
 | Auto meta-cognition trigger | ✅ | ✅ | ❌ (manual invoke) |
 | Hook-based routing | ✅ | ✅ | ❌ |
 | Background agents | ✅ | ✅ | ✅ (inline fallback) |
@@ -257,6 +257,7 @@ Layer 1: Language Mechanics (HOW)
 | m14-mental-model | How to think about this correctly? | learning Rust, why |
 | m15-anti-pattern | Does this pattern hide design issues? | code smell, common mistakes |
 | rust-design-patterns | Which pattern solves this problem in Rust? | design pattern, state machine, builder |
+| rust-verify | What should be proved, and what tested? | Verus, proof, glue tests |
 
 ### Layer 3: Domain Constraints (domain-*)
 
@@ -264,6 +265,7 @@ Layer 1: Language Mechanics (HOW)
 |-------|--------|------------------|
 | domain-fintech | FinTech | Audit trail, precision, consistency |
 | domain-ml | Machine Learning | Memory efficiency, GPU acceleration |
+| domain-desktop | Desktop Apps | GPUI Kit |
 | domain-cloud-native | Cloud Native | 12-Factor, observability, graceful shutdown |
 | domain-iot | IoT | Offline-first, power management, security |
 | domain-web | Web Services | Stateless, latency SLA, concurrency |

@@ -62,7 +62,8 @@ Complete mapping of keywords to skills.
 | CLI, command line, clap, terminal | domain-cli |
 | kubernetes, docker, grpc, microservice | domain-cloud-native |
 | embedded, no_std, microcontroller, firmware | domain-embedded |
-| ML, tensor, model, inference, ndarray | domain-ml |
+| ML, tensor, model, inference, ndarray, MLOps | domain-ml |
+| desktop app, GUI, GPUI | domain-desktop |
 | IoT, sensor, mqtt, edge | domain-iot |
 
 ---
@@ -99,6 +100,8 @@ Complete mapping of keywords to skills.
 | Single version query (e.g., "tokio 版本") | Direct lookup |
 | status/kind/mode as string, `match` on strings | m05-type-driven `enum-first.md` |
 | "design pattern", "state machine", "builder" | rust-design-patterns |
+| Verus, proof, formal verification | rust-verify |
+| fuzzing, cargo-fuzz, proptest | unsafe-checker `fuzzing-and-audit.md` |
 
 ---
 

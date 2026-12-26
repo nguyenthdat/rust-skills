@@ -38,7 +38,10 @@ This is advice, not a requirement.
 | enum vs string/newtype/type state/PhantomData | m05-type-driven |
 | Result/Option/error handling/panic | m06-error-handling |
 | async/await/concurrency/thread/Send/Sync/tokio | m07-concurrency |
-| unsafe/FFI/raw pointer | unsafe-checker |
+| unsafe/FFI/raw pointer/fuzzing/proptest | unsafe-checker |
+| Verus/proof/what to test | rust-verify |
+| desktop GUI app | domain-desktop (GPUI Kit) |
+| ML/MLOps | domain-ml |
 | design pattern/state machine/builder/strategy/actor | rust-design-patterns |
 | domain model/DDD | m09-domain |
 | performance/benchmark | m10-performance |

@@ -29,7 +29,10 @@ Route Rust questions to appropriate skills:
 - Concurrency → m07-concurrency
 - Enum vs string, newtype, type state → m05-type-driven
 - Design patterns, state machines → rust-design-patterns
-- Unsafe code → unsafe-checker
+- Unsafe code, fuzzing → unsafe-checker
+- Proofs with Verus, what to test → rust-verify
+- Desktop GUI apps → domain-desktop (GPUI Kit)
+- ML and MLOps → domain-ml
 
 ### 2. Code Style
 Follow Rust coding guidelines:

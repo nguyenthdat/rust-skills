@@ -72,7 +72,7 @@ For each unsafe operation, document the invariants:
 - [ ] Can you add debug assertions to verify invariants?
 - [ ] Have you tested with Miri (`cargo miri test`)?
 - [ ] Have you tested with address sanitizer (`RUSTFLAGS="-Zsanitizer=address"`)?
-- [ ] Have you considered fuzzing the unsafe code?
+- [ ] Have you considered fuzzing the unsafe code? (`../fuzzing-and-audit.md`)
 
 ## Quick Reference: Common SAFETY Comments
 

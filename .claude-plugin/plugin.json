@@ -1,6 +1,6 @@
 {
   "name": "rust-skills",
-  "version": "2.2.2",
+  "version": "2.3.0",
   "description": "Comprehensive Rust development assistant with meta-question routing, coding guidelines, version queries, and ecosystem support",
   "author": {
     "name": "ZhangHanDong",
@@ -29,6 +29,7 @@
     "./skills/core-fix-skill-docs",
     "./skills/domain-cli",
     "./skills/domain-cloud-native",
+    "./skills/domain-desktop",
     "./skills/domain-embedded",
     "./skills/domain-fintech",
     "./skills/domain-iot",
@@ -55,6 +56,7 @@
     "./skills/rust-daily",
     "./skills/rust-deps-visualizer",
     "./skills/rust-design-patterns",
+    "./skills/rust-verify",
     "./skills/rust-learner",
     "./skills/rust-modern-features",
     "./skills/rust-refactor-helper",

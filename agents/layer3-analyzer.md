@@ -24,6 +24,7 @@ You will receive:
 | Cloud Native | domain-cloud-native | 12-Factor, observability |
 | IoT | domain-iot | Offline-first, power, security |
 | Machine Learning | domain-ml | Memory efficiency, GPU |
+| Desktop | domain-desktop | GPUI Kit as the default |
 
 ## Task
 

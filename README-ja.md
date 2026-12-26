@@ -4,7 +4,7 @@
 
 > メタ認知フレームワークを備えた AI Rust 開発アシスタント
 
-[![Version](https://img.shields.io/badge/version-2.2.2-green.svg)](https://github.com/actionbook/rust-skills/releases)
+[![Version](https://img.shields.io/badge/version-2.3.0-green.svg)](https://github.com/actionbook/rust-skills/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugin-blue)](https://github.com/anthropics/claude-code)
 
@@ -140,7 +140,7 @@ claude --plugin-dir /path/to/rust-skills
 
 | 機能 | Plugin（Marketplace） | Plugin（ローカル） | Skills-only（NPX/CoWork/手動） |
 |------|---------------------|-------------------|-------------------------------|
-| 全 41 Skills | ✅ | ✅ | ✅ |
+| 全 43 Skills | ✅ | ✅ | ✅ |
 | 自動メタ認知トリガー | ✅ | ✅ | ❌（手動呼び出し） |
 | Hook ルーティング | ✅ | ✅ | ❌ |
 | バックグラウンドエージェント | ✅ | ✅ | ✅（インラインフォールバック） |
@@ -247,6 +247,7 @@ Layer 1: 言語機構 (HOW - どのように)
 | m14-mental-model | この概念の正しい考え方は？ | Rust 学習, なぜ |
 | m15-anti-pattern | このパターンは設計問題を隠している？ | code smell, よくある間違い |
 | rust-design-patterns | この問題に合うパターンは？ | デザインパターン, state machine, builder |
+| rust-verify | 何を証明し、何をテストする？ | Verus, 形式検証 |
 
 ### Layer 3: ドメイン制約 (domain-*)
 
@@ -254,6 +255,7 @@ Layer 1: 言語機構 (HOW - どのように)
 |-------|----------|----------|
 | domain-fintech | FinTech | 監査証跡, 精度, 一貫性 |
 | domain-ml | 機械学習 | メモリ効率, GPU アクセラレーション |
+| domain-desktop | デスクトップアプリ | GPUI Kit |
 | domain-cloud-native | クラウドネイティブ | 12-Factor, 可観測性, グレースフルシャットダウン |
 | domain-iot | IoT | オフラインファースト, 電力管理, セキュリティ |
 | domain-web | Web サービス | ステートレス, レイテンシ SLA, 並行性 |

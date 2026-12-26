@@ -1,6 +1,6 @@
 ---
 name: domain-ml
-description: "Use when building ML/AI apps in Rust. Keywords: machine learning, ML, AI, tensor, model, inference, neural network, deep learning, training, prediction, ndarray, tch-rs, burn, candle, 机器学习, 人工智能, 模型推理"
+description: "Use when building ML/AI apps in Rust. Keywords: machine learning, ML, AI, tensor, model, inference, neural network, deep learning, training, prediction, ndarray, tch-rs, burn, candle, MLOps, model serving, model registry, drift, 机器学习, 人工智能, 模型推理"
 user-invocable: false
 ---
 
@@ -175,6 +175,7 @@ async fn batch_predict(inputs: Vec<Vec<f32>>, batch_size: usize) -> Vec<Vec<f32>
 
 | When | See |
 |------|-----|
+| MLOps: ship, serve, monitor models | `mlops.md` |
 | Performance | m10-performance |
 | Lazy initialization | m12-lifecycle |
 | Async patterns | m07-concurrency |
