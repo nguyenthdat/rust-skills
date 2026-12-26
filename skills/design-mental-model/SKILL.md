@@ -73,7 +73,7 @@ To design understanding (Layer 2):
 ```
 "Why can't I do X in Rust?"
     ↑ Ask: What safety guarantee would be violated?
-    ↑ Check: m01-m07 for the rule being enforced
+    ↑ Check: mechanic-* for the rule being enforced
     ↑ Ask: What's the intended design pattern?
 ```
 
@@ -85,9 +85,9 @@ To implementation (Layer 1):
 
 ```
 "I understand the concept, now how do I implement?"
-    ↓ m01-ownership: Ownership patterns
-    ↓ m02-resource: Smart pointer choice
-    ↓ m07-concurrency: Thread safety
+    ↓ mechanic-ownership: Ownership patterns
+    ↓ mechanic-resource: Smart pointer choice
+    ↓ mechanic-concurrency: Thread safety
 ```
 
 ---
@@ -160,9 +160,9 @@ After move: s1 is no longer valid
 
 | Stage | Focus | Skills |
 |-------|-------|--------|
-| Beginner | Ownership basics | m01-ownership, design-mental-model |
-| Intermediate | Smart pointers, error handling | m02, m06 |
-| Advanced | Concurrency, unsafe | m07, unsafe-checker |
+| Beginner | Ownership basics | mechanic-ownership, design-mental-model |
+| Intermediate | Smart pointers, error handling | mechanic-resource, mechanic-error-handling |
+| Advanced | Concurrency, unsafe | mechanic-concurrency, unsafe-checker |
 | Expert | Design patterns | design-*, domain-* |
 
 ---
@@ -171,7 +171,7 @@ After move: s1 is no longer valid
 
 | When | See |
 |------|-----|
-| Ownership errors | m01-ownership |
-| Smart pointers | m02-resource |
-| Concurrency | m07-concurrency |
+| Ownership errors | mechanic-ownership |
+| Smart pointers | mechanic-resource |
+| Concurrency | mechanic-concurrency |
 | Anti-patterns | design-anti-pattern |

@@ -78,12 +78,12 @@ To implementation (Layer 1):
 
 ```
 "Need to reduce allocations"
-    ↓ m01-ownership: Use references, avoid clone
-    ↓ m02-resource: Pre-allocate with_capacity
+    ↓ mechanic-ownership: Use references, avoid clone
+    ↓ mechanic-resource: Pre-allocate with_capacity
 
 "Need to parallelize"
-    ↓ m07-concurrency: Choose rayon or threads
-    ↓ m07-concurrency: Consider async for I/O-bound
+    ↓ mechanic-concurrency: Choose rayon or threads
+    ↓ mechanic-concurrency: Consider async for I/O-bound
 
 "Need cache efficiency"
     ↓ Data layout: Prefer Vec over HashMap when possible
@@ -153,7 +153,7 @@ To implementation (Layer 1):
 |------|-----|
 | Build speed, dev and release profiles | [`build-profiles.md`](build-profiles.md) |
 | Benchmarks and flame graphs | [`measure.md`](measure.md) |
-| Reducing clones | m01-ownership |
-| Concurrency options | m07-concurrency |
-| Smart pointer choice | m02-resource |
+| Reducing clones | mechanic-ownership |
+| Concurrency options | mechanic-concurrency |
+| Smart pointer choice | mechanic-resource |
 | Domain requirements | domain-* |

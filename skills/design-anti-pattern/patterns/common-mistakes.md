@@ -263,7 +263,7 @@ fn connect(host: &str, port: u16, timeout: Duration) { ... }
 if job.status == Status::Running { ... }
 ```
 
-Full template and migration steps: `../../m05-type-driven/enum-first.md`.
+Full template and migration steps: `../../mechanic-type-driven/enum-first.md`.
 
 ### 15. Boolean Parameters
 

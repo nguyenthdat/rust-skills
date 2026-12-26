@@ -1,7 +1,7 @@
 ---
 name: rust-enum-over-strings
 description: "Rust: a closed set of values (status, kind, mode, level, role) is an `enum`, not `String`/`&str` fields, `&[&str]` lists, string `match` arms or string comparisons."
-# TTSR: rust-skills `m05-type-driven/enum-first.md`.
+# TTSR: rust-skills `mechanic-type-driven/enum-first.md`.
 # Conditions: a choice-like name typed as text; a `match` on `.as_str()` whose
 # first arm is a literal; a choice-like field compared with a literal;
 # `matches!` over string alternatives; `["a", "b"].contains(..)`; a constant
@@ -39,6 +39,6 @@ trigger: manual # Antigravity only; omp uses `condition`
 - **For a set someone else controls**, add `Other(String)` or `#[serde(other)] Unknown`.
 - **List your own variants in `match`**; `_ =>` turns off the missing-case check.
 
-If the rust-skills catalog is available, `m05-type-driven/enum-first.md` has the full template.
+If the rust-skills catalog is available, `mechanic-type-driven/enum-first.md` has the full template.
 
 Strings are right for open data: free text, names, hosts, paths, header names, keyword and skip lists, values that users or plugins define, and the one `FromStr`/`as_str` that converts the enum. If this is one of those, or a signature you do not control, move on.

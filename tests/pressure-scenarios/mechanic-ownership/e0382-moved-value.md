@@ -1,7 +1,7 @@
 # Pressure Scenario: E0382 Moved Value
 
 ## Skill Under Test
-m01-ownership
+mechanic-ownership
 
 ## User Question
 "Why am I getting E0382 error: use of moved value?"

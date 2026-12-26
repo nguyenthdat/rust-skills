@@ -4,7 +4,7 @@ description: |-
   Read this FIRST for every Rust question or change, before you answer, even when the question is short or you already
   know the answer: it holds fixed choices of crates and rules, which differ from the usual ones. It is the only
   Rust skill in the list; the others are hidden and only this one says which to read. Covers compile errors (E0382, E0277),
-  ownership, async, error handling, design, performance, benchmarks, unsafe, proofs, crate choice, databases, logging, CLI,
+  ownership, async, error handling, design, performance, benchmarks, unsafe, proofs, crate choice, databases, parsers, logging, CLI,
   TUI, web, cloud, network, macOS, Windows, Linux, Android, iOS, cryptography, data, ML, games, kernel, embedded,
   "obfuscate" and "hardcore".
   Triggers: Rust, cargo, rustc, crate, Cargo.toml, .rs, 所有权, 借用, 生命周期, 编译错误, 异步, 并发
@@ -13,7 +13,7 @@ globs: ["**/Cargo.toml", "**/*.rs"]
 
 # Rust Router
 
-> **Version:** 2.8.0 | **Last Updated:** 2026-12-26 | **Rust baseline:** 1.101 stable
+> **Version:** 2.9.0 | **Last Updated:** 2026-12-26 | **Rust baseline:** 1.101 stable
 
 Find the rows that match, **read those skills before you answer**, and only those. Every skill below is manual.
 
@@ -35,13 +35,14 @@ Find the rows that match, **read those skills before you answer**, and only thos
 
 | Pattern | Skill |
 |---------|-------|
-| move, borrow, lifetime: E0382, E0597, E0505, E0506, E0507, E0515, E0716, E0106 | `m01-ownership` |
-| Box, Rc, Arc, Weak, RefCell, Cell | `m02-resource` |
-| `mut`, interior mutability: E0596, E0499, E0502 | `m03-mutability` |
-| generics, traits, dispatch: E0277, E0308, E0599, E0038 | `m04-zero-cost` |
-| newtype, typestate, PhantomData; status, kind or mode held in a string | `m05-type-driven` (`enum-first.md`) |
-| Result, `?`, panic, anyhow, thiserror | `m06-error-handling` |
-| Send, Sync, thread, async, channel, deadlock, E0277 on `Send` | `m07-concurrency` |
+| move, borrow, lifetime: E0382, E0597, E0505, E0506, E0507, E0515, E0716, E0106 | `mechanic-ownership` |
+| Box, Rc, Arc, Weak, RefCell, Cell | `mechanic-resource` |
+| `mut`, interior mutability: E0596, E0499, E0502 | `mechanic-mutability` |
+| generics, traits, dispatch: E0277, E0308, E0599, E0038 | `mechanic-zero-cost` |
+| newtype, typestate, PhantomData; status, kind or mode held in a string | `mechanic-type-driven` (`enum-first.md`) |
+| Result, `?`, panic, anyhow, thiserror | `mechanic-error-handling` |
+| Send, Sync, thread, async, channel, deadlock, E0277 on `Send` | `mechanic-concurrency` |
+| `select!`, `timeout`, cancellation, `JoinSet`, errors in async code | `mechanic-concurrency` (`async.md`) |
 | unsafe, raw pointer, transmute, hand-written `extern`; fuzzing, proptest | `unsafe-checker` (`fuzzing-and-audit.md`) |
 | features up to 1.101, MSRV, never type | `rust-modern-features` |
 | style, naming, clippy | `coding-guidelines` |
@@ -51,6 +52,7 @@ Find the rows that match, **read those skills before you answer**, and only thos
 | Pattern | Skill |
 |---------|-------|
 | design pattern, state machine, builder, strategy, actor, code structure | `design-patterns` |
+| graceful shutdown, arena or index, graph, ports and adapters | `design-patterns` (`structure.md`) |
 | domain model, entity, value object, aggregate | `design-domain` |
 | slow code, allocation, cache | `design-performance` |
 | benchmark, criterion, flamegraph, profiling | `design-performance` (`measure.md`) |
@@ -58,6 +60,7 @@ Find the rows that match, **read those skills before you answer**, and only thos
 | which crate, features, workspace, E0433 | `design-ecosystem` |
 | database, SQL, sqlx | `design-ecosystem` (`database.md`) |
 | serialization, Cap'n Proto, Protobuf, JSON | `design-ecosystem` (`serialization.md`) |
+| parser, lexer, grammar, own language or format | `design-ecosystem` (`parsers.md`) |
 | logging, tracing, OpenTelemetry | `design-ecosystem` (`observability.md`) |
 | scripts inside the app: Rhai, JavaScript, Python | `design-ecosystem` (`scripting.md`) |
 | RAII, Drop, pool, lazy init | `design-lifecycle` |

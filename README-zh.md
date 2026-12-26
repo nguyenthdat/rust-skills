@@ -4,7 +4,7 @@
 
 **面向 Claude Code、omp 和 Antigravity 的 Rust 技能集**
 
-[![Version](https://img.shields.io/badge/version-2.8.0-green.svg)](https://github.com/nguyenthdat/rust-skills/releases)
+[![Version](https://img.shields.io/badge/version-2.9.0-green.svg)](https://github.com/nguyenthdat/rust-skills/releases)
 [![Rust](https://img.shields.io/badge/rust-1.101-orange.svg)](https://releases.rs)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -71,7 +71,7 @@ flowchart LR
 | 分组 | 技能 |
 |---|---|
 | 入口 | `rust-router`, `rust-learner`, `rust-modern-features`, `coding-guidelines` |
-| 语言 | `m01-ownership`, `m02-resource`, `m03-mutability`, `m04-zero-cost`, `m05-type-driven`, `m06-error-handling`, `m07-concurrency` |
+| 语言 | `mechanic-ownership`, `mechanic-resource`, `mechanic-mutability`, `mechanic-zero-cost`, `mechanic-type-driven`, `mechanic-error-handling`, `mechanic-concurrency` |
 | 设计 | `design-patterns`, `design-anti-pattern`, `design-domain`, `design-domain-error`, `design-ecosystem`, `design-lifecycle`, `design-mental-model`, `design-performance` |
 | 安全 | `design-verify`, `unsafe-checker` |
 | 操作系统 | `domain-macos`, `domain-windows`, `domain-linux`, `domain-android`, `domain-ios` |

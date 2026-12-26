@@ -1,7 +1,7 @@
 # Pressure Scenario: Send/Sync Trait Bounds
 
 ## Skill Under Test
-m07-concurrency
+mechanic-concurrency
 
 ## User Question
 "Why am I getting E0277: `Rc<T>` cannot be sent between threads safely?"

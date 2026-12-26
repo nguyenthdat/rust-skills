@@ -51,8 +51,8 @@
 
 | Mechanism | How It Applies | Skill Reference |
 |-----------|----------------|-----------------|
-| <!-- mechanism --> | <!-- application --> | <!-- m01-m07 --> |
-| <!-- mechanism --> | <!-- application --> | <!-- m01-m07 --> |
+| <!-- mechanism --> | <!-- application --> | <!-- mechanic-* --> |
+| <!-- mechanism --> | <!-- application --> | <!-- mechanic-* --> |
 
 ### Key Code Patterns
 ```rust

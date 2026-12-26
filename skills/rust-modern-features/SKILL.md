@@ -73,6 +73,6 @@ cargo-script frontmatter. Use the stable workarounds (`async-trait`/`trait-varia
 |------|-----|
 | Version questions beyond 1.101 / live data | rust-learner (rust-changelog agent) |
 | Style & lint policy | coding-guidelines (`google-style.md`) |
-| Error types (`!` vs `Infallible`) | m06-error-handling |
-| Allocator API / custom allocation | design-performance, m02-resource |
+| Error types (`!` vs `Infallible`) | mechanic-error-handling |
+| Allocator API / custom allocation | design-performance, mechanic-resource |
 | C-variadics, naked fns, `extern` | unsafe-checker |

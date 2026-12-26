@@ -1,6 +1,6 @@
 {
   "name": "rust-skills",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "description": "Comprehensive Rust learning and development skills for Claude Code, omp and Antigravity",
   "author": "nguyenthdat",
   "license": "MIT",
@@ -36,13 +36,13 @@
       "ffi-boltffi"
     ],
     "layer1_language_mechanics": [
-      "m01-ownership",
-      "m02-resource",
-      "m03-mutability",
-      "m04-zero-cost",
-      "m05-type-driven",
-      "m06-error-handling",
-      "m07-concurrency"
+      "mechanic-ownership",
+      "mechanic-resource",
+      "mechanic-mutability",
+      "mechanic-zero-cost",
+      "mechanic-type-driven",
+      "mechanic-error-handling",
+      "mechanic-concurrency"
     ],
     "layer2_design_choices": [
       "design-domain",

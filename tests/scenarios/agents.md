@@ -150,7 +150,7 @@
 ### Test 15: Agent + Skill Combination
 **Prompt:** "How to use async/await with tokio?"
 **Verification:**
-- [ ] m07-concurrency skill content
+- [ ] mechanic-concurrency skill content
 - [ ] tokio-specific info from agent
 - [ ] Combined, coherent response
 

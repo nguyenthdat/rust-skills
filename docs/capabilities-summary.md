@@ -40,13 +40,13 @@
 │ └── design-anti-pattern: Code smells, pitfalls        │
 ├─────────────────────────────────────────────────────┤
 │ Layer 1: Language Mechanics (HOW)                   │
-│ ├── m01-ownership: Ownership, borrowing, lifetime  │
-│ ├── m02-resource: Box, Rc, Arc, smart pointers     │
-│ ├── m03-mutability: mut, Cell, RefCell, interior   │
-│ ├── m04-zero-cost: Generics, traits, dispatch      │
-│ ├── m05-type-driven: Newtype, PhantomData, state   │
-│ ├── m06-error-handling: Result, Error, panic       │
-│ └── m07-concurrency: Send, Sync, async, channels   │
+│ ├── mechanic-ownership: Ownership, borrowing, lifetime  │
+│ ├── mechanic-resource: Box, Rc, Arc, smart pointers     │
+│ ├── mechanic-mutability: mut, Cell, RefCell, interior   │
+│ ├── mechanic-zero-cost: Generics, traits, dispatch      │
+│ ├── mechanic-type-driven: Newtype, PhantomData, state   │
+│ ├── mechanic-error-handling: Result, Error, panic       │
+│ └── mechanic-concurrency: Send, Sync, async, channels   │
 └─────────────────────────────────────────────────────┘
 ```
 
@@ -96,13 +96,13 @@ User Question
 
 | Skill | Core Question | Triggers |
 |-------|---------------|----------|
-| **m01-ownership** | Who should own this data? | E0382, E0597, E0506, E0507, E0515, E0716, move, borrow, lifetime |
-| **m02-resource** | What ownership model needed? | Box, Rc, Arc, Weak, RefCell, Cell, smart pointer |
-| **m03-mutability** | Where are immutability boundaries? | E0596, E0499, E0502, mut, interior mutability |
-| **m04-zero-cost** | What can compiler optimize? | E0277, E0308, E0599, generic, trait, monomorphization |
-| **m05-type-driven** | How do types encode constraints? | PhantomData, newtype, type state, builder pattern |
-| **m06-error-handling** | Expected or exceptional failure? | Result, Option, Error, panic, anyhow, thiserror |
-| **m07-concurrency** | How ensure compile-time safety? | Send, Sync, thread, async, await, Mutex, channel |
+| **mechanic-ownership** | Who should own this data? | E0382, E0597, E0506, E0507, E0515, E0716, move, borrow, lifetime |
+| **mechanic-resource** | What ownership model needed? | Box, Rc, Arc, Weak, RefCell, Cell, smart pointer |
+| **mechanic-mutability** | Where are immutability boundaries? | E0596, E0499, E0502, mut, interior mutability |
+| **mechanic-zero-cost** | What can compiler optimize? | E0277, E0308, E0599, generic, trait, monomorphization |
+| **mechanic-type-driven** | How do types encode constraints? | PhantomData, newtype, type state, builder pattern |
+| **mechanic-error-handling** | Expected or exceptional failure? | Result, Option, Error, panic, anyhow, thiserror |
+| **mechanic-concurrency** | How ensure compile-time safety? | Send, Sync, thread, async, await, Mutex, channel |
 
 ### Layer 2: Design Choices (7 Skills)
 

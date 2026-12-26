@@ -5,6 +5,22 @@ All notable changes to rust-skills will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.9.0] - 2026-12-26
+
+### Added
+- `design-ecosystem/parsers.md` and `parsers-language.md`: `winnow` by default, `chumsky` with `logos` for languages,
+  `lalrpop` and `pest` for grammar files, `tree-sitter` for source code.
+- `mechanic-concurrency/async.md`: common async traps and error handling in tasks.
+- `design-patterns/structure.md`: graceful shutdown, arena and index, ports and adapters.
+
+### Changed
+- Layer 1 skills are named `mechanic-*` instead of `m01` to `m07`.
+
+### Removed
+- `/ai-daily`.
+
+---
+
 ## [2.8.0] - 2026-12-26
 
 ### Added

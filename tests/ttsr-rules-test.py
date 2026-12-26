@@ -42,6 +42,7 @@ CASES = [
     ("rust-domain-stack", TOML, 'hickory-resolver = "1"', True),
     ("rust-domain-stack", TOML, 'nautilus-backtest = "0.5"', True),
     ("rust-domain-stack", TOML, 'chromiumoxide = "0.9"', True),
+    ("rust-domain-stack", TOML, 'winnow = "1.0"', True),
     ("rust-domain-stack", TOML, 'tokio = "1"', False),
 ]
 

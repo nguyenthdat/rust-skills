@@ -74,7 +74,7 @@ Before creating or modifying a skill, you must:
 
 3. **Test edge cases**
    ```markdown
-   ## Edge Cases: m01-ownership
+   ## Edge Cases: mechanic-ownership
 
    - "Why can't I use this variable?" → Should trigger
    - "Borrow checker is wrong" → Should trigger + explain
@@ -173,14 +173,14 @@ While fully automated testing isn't available, track:
 
 ```
 tests/pressure-scenarios/
-├── m01-ownership/
+├── mechanic-ownership/
 │   ├── e0382-moved-value.md
 │   ├── e0597-lifetime-short.md
 │   └── borrow-conflict.md
-├── m06-error-handling/
+├── mechanic-error-handling/
 │   ├── when-to-unwrap.md
 │   └── error-propagation.md
-└── m07-concurrency/
+└── mechanic-concurrency/
     ├── send-sync-bounds.md
     └── async-lifetime.md
 ```

@@ -1,7 +1,7 @@
 # Pressure Scenario: E0597 Lifetime Too Short
 
 ## Skill Under Test
-m01-ownership
+mechanic-ownership
 
 ## User Question
 "Why am I getting E0597: borrowed value does not live long enough?"

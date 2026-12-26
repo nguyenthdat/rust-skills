@@ -1,5 +1,5 @@
 ---
-name: m05-type-driven
+name: mechanic-type-driven
 description: "CRITICAL: Use for type-driven design. Triggers: enum vs string, stringly typed, status/kind/mode field, closed set of values, type state, PhantomData, newtype, marker trait, builder pattern, make invalid states unrepresentable, compile-time validation, sealed trait, ZST, 类型状态, 新类型模式, 类型驱动设计"
 disable-model-invocation: true
 ---
@@ -71,7 +71,7 @@ When type design is unclear:
 |-----------|----------|----------|
 | What types to create | design-domain | What's the domain model? |
 | State machine design | design-domain | What are valid transitions? |
-| Marker trait usage | m04-zero-cost | Static or dynamic dispatch? |
+| Marker trait usage | mechanic-zero-cost | Static or dynamic dispatch? |
 
 ---
 
@@ -180,6 +180,6 @@ impl Connection<Connected> {
 |------|-----|
 | Choosing a design pattern | design-patterns |
 | Domain modeling | design-domain |
-| Trait design | m04-zero-cost |
-| Error handling in constructors | m06-error-handling |
+| Trait design | mechanic-zero-cost |
+| Error handling in constructors | mechanic-error-handling |
 | Anti-patterns | design-anti-pattern |

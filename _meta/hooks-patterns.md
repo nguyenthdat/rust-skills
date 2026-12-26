@@ -29,7 +29,7 @@ trigger: [Write, Edit]
 condition: target is *.rs file
 actions:
   - Re-read relevant domain-* skill (if domain context exists)
-  - Re-read relevant m0x skill (if fixing error)
+  - Re-read relevant mechanic-* skill (if fixing error)
   - Check trace.md for current understanding
 purpose: Refresh constraints before implementation
 ```
@@ -89,7 +89,7 @@ trigger: cargo compile error
 actions:
   - Log full error to trace.md
   - Identify error code (E0xxx)
-  - Load corresponding m0x skill
+  - Load corresponding mechanic-* skill
   - Start upward trace (Layer 1 → 2 → 3)
 purpose: Systematic error handling
 ```
@@ -135,7 +135,7 @@ purpose: Domain-aware reasoning
 ```yaml
 trigger: E0xxx in error message
 actions:
-  - Map to corresponding m0x skill
+  - Map to corresponding mechanic-* skill
   - Set Layer 1 entry point
   - Prepare for upward trace
 purpose: Error-driven skill loading
@@ -148,7 +148,7 @@ trigger: pattern keywords in question
 patterns: repository, factory, builder, state machine
 actions:
   - Load design-domain skill
-  - Load relevant m0x for implementation
+  - Load relevant mechanic-* for implementation
   - Set Layer 2 focus
 purpose: Pattern-aware reasoning
 ```
@@ -228,24 +228,24 @@ hook:
 
 ## Skill-Specific Hooks
 
-### For m01-ownership
+### For mechanic-ownership
 
 ```yaml
 hooks:
   - trigger: E0382, E0597, E0506, E0507, E0515, E0716, E0106
     actions:
-      - Load m01-ownership
+      - Load mechanic-ownership
       - Ask: "What design led to this ownership pattern?"
       - Trace up to Layer 2/3
 ```
 
-### For m07-concurrency
+### For mechanic-concurrency
 
 ```yaml
 hooks:
   - trigger: E0277 with Send/Sync
     actions:
-      - Load m07-concurrency
+      - Load mechanic-concurrency
       - Check for async context
       - Review thread safety requirements
 ```
@@ -274,7 +274,7 @@ hook:
   actions:
     - Pause
     - Ask: "Is clone the right solution?"
-    - Load m01-ownership
+    - Load mechanic-ownership
     - Trace to Layer 2 first
 purpose: Prevent surface-level fixes
 ```
@@ -288,7 +288,7 @@ hook:
   actions:
     - Pause
     - Ask: "Should this propagate error?"
-    - Load m06-error-handling
+    - Load mechanic-error-handling
     - Consider ?, expect(), or proper handling
 purpose: Prevent panic-prone code
 ```
@@ -301,7 +301,7 @@ hook:
   actions:
     - Pause
     - Ask: "Is shared mutable state necessary?"
-    - Load m07-concurrency
+    - Load mechanic-concurrency
     - Consider message passing alternatives
 purpose: Prevent concurrency anti-patterns
 ```

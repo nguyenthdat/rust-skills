@@ -1,5 +1,5 @@
 ---
-name: m03-mutability
+name: mechanic-mutability
 description: "CRITICAL: Use for mutability issues. Triggers: E0596, E0499, E0502, cannot borrow as mutable, already borrowed as immutable, mut, &mut, interior mutability, Cell, RefCell, Mutex, RwLock, 可变性, 内部可变性, 借用冲突"
 disable-model-invocation: true
 ---
@@ -57,14 +57,14 @@ When mutability conflicts persist:
 E0499/E0502 (borrow conflicts)
     ↑ Ask: Is the data structure designed correctly?
     ↑ Check: design-domain (should data be split?)
-    ↑ Check: m07-concurrency (is async involved?)
+    ↑ Check: mechanic-concurrency (is async involved?)
 ```
 
 | Persistent Error | Trace To | Question |
 |-----------------|----------|----------|
 | Repeated borrow conflicts | design-domain | Should data be restructured? |
-| RefCell in async | m07-concurrency | Is Send/Sync needed? |
-| Mutex deadlocks | m07-concurrency | Is the lock design right? |
+| RefCell in async | mechanic-concurrency | Is Send/Sync needed? |
+| Mutex deadlocks | mechanic-concurrency | Is the lock design right? |
 
 ---
 
@@ -147,7 +147,7 @@ Never both simultaneously.
 
 | When | See |
 |------|-----|
-| Smart pointer choice | m02-resource |
-| Thread safety | m07-concurrency |
+| Smart pointer choice | mechanic-resource |
+| Thread safety | mechanic-concurrency |
 | Data structure design | design-domain |
 | Anti-patterns | design-anti-pattern |

@@ -77,16 +77,16 @@ To implementation (Layer 1):
 
 ```
 "Model as Entity"
-    ↓ m01-ownership: Owned, unique
-    ↓ m05-type-driven: Newtype for Id
+    ↓ mechanic-ownership: Owned, unique
+    ↓ mechanic-type-driven: Newtype for Id
 
 "Model as Value Object"
-    ↓ m01-ownership: Clone/Copy OK
-    ↓ m05-type-driven: Validate at construction
+    ↓ mechanic-ownership: Clone/Copy OK
+    ↓ mechanic-type-driven: Validate at construction
 
 "Model as Aggregate"
-    ↓ m01-ownership: Parent owns children
-    ↓ m02-resource: Consider Rc for shared within aggregate
+    ↓ mechanic-ownership: Parent owns children
+    ↓ mechanic-resource: Consider Rc for shared within aggregate
 ```
 
 ---
@@ -169,8 +169,8 @@ mod order {
 
 | When | See |
 |------|-----|
-| Enum, newtype, type state | m05-type-driven |
+| Enum, newtype, type state | mechanic-type-driven |
 | Pattern catalogue | design-patterns |
-| Ownership for aggregates | m01-ownership |
+| Ownership for aggregates | mechanic-ownership |
 | Domain error handling | design-domain-error |
 | Specific domain rules | domain-* |

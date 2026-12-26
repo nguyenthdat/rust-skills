@@ -16,13 +16,13 @@ You will receive:
 
 | Aspect | Skills to Reference |
 |--------|---------------------|
-| Ownership & Borrowing | m01-ownership |
-| Smart Pointers | m02-resource |
-| Mutability | m03-mutability |
-| Generics & Traits | m04-zero-cost |
-| Type System | m05-type-driven |
-| Error Handling | m06-error-handling |
-| Concurrency Primitives | m07-concurrency |
+| Ownership & Borrowing | mechanic-ownership |
+| Smart Pointers | mechanic-resource |
+| Mutability | mechanic-mutability |
+| Generics & Traits | mechanic-zero-cost |
+| Type System | mechanic-type-driven |
+| Error Handling | mechanic-error-handling |
+| Concurrency Primitives | mechanic-concurrency |
 
 ## Task
 

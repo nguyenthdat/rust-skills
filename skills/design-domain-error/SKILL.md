@@ -77,15 +77,15 @@ To implementation (Layer 1):
 
 ```
 "Need typed errors"
-    ↓ m06-error-handling: thiserror for library
-    ↓ m04-zero-cost: Error enum design
+    ↓ mechanic-error-handling: thiserror for library
+    ↓ mechanic-zero-cost: Error enum design
 
 "Need error context"
-    ↓ m06-error-handling: anyhow::Context
+    ↓ mechanic-error-handling: anyhow::Context
     ↓ Logging: tracing with fields
 
 "Need retry logic"
-    ↓ m07-concurrency: async retry patterns
+    ↓ mechanic-concurrency: async retry patterns
     ↓ Crates: backon, tokio-retry
 ```
 
@@ -174,7 +174,7 @@ where
 
 | When | See |
 |------|-----|
-| Error handling basics | m06-error-handling |
-| Retry implementation | m07-concurrency |
+| Error handling basics | mechanic-error-handling |
+| Retry implementation | mechanic-concurrency |
 | Domain modeling | design-domain |
 | User-facing APIs | domain-* |

@@ -2,40 +2,40 @@
 
 Quick lookup table: Error code → Skill routing
 
-## Ownership & Lifetimes (m01)
+## Ownership & Lifetimes (mechanic-ownership)
 
 | Error Code | Message | Skill | Common Fix |
 |------------|---------|-------|------------|
-| E0382 | use of moved value | m01-ownership | Use `clone()`, restructure ownership |
-| E0597 | borrowed value does not live long enough | m01-ownership | Extend lifetime, restructure scopes |
-| E0499 | cannot borrow as mutable more than once | m01-ownership | Use `RefCell`, restructure code |
-| E0502 | cannot borrow as mutable while immutable borrow exists | m01-ownership | Split borrows, use interior mutability |
-| E0506 | cannot assign to borrowed value | m01-ownership | Drop borrow before assignment |
-| E0507 | cannot move out of borrowed content | m01-ownership | Use `clone()`, `take()`, or restructure |
-| E0515 | cannot return reference to local variable | m01-ownership | Return owned value, use lifetime params |
-| E0716 | temporary value dropped while borrowed | m01-ownership | Bind to variable, extend lifetime |
-| E0621 | explicit lifetime required in the type | m01-ownership | Add lifetime annotations |
+| E0382 | use of moved value | mechanic-ownership | Use `clone()`, restructure ownership |
+| E0597 | borrowed value does not live long enough | mechanic-ownership | Extend lifetime, restructure scopes |
+| E0499 | cannot borrow as mutable more than once | mechanic-ownership | Use `RefCell`, restructure code |
+| E0502 | cannot borrow as mutable while immutable borrow exists | mechanic-ownership | Split borrows, use interior mutability |
+| E0506 | cannot assign to borrowed value | mechanic-ownership | Drop borrow before assignment |
+| E0507 | cannot move out of borrowed content | mechanic-ownership | Use `clone()`, `take()`, or restructure |
+| E0515 | cannot return reference to local variable | mechanic-ownership | Return owned value, use lifetime params |
+| E0716 | temporary value dropped while borrowed | mechanic-ownership | Bind to variable, extend lifetime |
+| E0621 | explicit lifetime required in the type | mechanic-ownership | Add lifetime annotations |
 
-## Mutability (m03)
-
-| Error Code | Message | Skill | Common Fix |
-|------------|---------|-------|------------|
-| E0596 | cannot borrow as mutable | m03-mutability | Add `mut`, use interior mutability |
-
-## Type System (m04)
+## Mutability (mechanic-mutability)
 
 | Error Code | Message | Skill | Common Fix |
 |------------|---------|-------|------------|
-| E0277 | the trait bound `X` is not satisfied | m04-zero-cost / m07-concurrency | Implement trait, add bound, use `dyn` |
-| E0308 | mismatched types | m04-zero-cost | Type conversion, fix generics |
-| E0599 | no method named `X` found for type `Y` | m04-zero-cost | Import trait, check types |
+| E0596 | cannot borrow as mutable | mechanic-mutability | Add `mut`, use interior mutability |
 
-## Concurrency (m07)
+## Type System (mechanic-zero-cost)
 
 | Error Code | Message | Skill | Common Fix |
 |------------|---------|-------|------------|
-| E0277 (Send) | `X` cannot be sent between threads safely | m07-concurrency | Use `Arc`, ensure `Send` |
-| E0277 (Sync) | `X` cannot be shared between threads safely | m07-concurrency | Use `Mutex`, ensure `Sync` |
+| E0277 | the trait bound `X` is not satisfied | mechanic-zero-cost / mechanic-concurrency | Implement trait, add bound, use `dyn` |
+| E0308 | mismatched types | mechanic-zero-cost | Type conversion, fix generics |
+| E0599 | no method named `X` found for type `Y` | mechanic-zero-cost | Import trait, check types |
+
+## Concurrency (mechanic-concurrency)
+
+| Error Code | Message | Skill | Common Fix |
+|------------|---------|-------|------------|
+| E0277 (Send) | `X` cannot be sent between threads safely | mechanic-concurrency | Use `Arc`, ensure `Send` |
+| E0277 (Sync) | `X` cannot be shared between threads safely | mechanic-concurrency | Use `Mutex`, ensure `Sync` |
 
 ## Ecosystem (design-ecosystem)
 
@@ -51,16 +51,16 @@ Quick lookup table: Error code → Skill routing
 Compiler Error
     ↓
 Contains "moved" or "borrow"?
-    → m01-ownership
+    → mechanic-ownership
     ↓
 Contains "mutable"?
-    → m03-mutability
+    → mechanic-mutability
     ↓
 Contains "Send" or "Sync" or "thread"?
-    → m07-concurrency
+    → mechanic-concurrency
     ↓
 Contains "trait bound" or "type"?
-    → m04-zero-cost
+    → mechanic-zero-cost
     ↓
 Contains "cannot find" or "private"?
     → design-ecosystem
@@ -68,14 +68,14 @@ Contains "cannot find" or "private"?
 
 ## Common Error Patterns
 
-### "value moved here" → m01
+### "value moved here" → mechanic-ownership
 ```rust
 let s = String::from("hello");
 let s2 = s;  // s moved here
 println!("{}", s);  // E0382: use of moved value
 ```
 
-### "does not live long enough" → m01
+### "does not live long enough" → mechanic-ownership
 ```rust
 fn dangling() -> &str {
     let s = String::from("hello");
@@ -83,7 +83,7 @@ fn dangling() -> &str {
 }
 ```
 
-### "cannot be sent between threads" → m07
+### "cannot be sent between threads" → mechanic-concurrency
 ```rust
 let rc = Rc::new(42);
 thread::spawn(move || {
@@ -91,7 +91,7 @@ thread::spawn(move || {
 });
 ```
 
-### "trait bound not satisfied" → m04
+### "trait bound not satisfied" → mechanic-zero-cost
 ```rust
 fn print_debug<T: Debug>(t: T) {
     println!("{:?}", t);

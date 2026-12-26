@@ -1,5 +1,5 @@
 ---
-name: m01-ownership
+name: mechanic-ownership
 description: "CRITICAL: Use for ownership/borrow/lifetime issues. Triggers: E0382, E0597, E0506, E0507, E0515, E0716, E0106, value moved, borrowed value does not live long enough, cannot move out of, use of moved value, ownership, borrow, lifetime, 'a, 'static, move, clone, Copy, 所有权, 借用, 生命周期"
 disable-model-invocation: true
 ---
@@ -64,9 +64,9 @@ E0382 (moved value)
 
 | Persistent Error | Trace To | Question |
 |-----------------|----------|----------|
-| E0382 repeated | m02-resource | Should use Arc/Rc for sharing? |
+| E0382 repeated | mechanic-resource | Should use Arc/Rc for sharing? |
 | E0597 repeated | design-domain | Is scope boundary at right place? |
-| E0506/E0507 | m03-mutability | Should use interior mutability? |
+| E0506/E0507 | mechanic-mutability | Should use interior mutability? |
 
 ---
 
@@ -128,7 +128,7 @@ From design decisions to implementation:
 
 | When | See |
 |------|-----|
-| Need smart pointers | m02-resource |
-| Need interior mutability | m03-mutability |
+| Need smart pointers | mechanic-resource |
+| Need interior mutability | mechanic-mutability |
 | Data is domain entity | design-domain |
 | Learning ownership concepts | design-mental-model |

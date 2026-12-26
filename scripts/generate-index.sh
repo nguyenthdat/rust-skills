@@ -20,13 +20,13 @@ cat > "$INDEX_DIR/skills-index.md" << 'EOF'
 
 Auto-generated index of all rust-skills.
 
-## Meta-Question Skills (m01-m07, design-*)
+## Meta-Question Skills (mechanic-*, design-*)
 
 | ID | Name | Core Question |
 |----|------|---------------|
 EOF
 
-for skill_dir in "$ROOT_DIR"/skills/m[0-9]*/; do
+for skill_dir in "$ROOT_DIR"/skills/mechanic-*/; do
     if [ -f "$skill_dir/SKILL.md" ]; then
         skill_name=$(basename "$skill_dir")
         # Extract title from SKILL.md
@@ -123,7 +123,7 @@ Keywords that trigger each skill.
 
 EOF
 
-for skill_dir in "$ROOT_DIR"/skills/m[0-9]*/; do
+for skill_dir in "$ROOT_DIR"/skills/mechanic-*/; do
     if [ -f "$skill_dir/SKILL.md" ]; then
         skill_name=$(basename "$skill_dir")
         echo "## $skill_name" >> "$INDEX_DIR/triggers-index.md"

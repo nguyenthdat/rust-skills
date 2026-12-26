@@ -77,16 +77,16 @@ To implementation (Layer 1):
 
 ```
 "Need automatic cleanup"
-    ↓ m02-resource: Implement Drop
-    ↓ m01-ownership: Clear owner for cleanup
+    ↓ mechanic-resource: Implement Drop
+    ↓ mechanic-ownership: Clear owner for cleanup
 
 "Need lazy initialization"
-    ↓ m03-mutability: OnceLock for thread-safe
-    ↓ m07-concurrency: LazyLock for sync
+    ↓ mechanic-mutability: OnceLock for thread-safe
+    ↓ mechanic-concurrency: LazyLock for sync
 
 "Need connection pool"
-    ↓ m07-concurrency: Thread-safe pool
-    ↓ m02-resource: Arc for sharing
+    ↓ mechanic-concurrency: Thread-safe pool
+    ↓ mechanic-resource: Arc for sharing
 ```
 
 ---
@@ -168,7 +168,7 @@ Use `OnceLock` when the value is set later. Prefer passing `&Config` as an argum
 
 | When | See |
 |------|-----|
-| Smart pointers | m02-resource |
-| Thread-safe init | m07-concurrency |
+| Smart pointers | mechanic-resource |
+| Thread-safe init | mechanic-concurrency |
 | Domain scopes | design-domain |
-| Error in cleanup | m06-error-handling |
+| Error in cleanup | mechanic-error-handling |

@@ -36,7 +36,7 @@ codegen-units = 1           # smaller binary, slower build
 
 ### 2. Code Style
 Follow Rust coding guidelines:
-- **Enum first**: a fixed set of values (status, kind, mode, level) is an `enum`, not a `String` or `&[&str]`. Parse once at the boundary, match without `_ =>` — see `skills/m05-type-driven/enum-first.md`
+- **Enum first**: a fixed set of values (status, kind, mode, level) is an `enum`, not a `String` or `&[&str]`. Parse once at the boundary, match without `_ =>` — see `skills/mechanic-type-driven/enum-first.md`
 - Return an error enum, not `Result<_, String>`
 - Use snake_case for variables and functions
 - Use PascalCase for types and traits
@@ -130,6 +130,6 @@ For detailed guidance, see:
 - `skills/rust-router/SKILL.md` - Question routing
 - `skills/coding-guidelines/SKILL.md` - Code style rules
 - `skills/unsafe-checker/SKILL.md` - Unsafe code review
-- `skills/m01-ownership/SKILL.md` - Ownership concepts
-- `skills/m06-error-handling/SKILL.md` - Error patterns
-- `skills/m07-concurrency/SKILL.md` - Concurrency patterns
+- `skills/mechanic-ownership/SKILL.md` - Ownership concepts
+- `skills/mechanic-error-handling/SKILL.md` - Error patterns
+- `skills/mechanic-concurrency/SKILL.md` - Concurrency patterns

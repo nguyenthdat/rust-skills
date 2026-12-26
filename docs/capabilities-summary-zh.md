@@ -40,13 +40,13 @@
 │ └── design-anti-pattern: 代码异味、陷阱                 │
 ├─────────────────────────────────────────────────────┤
 │ Layer 1: 语言机制 (HOW)                              │
-│ ├── m01-ownership: 所有权、借用、生命周期            │
-│ ├── m02-resource: Box、Rc、Arc、智能指针             │
-│ ├── m03-mutability: mut、Cell、RefCell、内部可变性   │
-│ ├── m04-zero-cost: 泛型、trait、分发                 │
-│ ├── m05-type-driven: Newtype、PhantomData、状态      │
-│ ├── m06-error-handling: Result、Error、panic         │
-│ └── m07-concurrency: Send、Sync、async、channel      │
+│ ├── mechanic-ownership: 所有权、借用、生命周期            │
+│ ├── mechanic-resource: Box、Rc、Arc、智能指针             │
+│ ├── mechanic-mutability: mut、Cell、RefCell、内部可变性   │
+│ ├── mechanic-zero-cost: 泛型、trait、分发                 │
+│ ├── mechanic-type-driven: Newtype、PhantomData、状态      │
+│ ├── mechanic-error-handling: Result、Error、panic         │
+│ └── mechanic-concurrency: Send、Sync、async、channel      │
 └─────────────────────────────────────────────────────┘
 ```
 
@@ -96,13 +96,13 @@
 
 | Skill | 核心问题 | 触发条件 |
 |-------|----------|----------|
-| **m01-ownership** | 谁应该拥有这个数据？ | E0382, E0597, E0506, E0507, E0515, E0716, move, borrow, lifetime |
-| **m02-resource** | 需要什么所有权模型？ | Box, Rc, Arc, Weak, RefCell, Cell, 智能指针 |
-| **m03-mutability** | 不可变性边界在哪里？ | E0596, E0499, E0502, mut, 内部可变性 |
-| **m04-zero-cost** | 编译器能优化什么？ | E0277, E0308, E0599, generic, trait, 单态化 |
-| **m05-type-driven** | 类型如何编码约束？ | PhantomData, newtype, 类型状态, 建造者模式 |
-| **m06-error-handling** | 失败是预期还是异常？ | Result, Option, Error, panic, anyhow, thiserror |
-| **m07-concurrency** | 如何在编译期保证安全？ | Send, Sync, thread, async, await, Mutex, channel |
+| **mechanic-ownership** | 谁应该拥有这个数据？ | E0382, E0597, E0506, E0507, E0515, E0716, move, borrow, lifetime |
+| **mechanic-resource** | 需要什么所有权模型？ | Box, Rc, Arc, Weak, RefCell, Cell, 智能指针 |
+| **mechanic-mutability** | 不可变性边界在哪里？ | E0596, E0499, E0502, mut, 内部可变性 |
+| **mechanic-zero-cost** | 编译器能优化什么？ | E0277, E0308, E0599, generic, trait, 单态化 |
+| **mechanic-type-driven** | 类型如何编码约束？ | PhantomData, newtype, 类型状态, 建造者模式 |
+| **mechanic-error-handling** | 失败是预期还是异常？ | Result, Option, Error, panic, anyhow, thiserror |
+| **mechanic-concurrency** | 如何在编译期保证安全？ | Send, Sync, thread, async, await, Mutex, channel |
 
 ### Layer 2: 设计选择 (7 个)
 

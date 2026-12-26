@@ -1,5 +1,5 @@
 ---
-name: m04-zero-cost
+name: mechanic-zero-cost
 description: "CRITICAL: Use for generics, traits, zero-cost abstraction. Triggers: E0277, E0308, E0599, generic, trait, impl, dyn, where, monomorphization, static dispatch, dynamic dispatch, impl Trait, trait bound not satisfied, 泛型, 特征, 零成本抽象, 单态化"
 disable-model-invocation: true
 ---
@@ -58,13 +58,13 @@ When type system fights back:
 E0277 (trait bound not satisfied)
     ↑ Ask: Is the abstraction level correct?
     ↑ Check: design-domain (what behavior is being abstracted?)
-    ↑ Check: m05-type-driven (should use newtype?)
+    ↑ Check: mechanic-type-driven (should use newtype?)
 ```
 
 | Persistent Error | Trace To | Question |
 |-----------------|----------|----------|
 | Complex trait bounds | design-domain | Is the abstraction right? |
-| Dyn compatibility issues | m05-type-driven | Can typestate help? |
+| Dyn compatibility issues | mechanic-type-driven | Can typestate help? |
 | Type explosion | design-performance | Accept dyn overhead? |
 
 ---
@@ -160,7 +160,7 @@ A trait works as `dyn Trait` if it:
 
 | When | See |
 |------|-----|
-| Type-driven design | m05-type-driven |
+| Type-driven design | mechanic-type-driven |
 | Domain abstraction | design-domain |
 | Performance concerns | design-performance |
-| Send/Sync bounds | m07-concurrency |
+| Send/Sync bounds | mechanic-concurrency |

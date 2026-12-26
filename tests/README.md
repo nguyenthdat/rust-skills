@@ -10,17 +10,17 @@ This directory contains test scenarios for validating rust-skills functionality.
 tests/
 ├── README.md
 ├── scenarios/              # Test scenarios by category
-│   ├── ownership.md        # m01-m04 ownership/resource tests
-│   ├── layer2-skills.md    # m05, design-* design skills
+│   ├── ownership.md        # mechanic-* ownership/resource tests
+│   ├── layer2-skills.md    # mechanic-type-driven, design-* design skills
 │   ├── domain-skills.md    # Layer 3 domain skills
 │   ├── unsafe.md           # unsafe-checker tests
 │   ├── routing.md          # rust-router tests
 │   └── agents.md           # Agent integration tests
 │
 ├── pressure-scenarios/     # Edge case tests
-│   ├── m01-ownership/
-│   ├── m06-error-handling/
-│   └── m07-concurrency/
+│   ├── mechanic-ownership/
+│   ├── mechanic-error-handling/
+│   └── mechanic-concurrency/
 │
 └── validation/             # Validation scripts
     └── validate-skills.sh
@@ -38,10 +38,10 @@ Use the test scenarios as prompts:
 
 ```bash
 # Layer 1: Language Mechanics
-claude -p "E0382 错误怎么解决"           # m01-ownership
-claude -p "E0499 multiple mutable borrows" # m03-mutability
-claude -p "newtype pattern"              # m05-type-driven
-claude -p "Send Sync trait"              # m07-concurrency
+claude -p "E0382 错误怎么解决"           # mechanic-ownership
+claude -p "E0499 multiple mutable borrows" # mechanic-mutability
+claude -p "newtype pattern"              # mechanic-type-driven
+claude -p "Send Sync trait"              # mechanic-concurrency
 
 # Layer 2: Design Choices
 claude -p "DDD in Rust"                  # design-domain
@@ -67,7 +67,7 @@ claude -p "tokio 最新版本"                # rust-learner
 
 ## Test Categories
 
-### 1. Layer 1 - Language Mechanics (m01-m07)
+### 1. Layer 1 - Language Mechanics (mechanic-*)
 - Ownership, borrowing, lifetimes
 - Resource management
 - Mutability

@@ -158,8 +158,8 @@ Cross-Layer Synthesis (主上下文)
 
 **传统方式（主上下文）:**
 ```
-├── 读取 m01-ownership    +1,200 tokens
-├── 读取 m02-resource     +1,000 tokens
+├── 读取 mechanic-ownership    +1,200 tokens
+├── 读取 mechanic-resource     +1,000 tokens
 ├── 读取 domain-fintech   +1,500 tokens
 ├── 中间推理              +2,500 tokens
 └── 最终回答              +1,800 tokens
@@ -182,7 +182,7 @@ Cross-Layer Synthesis (主上下文)
 ### 相关文件
 
 - `skills/meta-cognition-parallel/SKILL.md` - 协调 Skill
-- `agents/layer1-analyzer.md` - 语言机制分析 (m01-m07)
+- `agents/layer1-analyzer.md` - 语言机制分析 (mechanic-*)
 - `agents/layer2-analyzer.md` - 设计选择分析 (design-*)
 - `agents/layer3-analyzer.md` - 领域约束分析 (domain-*)
 

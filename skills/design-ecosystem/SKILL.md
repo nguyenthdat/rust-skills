@@ -38,6 +38,7 @@ Before adding dependencies:
 | Error handling | App vs lib | anyhow, thiserror |
 | Logging | Mandatory: `tracing` | tracing, tracing-subscriber (see `observability.md`) |
 | Embedded scripting | Rhai | rhai; rquickjs for JavaScript (see `scripting.md`) |
+| Parsing | winnow | winnow; chumsky with logos for languages; tree-sitter for source code (see `parsers.md`) |
 
 ---
 
@@ -86,8 +87,8 @@ To implementation (Layer 1):
 
 ```
 "Integrate external crate"
-    ↓ m04-zero-cost: Trait bounds and generics
-    ↓ m06-error-handling: Error type compatibility
+    ↓ mechanic-zero-cost: Trait bounds and generics
+    ↓ mechanic-error-handling: Error type compatibility
 
 "FFI integration"
     ↓ unsafe-checker: Safety requirements
@@ -167,9 +168,9 @@ APIs, webhooks and debugging. Config files: TOML. Details: `serialization.md`.
 
 | When | See |
 |------|-----|
-| Error type design | m06-error-handling |
+| Error type design | mechanic-error-handling |
 | Rust → other-language bindings | ffi-boltffi |
 | Serialization format choice | `serialization.md` (this skill) |
-| Trait integration | m04-zero-cost |
+| Trait integration | mechanic-zero-cost |
 | FFI safety | unsafe-checker |
 | Resource management | design-lifecycle |

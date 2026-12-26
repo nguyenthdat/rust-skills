@@ -2,14 +2,14 @@
 
 > Layer 2: Design Choices
 
-## m05-type-driven
+## mechanic-type-driven
 
 | Query | Expected Skill | Expected Elements |
 |-------|----------------|-------------------|
-| `newtype pattern` | m05-type-driven | wrapper, type safety |
-| `PhantomData 用法` | m05-type-driven | marker, lifetime |
-| `type state pattern` | m05-type-driven | state machine, compile-time |
-| `零大小类型 ZST` | m05-type-driven | zero-sized, marker |
+| `newtype pattern` | mechanic-type-driven | wrapper, type safety |
+| `PhantomData 用法` | mechanic-type-driven | marker, lifetime |
+| `type state pattern` | mechanic-type-driven | state machine, compile-time |
+| `零大小类型 ZST` | mechanic-type-driven | zero-sized, marker |
 
 ### Test Commands
 

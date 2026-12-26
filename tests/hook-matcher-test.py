@@ -36,11 +36,11 @@ def speaks(prompt: str, cwd: str) -> bool:
 
 # Prompt → skills whose text the hook must put in context, in order.
 ROUTES = [
-    ("rust E0382 in my axum handler", ["m01-ownership", "domain-web"]),
+    ("rust E0382 in my axum handler", ["mechanic-ownership", "domain-web"]),
     ("obfuscate my rust crate", ["rust-obfuscate"]),
     ("small release build for my rust app", []),
     ("rust app reads the registry key on Windows", ["domain-windows"]),
-    ("tokio deadlock", ["m07-concurrency"]),
+    ("tokio deadlock", ["mechanic-concurrency"]),
     ("hardcore rust", []),
     # Both match, but only the first fits in the output limit. The second is named by its path.
     ("rust service with sqlx and roles, rbac", ["domain-web/access-control.md"]),
@@ -51,6 +51,9 @@ ROUTES = [
     ("make my rust build faster", ["design-performance/build-profiles.md"]),
     ("rust backtest engine", ["domain-fintech/quant.md"]),
     ("headless chrome screenshot in rust", ["domain-browser"]),
+    ("write a parser in rust with winnow", ["design-ecosystem/parsers.md"]),
+    ("graceful shutdown for my rust worker", ["design-patterns/structure.md"]),
+    ("rust JoinSet error handling", ["mechanic-concurrency/async.md"]),
     ("rust tui with ratatui", ["domain-cli/tui.md"]),
 ]
 
@@ -76,11 +79,11 @@ for prompt, expected in ROUTES:
     print(f"{'PASS' if ok else 'FAIL'}: {prompt!r} routes to {expected}")
 
 with tempfile.NamedTemporaryFile("w", suffix=".jsonl") as transcript:
-    print("[rust-skill m07-concurrency]", file=transcript, flush=True)
+    print("[rust-skill mechanic-concurrency]", file=transcript, flush=True)
     seen = routed("tokio deadlock", transcript.name)
     print('{"subtype":"compact_boundary"}', file=transcript, flush=True)
     compacted = routed("tokio deadlock", transcript.name)
-    ok = (seen, compacted) == ([], ["m07-concurrency"])
+    ok = (seen, compacted) == ([], ["mechanic-concurrency"])
     failed += not ok
     print(f"{'PASS' if ok else 'FAIL'}: a skill is added once, and again after compaction")
 

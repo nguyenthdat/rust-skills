@@ -63,7 +63,7 @@ From constraints to design (Layer 2):
     ↓ design-performance: Minimal allocations
 
 "Need reliable messaging"
-    ↓ m07-concurrency: Async with timeout
+    ↓ mechanic-concurrency: Async with timeout
     ↓ MQTT: QoS levels
 ```
 
@@ -152,6 +152,6 @@ async fn run_mqtt() -> anyhow::Result<()> {
 | When | See |
 |------|-----|
 | Embedded patterns | domain-embedded |
-| Async patterns | m07-concurrency |
+| Async patterns | mechanic-concurrency |
 | Error recovery | design-domain-error |
 | Performance | design-performance |

@@ -8,20 +8,20 @@ Complete mapping of keywords to skills.
 
 | Error Code | Description | Route To |
 |------------|-------------|----------|
-| E0382 | Use of moved value | m01-ownership |
-| E0597 | Lifetime too short | m01-ownership |
-| E0506 | Cannot assign to borrowed | m01-ownership |
-| E0507 | Cannot move out of borrowed | m01-ownership |
-| E0515 | Return local reference | m01-ownership |
-| E0716 | Temporary value dropped | m01-ownership |
-| E0106 | Missing lifetime specifier | m01-ownership |
-| E0596 | Cannot borrow as mutable | m03-mutability |
-| E0499 | Multiple mutable borrows | m03-mutability |
-| E0502 | Borrow conflict | m03-mutability |
-| E0277 | Trait bound not satisfied | m04-zero-cost / m07-concurrency |
-| E0308 | Type mismatch | m04-zero-cost |
-| E0599 | No method found | m04-zero-cost |
-| E0038 | Trait not dyn compatible | m04-zero-cost |
+| E0382 | Use of moved value | mechanic-ownership |
+| E0597 | Lifetime too short | mechanic-ownership |
+| E0506 | Cannot assign to borrowed | mechanic-ownership |
+| E0507 | Cannot move out of borrowed | mechanic-ownership |
+| E0515 | Return local reference | mechanic-ownership |
+| E0716 | Temporary value dropped | mechanic-ownership |
+| E0106 | Missing lifetime specifier | mechanic-ownership |
+| E0596 | Cannot borrow as mutable | mechanic-mutability |
+| E0499 | Multiple mutable borrows | mechanic-mutability |
+| E0502 | Borrow conflict | mechanic-mutability |
+| E0277 | Trait bound not satisfied | mechanic-zero-cost / mechanic-concurrency |
+| E0308 | Type mismatch | mechanic-zero-cost |
+| E0599 | No method found | mechanic-zero-cost |
+| E0038 | Trait not dyn compatible | mechanic-zero-cost |
 | E0433 | Cannot find crate/module | design-ecosystem |
 
 ---
@@ -32,13 +32,13 @@ Complete mapping of keywords to skills.
 
 | Keywords | Route To |
 |----------|----------|
-| ownership, borrow, lifetime, move, moved value | m01-ownership |
-| Box, Rc, Arc, RefCell, Cell, smart pointer | m02-resource |
-| mut, mutable, interior mutability | m03-mutability |
-| generic, trait, inline, monomorphization | m04-zero-cost |
-| type state, phantom, newtype, PhantomData | m05-type-driven |
-| Result, Option, Error, panic, ?, anyhow, thiserror | m06-error-handling |
-| Send, Sync, thread, async, await, channel, tokio | m07-concurrency |
+| ownership, borrow, lifetime, move, moved value | mechanic-ownership |
+| Box, Rc, Arc, RefCell, Cell, smart pointer | mechanic-resource |
+| mut, mutable, interior mutability | mechanic-mutability |
+| generic, trait, inline, monomorphization | mechanic-zero-cost |
+| type state, phantom, newtype, PhantomData | mechanic-type-driven |
+| Result, Option, Error, panic, ?, anyhow, thiserror | mechanic-error-handling |
+| Send, Sync, thread, async, await, channel, tokio | mechanic-concurrency |
 | unsafe, FFI, extern, raw pointer, transmute | unsafe-checker |
 
 ### Layer 2: Design Choices
@@ -84,13 +84,13 @@ Complete mapping of keywords to skills.
 
 | 中文关键词 | Route To |
 |------------|----------|
-| 所有权, 借用, 生命周期 | m01-ownership |
-| 智能指针 | m02-resource |
-| 可变性, 内部可变性 | m03-mutability |
-| 泛型, 特征, 零成本抽象 | m04-zero-cost |
-| 类型状态, 新类型 | m05-type-driven |
-| 错误处理, 结果类型 | m06-error-handling |
-| 并发, 异步, 线程安全 | m07-concurrency |
+| 所有权, 借用, 生命周期 | mechanic-ownership |
+| 智能指针 | mechanic-resource |
+| 可变性, 内部可变性 | mechanic-mutability |
+| 泛型, 特征, 零成本抽象 | mechanic-zero-cost |
+| 类型状态, 新类型 | mechanic-type-driven |
+| 错误处理, 结果类型 | mechanic-error-handling |
+| 并发, 异步, 线程安全 | mechanic-concurrency |
 | 不安全, FFI | unsafe-checker |
 | 领域模型 | design-domain |
 | 性能优化, 基准测试 | design-performance |
@@ -110,7 +110,7 @@ Complete mapping of keywords to skills.
 | Domain + Error (e.g., "交易系统 E0382") | Load both the domain and the error skill |
 | Single error code (e.g., "E0382") | Direct lookup |
 | Single version query (e.g., "tokio 版本") | Direct lookup |
-| status/kind/mode as string, `match` on strings | m05-type-driven `enum-first.md` |
+| status/kind/mode as string, `match` on strings | mechanic-type-driven `enum-first.md` |
 | "design pattern", "state machine", "builder" | design-patterns |
 | Verus, proof, formal verification | design-verify |
 | fuzzing, cargo-fuzz, proptest | unsafe-checker `fuzzing-and-audit.md` |
@@ -131,8 +131,8 @@ When multiple skills match, use this priority:
 | Conflict | Resolution |
 |----------|------------|
 | unsafe in design-ecosystem vs unsafe-checker | unsafe-checker (more specific) |
-| error in m06 vs design-domain-error | m06 for general, design-domain-error for domain-specific |
-| RAII in m01 vs design-lifecycle | design-lifecycle for design, m01 for implementation |
+| error in mechanic-error-handling vs design-domain-error | mechanic-error-handling for general, design-domain-error for domain-specific |
+| RAII in mechanic-ownership vs design-lifecycle | design-lifecycle for design, mechanic-ownership for implementation |
 
 ---
 

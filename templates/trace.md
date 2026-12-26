@@ -13,7 +13,7 @@
 ## Entry Point
 - **Signal**: <!-- error code / question type / user request -->
 - **Entry Layer**: <!-- 1 (Mechanics) / 2 (Design) / 3 (Domain) -->
-- **Initial Skill**: <!-- m0x / m1x / domain-* -->
+- **Initial Skill**: <!-- mechanic-* / design-* / domain-* -->
 
 ---
 
@@ -44,7 +44,7 @@
 
 ### Layer 2 → Layer 1
 - **Pattern**: <!-- chosen design pattern -->
-- **Skill Consulted**: <!-- m01-m07 -->
+- **Skill Consulted**: <!-- mechanic-* -->
 - **Implementation**: <!-- Rust mechanism to use -->
 
 ---

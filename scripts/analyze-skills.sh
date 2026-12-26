@@ -18,7 +18,7 @@ echo ""
 echo "## Skill Statistics"
 echo ""
 
-meta_count=$(find "$ROOT_DIR/skills" -maxdepth 1 -type d -name "m[0-9]*" | wc -l | tr -d ' ')
+meta_count=$(find "$ROOT_DIR/skills" -maxdepth 1 -type d -name "mechanic-*" | wc -l | tr -d ' ')
 echo "Meta-Question Skills: $meta_count"
 
 core_count=$(find "$ROOT_DIR/skills/core" -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' ')
@@ -78,7 +78,7 @@ echo "## Deep Dive Content"
 echo ""
 
 echo "Skills with patterns/ directory:"
-for skill_dir in "$ROOT_DIR"/skills/m*/; do
+for skill_dir in "$ROOT_DIR"/skills/mechanic-*/; do
     if [ -d "$skill_dir/patterns" ]; then
         skill_name=$(basename "$skill_dir")
         pattern_count=$(find "$skill_dir/patterns" -name "*.md" | wc -l | tr -d ' ')
@@ -88,7 +88,7 @@ done
 
 echo ""
 echo "Skills with examples/ directory:"
-for skill_dir in "$ROOT_DIR"/skills/m*/; do
+for skill_dir in "$ROOT_DIR"/skills/mechanic-*/; do
     if [ -d "$skill_dir/examples" ]; then
         skill_name=$(basename "$skill_dir")
         example_count=$(find "$skill_dir/examples" -name "*.md" | wc -l | tr -d ' ')

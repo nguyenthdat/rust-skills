@@ -25,8 +25,6 @@ m[XX][YYY][ZZZZZ]
 | **06** | Error Handling Philosophy | "Are failures expected or exceptional?" | Result, panic, recovery |
 | **07** | Concurrency Correctness | "How to ensure concurrency safety at compile time?" | Send, Sync, thread safety |
 
-> **Note:** m08 (Safety Boundaries) has been merged into **unsafe-checker** skill.
-
 ## Domain Architecture Meta-Questions (09-13)
 
 | Code | Meta-Question | Core Thinking | Application Domain |
@@ -51,16 +49,16 @@ m[XX][YYY][ZZZZZ]
 ### By Problem Type
 
 **Compiler Errors**
-- E0382 (moved value) → m01
-- E0597 (lifetime) → m01
-- E0277 (Send/Sync) → m07
-- E0596 (mutability) → m03
+- E0382 (moved value) → mechanic-ownership
+- E0597 (lifetime) → mechanic-ownership
+- E0277 (Send/Sync) → mechanic-concurrency
+- E0596 (mutability) → mechanic-mutability
 
 **Design Questions**
-- "Which smart pointer?" → m02
-- "Generics vs trait objects?" → m04
-- "Error handling strategy?" → m06
-- "Thread safety?" → m07
+- "Which smart pointer?" → mechanic-resource
+- "Generics vs trait objects?" → mechanic-zero-cost
+- "Error handling strategy?" → mechanic-error-handling
+- "Thread safety?" → mechanic-concurrency
 - "FFI design?" → unsafe-checker
 
 **Learning**
@@ -69,10 +67,10 @@ m[XX][YYY][ZZZZZ]
 
 ### By Domain
 
-- Web Development → m06, m07, design-ecosystem
-- Systems Programming → m01, m07, unsafe-checker
-- Embedded → m01, unsafe-checker, design-performance
-- Data Processing → m04, design-performance, design-ecosystem
+- Web Development → mechanic-error-handling, mechanic-concurrency, design-ecosystem
+- Systems Programming → mechanic-ownership, mechanic-concurrency, unsafe-checker
+- Embedded → mechanic-ownership, unsafe-checker, design-performance
+- Data Processing → mechanic-zero-cost, design-performance, design-ecosystem
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: design-patterns
-description: "Use when choosing how to structure Rust code or applying a design pattern. Keywords: design pattern, architecture, state machine, typestate, builder, strategy, command, visitor, observer, factory, singleton, dependency injection, actor, RAII guard, newtype, parse don't validate, sealed trait, extension trait, functional core, enum dispatch, GoF, 设计模式, 状态机, 策略模式, 建造者模式, 架构"
+description: "Use when choosing how to structure Rust code or applying a design pattern. Keywords: design pattern, architecture, state machine, typestate, builder, strategy, command, visitor, observer, factory, singleton, dependency injection, actor, RAII guard, graceful shutdown, arena, index, graph, ports and adapters, hexagonal, newtype, parse don't validate, sealed trait, extension trait, functional core, enum dispatch, GoF, 设计模式, 状态机, 策略模式, 建造者模式, 架构"
 source: https://rust-unofficial.github.io/patterns/ + https://rust-lang.github.io/api-guidelines/
 disable-model-invocation: true
 ---
@@ -12,13 +12,13 @@ disable-model-invocation: true
 **Start with a function, a struct and an enum.** Add a pattern only when it removes a problem you have now.
 Many classic object-oriented patterns are a language feature in Rust.
 
-Compiled code for each linked pattern is in [`patterns.md`](patterns.md).
+Compiled code for each linked pattern is in [`patterns.md`](patterns.md) or [`structure.md`](structure.md).
 
 ## Pick by problem
 
 | Problem | Pattern |
 |---------|---------|
-| A value is one of a fixed set | Enum, see `../m05-type-driven/enum-first.md` |
+| A value is one of a fixed set | Enum, see `../mechanic-type-driven/enum-first.md` |
 | An object moves through states at run time | [Enum state machine](patterns.md#enum-state-machine) |
 | Calls must happen in a fixed order, known at compile time | [Typestate](patterns.md#typestate) |
 | The same check is repeated all over the code | [Parse, don't validate](patterns.md#parse-dont-validate) |
@@ -27,6 +27,9 @@ Compiled code for each linked pattern is in [`patterns.md`](patterns.md).
 | Cleanup must run on every exit path | [RAII guard](patterns.md#raii-guard) |
 | Many tasks change one piece of state | [Actor](patterns.md#actor) |
 | Logic is hard to test because of I/O | [Functional core](patterns.md#functional-core-imperative-shell) |
+| A service must stop without losing work | [Graceful shutdown](structure.md#graceful-shutdown) |
+| Graph, parent links, objects that refer to each other | [Arena and index](structure.md#arena-and-index) |
+| The core must not depend on a database or an outside service | [Ports and adapters](structure.md#ports-and-adapters) |
 | Borrow errors on one big struct | [Split the struct](patterns.md#split-the-struct) |
 | Add methods to a type you do not own | Extension trait `FooExt` |
 | Others may call your trait but not implement it | Sealed trait: private supertrait |
@@ -74,9 +77,9 @@ A trait with one implementation, and no test double or second user, is a struct 
 
 | When | See |
 |------|-----|
-| Enum or string, newtype, phantom types | m05-type-driven |
+| Enum or string, newtype, phantom types | mechanic-type-driven |
 | Entities, value objects, aggregates | design-domain |
-| Static or dynamic dispatch | m04-zero-cost |
-| Channels, locks, async | m07-concurrency |
-| Error enum design | m06-error-handling, design-domain-error |
+| Static or dynamic dispatch | mechanic-zero-cost |
+| Channels, locks, async | mechanic-concurrency |
+| Error enum design | mechanic-error-handling, design-domain-error |
 | Drop, pools, lazy init | design-lifecycle |

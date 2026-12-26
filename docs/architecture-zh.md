@@ -34,7 +34,7 @@
 │    静态 Skills 层      │       │         动态 Skills 层             │
 │                        │       │                                    │
 │  skills/               │       │  ~/.claude/skills/ (全局)          │
-│  ├── m01-m07 (L1)     │       │  ├── tokio/                        │
+│  ├── mechanic-* (L1)     │       │  ├── tokio/                        │
 │  ├── design-* (L2)     │       │  ├── serde/                        │
 │  ├── domain-* (L3)    │       │  └── std/                          │
 │  ├── rust-router      │       │                                    │
@@ -85,13 +85,13 @@ rust-skills/
 │   ├── rust-router/             # 入口路由
 │   │   └── SKILL.md
 │   │
-│   ├── m01-ownership/           # Layer 1: 语言机制
-│   ├── m02-resource/
-│   ├── m03-mutability/
-│   ├── m04-zero-cost/
-│   ├── m05-type-driven/
-│   ├── m06-error-handling/
-│   ├── m07-concurrency/
+│   ├── mechanic-ownership/           # Layer 1: 语言机制
+│   ├── mechanic-resource/
+│   ├── mechanic-mutability/
+│   ├── mechanic-zero-cost/
+│   ├── mechanic-type-driven/
+│   ├── mechanic-error-handling/
+│   ├── mechanic-concurrency/
 │   │
 │   ├── design-domain/              # Layer 2: 设计选择
 │   ├── design-performance/
@@ -226,7 +226,7 @@ skills/rust-router/SKILL.md
     │
     │ 路由决策
     ▼
-skills/m0x-* + skills/domain-*
+skills/mechanic-* + skills/domain-*
 ```
 
 ### 2. 静态 Skills vs 动态 Skills
@@ -303,13 +303,13 @@ Skills (知识框架)          Agents (信息获取)
         │
         ▼
 4. Router (rust-router)
-   识别: L1 = m07-concurrency
+   识别: L1 = mechanic-concurrency
          L3 = domain-web
    决策: 双技能加载
         │
         ▼
 5. Skill 加载
-   Skill(m07-concurrency) → Send/Sync 机制
+   Skill(mechanic-concurrency) → Send/Sync 机制
    Skill(domain-web) → Web 领域约束
         │
         ▼
@@ -364,7 +364,7 @@ description: "CRITICAL: Use for errors"
 skills/
 ├── domain-web/
 ├── domain-fintech/
-└── m01-ownership/
+└── mechanic-ownership/
 
 # 差 - 嵌套结构 (不会被识别)
 skills/
@@ -372,7 +372,7 @@ skills/
 │   ├── web/
 │   └── fintech/
 └── layers/
-    └── m01/
+    └── mechanic-ownership/
 ```
 
 ### 4. Hook 配置
@@ -381,13 +381,13 @@ skills/
 // 好 - 领域关键词检测 + 强制双技能加载
 {
   "matcher": "(?i)(Web API|HTTP|axum).*?(Send|Sync|thread)",
-  "action": "Load domain-web AND m07-concurrency"
+  "action": "Load domain-web AND mechanic-concurrency"
 }
 
 // 差 - 只匹配错误码
 {
   "matcher": "E0277",
-  "action": "Load m07-concurrency"
+  "action": "Load mechanic-concurrency"
 }
 ```
 
@@ -535,7 +535,7 @@ ln -s ../../tokio/references/rust-defaults.md .
 
 ```markdown
 ---
-name: m08-new-skill
+name: design-new-skill
 description: "CRITICAL: Use for [topic]. Triggers on: keyword1, keyword2"
 ---
 

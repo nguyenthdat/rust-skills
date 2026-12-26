@@ -33,7 +33,7 @@ disable-model-invocation: true
 
 **A value from a fixed set is an `enum`, not a string.** This covers fields (`status`, `kind`, `mode`, `level`), option
 lists (`&[&str]`), label/value tables, and errors (`Result<_, String>`). Parse once at the boundary, match on variants
-without `_ =>`. When to keep strings, and the full template: `../m05-type-driven/enum-first.md`.
+without `_ =>`. When to keep strings, and the full template: `../mechanic-type-driven/enum-first.md`.
 
 ## Comments Describe Behavior
 

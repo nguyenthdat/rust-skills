@@ -56,13 +56,13 @@ The implementation layer dealing with Rust's language features, compiler rules, 
 ### Related Skills
 
 ```
-m01-ownership    → Ownership, borrowing, lifetimes
-m02-resource     → Smart pointers, RAII
-m03-mutability   → Interior mutability, Cell/RefCell
-m04-zero-cost    → Generics, traits, monomorphization
-m05-type-driven  → Type state, newtype, PhantomData
-m06-error-handling → Result, Option, error patterns
-m07-concurrency  → Async, threads, Send/Sync
+mechanic-ownership    → Ownership, borrowing, lifetimes
+mechanic-resource     → Smart pointers, RAII
+mechanic-mutability   → Interior mutability, Cell/RefCell
+mechanic-zero-cost    → Generics, traits, monomorphization
+mechanic-type-driven  → Type state, newtype, PhantomData
+mechanic-error-handling → Result, Option, error patterns
+mechanic-concurrency  → Async, threads, Send/Sync
 ```
 
 ### Key Questions
@@ -210,8 +210,8 @@ Layer 3 ←→ Layer 2 ←→ Layer 1
 
 | Question Type | Entry | Direction | Skill Type |
 |---------------|-------|-----------|------------|
-| Compiler error | L1 | UP ↑ | m01-m07 |
-| "How to fix..." | L1 | UP ↑ | m01-m07 |
+| Compiler error | L1 | UP ↑ | mechanic-* |
+| "How to fix..." | L1 | UP ↑ | mechanic-* |
 | "What pattern..." | L2 | DOWN ↓ | design-* |
 | "Best practice..." | L2 | BOTH ↕ | design-* |
 | "Building [domain]..." | L3 | DOWN ↓ | domain-* |
@@ -226,8 +226,8 @@ Layer 3 ←→ Layer 2 ←→ Layer 1
 This framework is designed to be extended:
 
 ### For Rust Skills
-- Layer 1: Add new m0x skills for new language features
-- Layer 2: Add new m1x skills for new patterns
+- Layer 1: Add new mechanic-* skills for new language features
+- Layer 2: Add new design-* skills for new patterns
 - Layer 3: Add new domain-* skills for new domains
 
 ### For Other Languages/Frameworks

@@ -19,7 +19,7 @@ If every valid value is known, the type is an `enum`, not a string.
 - Return an error enum, not `Result<_, String>`.
 - Keep strings for open data: names, paths, URLs, user text, word lists.
 
-Template and migration steps: `skills/m05-type-driven/enum-first.md`.
+Template and migration steps: `skills/mechanic-type-driven/enum-first.md`.
 
 ## Comments describe behavior
 

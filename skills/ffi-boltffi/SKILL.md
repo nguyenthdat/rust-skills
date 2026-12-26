@@ -187,5 +187,5 @@ stored, sent over IPC/network, or shared with non-Rust services, pass it as `Vec
 |------|-----|
 | Hand-written `unsafe extern "C"`, `#[repr(C)]` | unsafe-checker |
 | Choosing serialization formats | design-ecosystem (`serialization.md`) |
-| Async runtime inside the library | m07-concurrency |
-| Error type design for `#[error]` | m06-error-handling |
+| Async runtime inside the library | mechanic-concurrency |
+| Error type design for `#[error]` | mechanic-error-handling |

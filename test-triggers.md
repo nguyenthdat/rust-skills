@@ -12,75 +12,75 @@
 
 ## Layer 1: Language Mechanics
 
-## Ownership (m01-ownership)
+## Ownership (mechanic-ownership)
 
 | Query | Expected Skill |
 |-------|----------------|
-| `E0382 错误怎么解决` | m01-ownership |
-| `value moved after use` | m01-ownership |
-| `borrowed value does not live long enough` | m01-ownership |
-| `怎么解决借用错误` | m01-ownership |
-| `lifetime annotation` | m01-ownership |
-| `E0597 lifetime too short` | m01-ownership |
+| `E0382 错误怎么解决` | mechanic-ownership |
+| `value moved after use` | mechanic-ownership |
+| `borrowed value does not live long enough` | mechanic-ownership |
+| `怎么解决借用错误` | mechanic-ownership |
+| `lifetime annotation` | mechanic-ownership |
+| `E0597 lifetime too short` | mechanic-ownership |
 
-## Resource (m02-resource)
-
-| Query | Expected Skill |
-|-------|----------------|
-| `Arc 和 Rc 区别` | m02-resource |
-| `Box vs Rc vs Arc` | m02-resource |
-| `smart pointer 选择` | m02-resource |
-| `shared ownership` | m02-resource |
-
-## Mutability (m03-mutability)
+## Resource (mechanic-resource)
 
 | Query | Expected Skill |
 |-------|----------------|
-| `E0499 multiple mutable borrows` | m03-mutability |
-| `E0502 borrow conflict` | m03-mutability |
-| `E0596 cannot borrow as mutable` | m03-mutability |
-| `Cell vs RefCell` | m03-mutability |
-| `interior mutability` | m03-mutability |
+| `Arc 和 Rc 区别` | mechanic-resource |
+| `Box vs Rc vs Arc` | mechanic-resource |
+| `smart pointer 选择` | mechanic-resource |
+| `shared ownership` | mechanic-resource |
 
-## Zero-Cost (m04-zero-cost)
-
-| Query | Expected Skill |
-|-------|----------------|
-| `E0277 trait bound not satisfied` | m04-zero-cost |
-| `generic vs trait object` | m04-zero-cost |
-| `monomorphization` | m04-zero-cost |
-| `E0308 type mismatch` | m04-zero-cost |
-| `E0282 type annotations needed` | m04-zero-cost |
-
-## Type-Driven (m05-type-driven)
+## Mutability (mechanic-mutability)
 
 | Query | Expected Skill |
 |-------|----------------|
-| `newtype pattern` | m05-type-driven |
-| `PhantomData 用法` | m05-type-driven |
-| `type state pattern` | m05-type-driven |
-| `零大小类型 ZST` | m05-type-driven |
-| `marker trait` | m05-type-driven |
+| `E0499 multiple mutable borrows` | mechanic-mutability |
+| `E0502 borrow conflict` | mechanic-mutability |
+| `E0596 cannot borrow as mutable` | mechanic-mutability |
+| `Cell vs RefCell` | mechanic-mutability |
+| `interior mutability` | mechanic-mutability |
 
-## Error Handling (m06-error-handling)
-
-| Query | Expected Skill |
-|-------|----------------|
-| `什么时候用 panic` | m06-error-handling |
-| `Result vs Option` | m06-error-handling |
-| `thiserror 怎么用` | m06-error-handling |
-| `anyhow vs eyre` | m06-error-handling |
-| `error propagation` | m06-error-handling |
-
-## Concurrency (m07-concurrency)
+## Zero-Cost (mechanic-zero-cost)
 
 | Query | Expected Skill |
 |-------|----------------|
-| `cannot be sent between threads` | m07-concurrency |
-| `async await 怎么用` | m07-concurrency |
-| `Send Sync trait` | m07-concurrency |
-| `deadlock 怎么避免` | m07-concurrency |
-| `如何在线程间共享数据` | m07-concurrency |
+| `E0277 trait bound not satisfied` | mechanic-zero-cost |
+| `generic vs trait object` | mechanic-zero-cost |
+| `monomorphization` | mechanic-zero-cost |
+| `E0308 type mismatch` | mechanic-zero-cost |
+| `E0282 type annotations needed` | mechanic-zero-cost |
+
+## Type-Driven (mechanic-type-driven)
+
+| Query | Expected Skill |
+|-------|----------------|
+| `newtype pattern` | mechanic-type-driven |
+| `PhantomData 用法` | mechanic-type-driven |
+| `type state pattern` | mechanic-type-driven |
+| `零大小类型 ZST` | mechanic-type-driven |
+| `marker trait` | mechanic-type-driven |
+
+## Error Handling (mechanic-error-handling)
+
+| Query | Expected Skill |
+|-------|----------------|
+| `什么时候用 panic` | mechanic-error-handling |
+| `Result vs Option` | mechanic-error-handling |
+| `thiserror 怎么用` | mechanic-error-handling |
+| `anyhow vs eyre` | mechanic-error-handling |
+| `error propagation` | mechanic-error-handling |
+
+## Concurrency (mechanic-concurrency)
+
+| Query | Expected Skill |
+|-------|----------------|
+| `cannot be sent between threads` | mechanic-concurrency |
+| `async await 怎么用` | mechanic-concurrency |
+| `Send Sync trait` | mechanic-concurrency |
+| `deadlock 怎么避免` | mechanic-concurrency |
+| `如何在线程间共享数据` | mechanic-concurrency |
 
 ---
 
@@ -216,10 +216,10 @@
 
 ```bash
 # Layer 1: Language Mechanics
-claude -p "E0382 错误怎么解决"           # m01-ownership
-claude -p "E0499 multiple mutable borrows" # m03-mutability
-claude -p "newtype pattern"              # m05-type-driven
-claude -p "Send Sync trait"              # m07-concurrency
+claude -p "E0382 错误怎么解决"           # mechanic-ownership
+claude -p "E0499 multiple mutable borrows" # mechanic-mutability
+claude -p "newtype pattern"              # mechanic-type-driven
+claude -p "Send Sync trait"              # mechanic-concurrency
 
 # Layer 2: Design Choices
 claude -p "DDD in Rust"                  # design-domain

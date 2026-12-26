@@ -8,15 +8,13 @@ Complete index of all rust-skills with descriptions.
 
 | ID | Name | Core Question | Key Concepts |
 |----|------|---------------|--------------|
-| m01 | Ownership & Lifetimes | "Who owns this memory, when is it freed?" | ownership, borrowing, lifetime, move, E0382, E0597 |
-| m02 | Resource Management | "How to balance determinism vs flexibility?" | Box, Rc, Arc, Cell, RefCell, smart pointers |
-| m03 | Mutability | "Where are the immutability boundaries?" | mut, interior mutability, E0596, E0499, E0502 |
-| m04 | Zero-Cost Abstraction | "What can the compiler optimize away?" | generics, trait, inline, monomorphization, E0277, E0308 |
-| m05 | Type-Driven Design | "How do types encode constraints?" | enum vs string, type state, phantom data, newtype |
-| m06 | Error Handling | "Are failures expected or exceptional?" | Result, Option, panic, ?, anyhow, thiserror |
-| m07 | Concurrency | "How to ensure concurrency safety at compile time?" | Send, Sync, async, await, thread, channel |
-
-> **Note:** m08 (Safety Boundaries) has been merged into **unsafe-checker** skill.
+| mechanic-ownership | Ownership & Lifetimes | "Who owns this memory, when is it freed?" | ownership, borrowing, lifetime, move, E0382, E0597 |
+| mechanic-resource | Resource Management | "How to balance determinism vs flexibility?" | Box, Rc, Arc, Cell, RefCell, smart pointers |
+| mechanic-mutability | Mutability | "Where are the immutability boundaries?" | mut, interior mutability, E0596, E0499, E0502 |
+| mechanic-zero-cost | Zero-Cost Abstraction | "What can the compiler optimize away?" | generics, trait, inline, monomorphization, E0277, E0308 |
+| mechanic-type-driven | Type-Driven Design | "How do types encode constraints?" | enum vs string, type state, phantom data, newtype |
+| mechanic-error-handling | Error Handling | "Are failures expected or exceptional?" | Result, Option, panic, ?, anyhow, thiserror |
+| mechanic-concurrency | Concurrency | "How to ensure concurrency safety at compile time?" | Send, Sync, async, await, thread, channel |
 
 ## Meta-Question Skills (Layer 2: Design Choices)
 

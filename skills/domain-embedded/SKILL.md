@@ -63,15 +63,15 @@ From constraints to design (Layer 2):
 
 ```
 "Need no_std compatible data structures"
-    ↓ m02-resource: heapless collections
+    ↓ mechanic-resource: heapless collections
     ↓ Static sizing: heapless::Vec<T, N>
 
 "Need interrupt-safe state"
-    ↓ m03-mutability: Mutex<RefCell<Option<T>>>
-    ↓ m07-concurrency: Critical sections
+    ↓ mechanic-mutability: Mutex<RefCell<Option<T>>>
+    ↓ mechanic-concurrency: Critical sections
 
 "Need peripheral ownership"
-    ↓ m01-ownership: Singleton pattern
+    ↓ mechanic-ownership: Singleton pattern
     ↓ design-lifecycle: RAII for hardware
 ```
 
@@ -161,7 +161,7 @@ fn main() -> ! {
 
 | When | See |
 |------|-----|
-| Static memory | m02-resource |
-| Interior mutability | m03-mutability |
-| Interrupt patterns | m07-concurrency |
+| Static memory | mechanic-resource |
+| Interior mutability | mechanic-mutability |
+| Interrupt patterns | mechanic-concurrency |
 | Unsafe for hardware | unsafe-checker |

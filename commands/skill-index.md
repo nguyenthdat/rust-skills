@@ -10,13 +10,13 @@ Query Rust skills by meta-question category or technical subcategory.
 
 ## Parameters
 
-- `query` (required): Meta-question code (e.g., `m01`), tech category (e.g., `200`), or keyword
+- `query` (required): Meta-question code (e.g., `mechanic-ownership`), tech category (e.g., `200`), or keyword
 
 ## Examples
 
 ```
-/skill-index m01             # Memory ownership skills
-/skill-index m07             # Concurrency skills
+/skill-index mechanic-ownership             # Memory ownership skills
+/skill-index mechanic-concurrency             # Concurrency skills
 /skill-index 200             # Web development (Axum)
 /skill-index 250             # Tokio runtime
 /skill-index ownership       # Search by keyword
@@ -26,14 +26,13 @@ Query Rust skills by meta-question category or technical subcategory.
 ## Query Format
 
 ### By Meta-Question (XX)
-- `m01` - Memory Ownership & Lifetimes
-- `m02` - Resource Management Balance
-- `m03` - Mutability Boundaries
-- `m04` - Zero-Cost Abstractions
-- `m05` - Type-Driven Design
-- `m06` - Error Handling Philosophy
-- `m07` - Concurrency Correctness
-- ~~`m08`~~ - Merged into `unsafe-checker`
+- `mechanic-ownership` - Memory Ownership & Lifetimes
+- `mechanic-resource` - Resource Management Balance
+- `mechanic-mutability` - Mutability Boundaries
+- `mechanic-zero-cost` - Zero-Cost Abstractions
+- `mechanic-type-driven` - Type-Driven Design
+- `mechanic-error-handling` - Error Handling Philosophy
+- `mechanic-concurrency` - Concurrency Correctness
 - `design-domain` - Domain Constraint Mapping
 - `design-performance` - Performance Optimization Model
 - `design-ecosystem` - Ecosystem Integration

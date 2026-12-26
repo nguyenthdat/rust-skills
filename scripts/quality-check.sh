@@ -162,7 +162,7 @@ echo "Checking skill counts..."
 
 if [ -f "$metadata_file" ]; then
     expected_meta=$(grep '"meta_skills"' "$metadata_file" | grep -oE '[0-9]+')
-    actual_meta=$(find "$ROOT_DIR/skills" -maxdepth 1 -type d -name "m[0-9]*" | wc -l | tr -d '[:space:]')
+    actual_meta=$(find "$ROOT_DIR/skills" -maxdepth 1 -type d -name "mechanic-*" | wc -l | tr -d '[:space:]')
 
     if [ "$expected_meta" = "$actual_meta" ]; then
         pass "Meta skills count: $actual_meta"

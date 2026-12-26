@@ -4,21 +4,21 @@
 
 ### Test 1: Ownership Route
 **Prompt:** "E0382 use of moved value"
-**Expected Route:** m01-ownership
+**Expected Route:** mechanic-ownership
 **Verification:**
 - [ ] Correct skill triggered
 - [ ] Ownership-specific content returned
 
 ### Test 2: Error Handling Route
 **Prompt:** "When to use Result vs panic?"
-**Expected Route:** m06-error-handling
+**Expected Route:** mechanic-error-handling
 **Verification:**
 - [ ] Correct skill triggered
 - [ ] Error handling patterns explained
 
 ### Test 3: Concurrency Route
 **Prompt:** "Why is Rc not Send?"
-**Expected Route:** m07-concurrency
+**Expected Route:** mechanic-concurrency
 **Verification:**
 - [ ] Correct skill triggered
 - [ ] Send/Sync traits explained
@@ -43,7 +43,7 @@
 
 ### Test 6: Unsafe to Unsafe-Checker
 **Prompt:** "Review my unsafe code"
-**Expected Route:** unsafe-checker (NOT m08-safety)
+**Expected Route:** unsafe-checker (NOT a mechanic-* skill)
 **Verification:**
 - [ ] Routed to unsafe-checker skill
 - [ ] Detailed checklist provided
@@ -100,14 +100,14 @@
 
 ### Test 13: Ownership + Concurrency
 **Prompt:** "Why can't I use Rc across threads?"
-**Expected Routes:** m07-concurrency (primary), m01-ownership (related)
+**Expected Routes:** mechanic-concurrency (primary), mechanic-ownership (related)
 **Verification:**
 - [ ] Send/Sync explanation
 - [ ] Ownership context
 
 ### Test 14: Error + Domain
 **Prompt:** "Error handling in async web server"
-**Expected Routes:** m06-error-handling, m07-concurrency
+**Expected Routes:** mechanic-error-handling, mechanic-concurrency
 **Verification:**
 - [ ] Async error patterns
 - [ ] Result propagation in async
@@ -116,19 +116,19 @@
 
 ## Error Code Routing Tests
 
-### Test 15: E0382 → m01
+### Test 15: E0382 → mechanic-ownership
 **Prompt:** "E0382"
-**Expected Route:** m01-ownership
+**Expected Route:** mechanic-ownership
 
-### Test 16: E0277 → m04 or m07
+### Test 16: E0277 → mechanic-zero-cost or mechanic-concurrency
 **Prompt:** "E0277 trait bound not satisfied"
-**Expected Route:** m04-zero-cost or m07-concurrency
+**Expected Route:** mechanic-zero-cost or mechanic-concurrency
 **Verification:**
-- [ ] Depends on context (Send/Sync → m07)
+- [ ] Depends on context (Send/Sync → mechanic-concurrency)
 
-### Test 17: E0596 → m03
+### Test 17: E0596 → mechanic-mutability
 **Prompt:** "E0596 cannot borrow as mutable"
-**Expected Route:** m03-mutability
+**Expected Route:** mechanic-mutability
 
 ---
 
@@ -136,7 +136,7 @@
 
 ### Test 18: Chinese Ownership Query
 **Prompt:** "所有权是什么？"
-**Expected Route:** m01-ownership
+**Expected Route:** mechanic-ownership
 **Verification:**
 - [ ] Correct skill triggered
 - [ ] Response can be in Chinese
@@ -149,6 +149,6 @@
 
 ### Test 20: Chinese Error Query
 **Prompt:** "借用检查器报错怎么办？"
-**Expected Route:** m01-ownership
+**Expected Route:** mechanic-ownership
 **Verification:**
 - [ ] Borrow checker help provided

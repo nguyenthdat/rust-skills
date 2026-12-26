@@ -1,5 +1,5 @@
 ---
-name: m06-error-handling
+name: mechanic-error-handling
 description: "CRITICAL: Use for error handling. Triggers: Result, Option, Error, ?, unwrap, expect, panic, anyhow, thiserror, when to panic vs return Result, custom error, error propagation, 错误处理, Result 用法, 什么时候用 panic"
 disable-model-invocation: true
 ---
@@ -174,6 +174,7 @@ See `rust-modern-features` for details.
 | When | See |
 |------|-----|
 | Domain error strategy | design-domain-error |
+| Errors in tasks, timeouts, `JoinSet` | mechanic-concurrency (`async.md`) |
 | Crate boundaries | design-ecosystem |
-| Type-safe errors | m05-type-driven |
+| Type-safe errors | mechanic-type-driven |
 | Mental models | design-mental-model |

@@ -38,7 +38,7 @@ Layer 2: Design Choices (WHAT)
 
 Layer 1: Language Mechanics (HOW)
 ├── Ownership, borrowing, lifetimes, traits
-├── m01-m07 skills
+├── mechanic-* skills
 └── "How do I implement this in Rust?"
 ```
 
@@ -129,8 +129,8 @@ description: "CRITICAL: Use for [purpose]. Triggers on: keyword1, keyword2, keyw
 
 ```
 skills/
-├── m01-ownership/SKILL.md     # Layer 1
-├── m02-resource/SKILL.md
+├── mechanic-ownership/SKILL.md     # Layer 1
+├── mechanic-resource/SKILL.md
 ├── ...
 ├── design-domain/SKILL.md        # Layer 2
 ├── design-performance/SKILL.md
@@ -158,8 +158,8 @@ skills/core-fix-skill-docs/SKILL.md
 
 | Category | Prefix | Example |
 |----------|--------|---------|
-| Layer 1 (Mechanics) | `m0x-` | m01-ownership, m07-concurrency |
-| Layer 2 (Design) | `m1x-` | design-domain, design-anti-pattern |
+| Layer 1 (Mechanics) | `mechanic-` | mechanic-ownership, mechanic-concurrency |
+| Layer 2 (Design) | `design-` | design-domain, design-anti-pattern |
 | Layer 3 (Domain) | `domain-` | domain-web, domain-fintech |
 | Core utilities | `core-` | core-fix-skill-docs, core-dynamic-skills |
 | Other | descriptive | rust-router, coding-guidelines |
@@ -215,7 +215,7 @@ The router is the entry point for ALL Rust questions:
 
 1. **Identify entry layer** (L1/L2/L3)
 2. **Detect domain keywords** → Load domain skill
-3. **Route to appropriate skill** (m0x, m1x, domain-*)
+3. **Route to appropriate skill** (mechanic-*, design-*, domain-*)
 4. **Enforce tracing** (UP or DOWN through layers)
 
 ### Dual-Skill Loading
@@ -226,7 +226,7 @@ The router is the entry point for ALL Rust questions:
 Question: "Web API config error: Rc cannot be sent"
 
 Load:
-1. m07-concurrency (L1 - Send/Sync mechanics)
+1. mechanic-concurrency (L1 - Send/Sync mechanics)
 2. domain-web (L3 - Web state management constraints)
 
 Answer must reference BOTH layers.
@@ -364,8 +364,8 @@ Solution: [follows Web best practices]
 | File | Purpose |
 |------|---------|
 | `skills/rust-router/SKILL.md` | Main routing logic |
-| `skills/m0x-*/SKILL.md` | Layer 1 skills |
-| `skills/m1x-*/SKILL.md` | Layer 2 skills |
+| `skills/mechanic-*/SKILL.md` | Layer 1 skills |
+| `skills/design-*/SKILL.md` | Layer 2 skills |
 | `skills/domain-*/SKILL.md` | Layer 3 skills |
 | `.claude/hooks/rust-skill-eval-hook.sh` | Hook script |
 | `hooks/hooks.json` | Plugin hook config |
@@ -395,7 +395,7 @@ Question: "My Web API reports Rc cannot be sent between threads"
 
 Expected:
 1. Hook triggers
-2. Loads m07-concurrency AND domain-web
+2. Loads mechanic-concurrency AND domain-web
 3. Output includes reasoning chain
 4. References domain-web constraints
 5. Recommends Arc + State extractor (not just "use Arc")

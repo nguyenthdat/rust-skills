@@ -1,5 +1,5 @@
 ---
-name: m02-resource
+name: mechanic-resource
 description: "CRITICAL: Use for smart pointers and resource management. Triggers: Box, Rc, Arc, Weak, RefCell, Cell, smart pointer, heap allocation, reference counting, RAII, Drop, should I use Box or Rc, when to use Arc vs Rc, 智能指针, 引用计数, 堆分配"
 disable-model-invocation: true
 ---
@@ -56,14 +56,14 @@ When pointer choice is unclear, trace to design:
 ```
 "Should I use Arc or Rc?"
     ↑ Ask: Is this data shared across threads?
-    ↑ Check: m07-concurrency (thread model)
+    ↑ Check: mechanic-concurrency (thread model)
     ↑ Check: domain-* (performance constraints)
 ```
 
 | Situation | Trace To | Question |
 |-----------|----------|----------|
-| Rc vs Arc confusion | m07-concurrency | What's the concurrency model? |
-| RefCell panics | m03-mutability | Is interior mutability right here? |
+| Rc vs Arc confusion | mechanic-concurrency | What's the concurrency model? |
+| RefCell panics | mechanic-mutability | Is interior mutability right here? |
 | Memory leaks | design-lifecycle | Where should cleanup happen? |
 
 ---
@@ -153,7 +153,7 @@ Need interior mutability?
 
 | When | See |
 |------|-----|
-| Ownership errors | m01-ownership |
-| Interior mutability details | m03-mutability |
-| Multi-thread context | m07-concurrency |
+| Ownership errors | mechanic-ownership |
+| Interior mutability details | mechanic-mutability |
+| Multi-thread context | mechanic-concurrency |
 | Resource lifecycle | design-lifecycle |

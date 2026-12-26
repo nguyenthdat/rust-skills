@@ -1,10 +1,10 @@
 ---
 name: rust-domain-stack
-description: "Rust project for a domain with its own skill: browser automation, quant trading, proxy, network, game, data, kernel, cloud, WebAssembly or scripting."
+description: "Rust project for a domain with its own skill: browser automation, quant trading, proxy, network, game, data, kernel, cloud, WebAssembly, scripting or parsing."
 # TTSR: rust-skills `rust-router, Domain table`.
 # Condition: a crate that marks one of these domains, added to Cargo.toml.
 condition:
-  - '(?m)^[ \t]*(?:chromiumoxide|headless_chrome|fantoccini|thirtyfour|nautilus-[\w-]+|hftbacktest|RustQuant|pingora[\w-]*|hyper|smoltcp|quinn|socket2|hickory-[\w-]+|etherparse|pnet|bevy[\w-]*|rapier[\w-]*|avian[\w-]*|wgpu|datafusion|polars|iceberg|deltalake|parquet|arrow|aya[\w-]*|wdk[\w-]*|kube|bollard|rdkafka|iggy|cedar-policy|casbin|wasm-bindgen|leptos|wasmtime|rhai|rquickjs|monty|ratatui|clap|criterion)[ \t]*='
+  - '(?m)^[ \t]*(?:chromiumoxide|headless_chrome|fantoccini|thirtyfour|nautilus-[\w-]+|hftbacktest|RustQuant|pingora[\w-]*|hyper|smoltcp|quinn|socket2|hickory-[\w-]+|etherparse|pnet|bevy[\w-]*|rapier[\w-]*|avian[\w-]*|wgpu|datafusion|polars|iceberg|deltalake|parquet|arrow|aya[\w-]*|wdk[\w-]*|kube|bollard|rdkafka|iggy|cedar-policy|casbin|wasm-bindgen|leptos|wasmtime|rhai|rquickjs|monty|ratatui|clap|criterion|winnow|nom|chumsky|logos|lalrpop|pest|tree-sitter|slotmap|petgraph)[ \t]*='
 scope:
   - tool:edit(Cargo.toml)
   - tool:write(Cargo.toml)
@@ -32,5 +32,7 @@ Read the skill for the crate you added, if you have not yet:
 | `ratatui` | `skill://domain-cli/tui.md` |
 | `clap` | `skill://domain-cli` (ship shell completion) |
 | `criterion` | `skill://design-performance/measure.md` |
+| `winnow`, `nom`, `chumsky`, `logos`, `lalrpop`, `pest`, `tree-sitter` | `skill://design-ecosystem/parsers.md` |
+| `slotmap`, `petgraph` | `skill://design-patterns/structure.md` |
 
 If the crate was already chosen and is a small part of the task, move on.

@@ -278,33 +278,7 @@ async fn main_with_cancellation() {
 }
 ```
 
-### Graceful Shutdown
-```rust
-async fn serve_with_shutdown(shutdown: impl Future) {
-    let server = TcpListener::bind("0.0.0.0:8080").await.unwrap();
-
-    loop {
-        select! {
-            Ok((socket, _)) = server.accept() => {
-                tokio::spawn(handle_connection(socket));
-            }
-            _ = &mut shutdown => {
-                println!("Shutting down...");
-                break;
-            }
-        }
-    }
-}
-
-#[tokio::main]
-async fn main() {
-    let ctrl_c = async {
-        tokio::signal::ctrl_c().await.unwrap();
-    };
-
-    serve_with_shutdown(ctrl_c).await;
-}
-```
+Graceful shutdown: `../../design-patterns/structure.md`.
 
 ---
 
@@ -362,48 +336,4 @@ async fn rate_limited_requests(urls: Vec<String>) {
 }
 ```
 
----
-
-## Error Handling in Async
-
-### Propagating Errors
-```rust
-async fn fetch_and_parse(url: &str) -> Result<Data, Error> {
-    let response = fetch(url).await?;
-    let data = parse(response).await?;
-    Ok(data)
-}
-```
-
-### Handling Task Panics
-```rust
-async fn robust_spawn() {
-    let handle = tokio::spawn(async {
-        risky_operation().await
-    });
-
-    match handle.await {
-        Ok(result) => println!("Success: {:?}", result),
-        Err(e) if e.is_panic() => {
-            println!("Task panicked: {:?}", e);
-        }
-        Err(e) => {
-            println!("Task cancelled: {:?}", e);
-        }
-    }
-}
-```
-
-### Try-Join for Multiple Results
-```rust
-use tokio::try_join;
-
-async fn fetch_all() -> Result<(A, B, C), Error> {
-    // All must succeed, or first error returned
-    try_join!(
-        fetch_a(),
-        fetch_b(),
-        fetch_c(),
-    )
-}
-```
+Errors in async code: `../async.md`.

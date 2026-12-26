@@ -1,7 +1,7 @@
 # Pressure Scenario: When to Use unwrap()
 
 ## Skill Under Test
-m06-error-handling
+mechanic-error-handling
 
 ## User Question
 "When is it okay to use .unwrap() in Rust?"

@@ -28,7 +28,7 @@ When reviewing code:
 | `Rc` when single owner | Unnecessary overhead | Simple ownership |
 | `unsafe` for convenience | UB risk | Find safe pattern |
 | OOP via `Deref` | Misleading API | Composition, traits |
-| Strings for a fixed set (`status: String`, `&[&str]`) | Typos compile, cases are missed | `enum`, see `../m05-type-driven/enum-first.md` |
+| Strings for a fixed set (`status: String`, `&[&str]`) | Typos compile, cases are missed | `enum`, see `../mechanic-type-driven/enum-first.md` |
 | `_ =>` on your own enum | Hides a new variant | List the variants |
 | Giant match arms | Unmaintainable | Extract to methods |
 | `String` parameter that is only read | Allocation waste | `&str` |
@@ -63,13 +63,13 @@ To design understanding:
 "Why does my code have so many clones?"
     ↑ Ask: Is the ownership model correct?
     ↑ Check: design-domain (data flow design)
-    ↑ Check: m01-ownership (reference patterns)
+    ↑ Check: mechanic-ownership (reference patterns)
 ```
 
 | Anti-Pattern | Trace To | Question |
 |--------------|----------|----------|
-| Clone everywhere | m01-ownership | Who should own this data? |
-| Unwrap everywhere | m06-error-handling | What's the error strategy? |
+| Clone everywhere | mechanic-ownership | Who should own this data? |
+| Unwrap everywhere | mechanic-error-handling | What's the error strategy? |
 | Rc everywhere | design-domain | Is ownership clear? |
 | Fighting lifetimes | design-domain | Should data structure change? |
 
@@ -81,12 +81,12 @@ To implementation (Layer 1):
 
 ```
 "Replace clone with proper ownership"
-    ↓ m01-ownership: Reference patterns
-    ↓ m02-resource: Smart pointer if needed
+    ↓ mechanic-ownership: Reference patterns
+    ↓ mechanic-resource: Smart pointer if needed
 
 "Replace unwrap with proper handling"
-    ↓ m06-error-handling: ? operator
-    ↓ m06-error-handling: expect with message
+    ↓ mechanic-error-handling: ? operator
+    ↓ mechanic-error-handling: expect with message
 ```
 
 ---
@@ -157,8 +157,8 @@ To implementation (Layer 1):
 
 | When | See |
 |------|-----|
-| Ownership patterns | m01-ownership |
-| Error handling | m06-error-handling |
+| Ownership patterns | mechanic-ownership |
+| Error handling | mechanic-error-handling |
 | Choosing a pattern | design-patterns |
 | Mental models | design-mental-model |
 | Performance | design-performance |

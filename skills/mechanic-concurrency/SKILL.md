@@ -1,5 +1,5 @@
 ---
-name: m07-concurrency
+name: mechanic-concurrency
 description: "CRITICAL: Use for concurrency/async. Triggers: E0277 Send Sync, cannot be sent between threads, thread, spawn, channel, mpsc, Mutex, RwLock, Atomic, async, await, Future, tokio, deadlock, race condition, 并发, 线程, 异步, 死锁"
 disable-model-invocation: true
 ---
@@ -186,6 +186,8 @@ Async context?
 
 ## Async-Specific Patterns
 
+Traps (`select!`, `timeout`, lost errors, blocking) and error handling with compiled code: [`async.md`](async.md).
+
 ### Avoid MutexGuard Across Await
 
 ```rust
@@ -218,7 +220,7 @@ do_async().await;
 
 | When | See |
 |------|-----|
-| Smart pointer choice | m02-resource |
-| Interior mutability | m03-mutability |
+| Smart pointer choice | mechanic-resource |
+| Interior mutability | mechanic-mutability |
 | Performance tuning | design-performance |
 | Domain concurrency needs | domain-* |

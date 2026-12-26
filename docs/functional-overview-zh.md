@@ -46,13 +46,13 @@
 
 | Skill | 元问题 | 识别信号 |
 |-------|--------|----------|
-| **m01-ownership** | 谁应该拥有这个数据？ | E0382, E0597, move, borrow |
-| **m02-resource** | 需要什么所有权模型？ | Box, Rc, Arc, 智能指针 |
-| **m03-mutability** | 可变性边界在哪里？ | E0499, E0502, mut, Cell |
-| **m04-zero-cost** | 编译器能优化什么？ | E0277, generic, trait |
-| **m05-type-driven** | 类型如何编码约束？ | newtype, PhantomData |
-| **m06-error-handling** | 失败是预期还是异常？ | Result, Error, panic |
-| **m07-concurrency** | 如何保证编译期安全？ | Send, Sync, async |
+| **mechanic-ownership** | 谁应该拥有这个数据？ | E0382, E0597, move, borrow |
+| **mechanic-resource** | 需要什么所有权模型？ | Box, Rc, Arc, 智能指针 |
+| **mechanic-mutability** | 可变性边界在哪里？ | E0499, E0502, mut, Cell |
+| **mechanic-zero-cost** | 编译器能优化什么？ | E0277, generic, trait |
+| **mechanic-type-driven** | 类型如何编码约束？ | newtype, PhantomData |
+| **mechanic-error-handling** | 失败是预期还是异常？ | Result, Error, panic |
+| **mechanic-concurrency** | 如何保证编译期安全？ | Send, Sync, async |
 
 #### Layer 2: 设计选择 (WHAT)
 
@@ -91,7 +91,7 @@
 ┌─────────────────────────────────────────┐
 │ rust-router 语义识别                     │
 │ ├─ 检测: "Web API" → 领域: domain-web   │
-│ ├─ 检测: "Send" 错误 → 机制: m07        │
+│ ├─ 检测: "Send" 错误 → 机制: mechanic-concurrency        │
 │ └─ 决策: 双技能加载                      │
 └─────────────────────────────────────────┘
     │
@@ -425,7 +425,7 @@ crate info, docs.rs, API documentation, which crate
 **问题**: "用 tokio 1.40 写一个 Web 服务，处理并发请求"
 
 ```
-1. 元认知类: 识别 Web + 并发 → 加载 domain-web + m07
+1. 元认知类: 识别 Web + 并发 → 加载 domain-web + mechanic-concurrency
 2. 动态 Skills: 加载 tokio skill (最新 API 模式)
 3. 信息获取类: 确认 tokio 1.40 特性和最佳实践
 
@@ -438,7 +438,7 @@ crate info, docs.rs, API documentation, which crate
 
 | 功能类 | 核心价值 | Skills/Agents |
 |--------|----------|---------------|
-| **元认知** | 语义识别，追溯本质 | rust-router, m01-m07, design-*, domain-* |
+| **元认知** | 语义识别，追溯本质 | rust-router, mechanic-*, design-*, domain-* |
 | **动态 Skills** | 按需生成，热加载 | core-dynamic-skills, rust-skill-creator |
 | **信息获取** | 最新信息，紧跟前沿 | rust-learner, 8 个 agents |
 

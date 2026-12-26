@@ -4,7 +4,7 @@
 
 **Rust skills for Claude Code, omp and Antigravity**
 
-[![Version](https://img.shields.io/badge/version-2.8.0-green.svg)](https://github.com/nguyenthdat/rust-skills/releases)
+[![Version](https://img.shields.io/badge/version-2.9.0-green.svg)](https://github.com/nguyenthdat/rust-skills/releases)
 [![Rust](https://img.shields.io/badge/rust-1.101-orange.svg)](https://releases.rs)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -71,7 +71,7 @@ flowchart LR
 | Group | Skills |
 |---|---|
 | Start here | `rust-router`, `rust-learner`, `rust-modern-features`, `coding-guidelines` |
-| Language | `m01-ownership`, `m02-resource`, `m03-mutability`, `m04-zero-cost`, `m05-type-driven`, `m06-error-handling`, `m07-concurrency` |
+| Language | `mechanic-ownership`, `mechanic-resource`, `mechanic-mutability`, `mechanic-zero-cost`, `mechanic-type-driven`, `mechanic-error-handling`, `mechanic-concurrency` |
 | Design | `design-patterns`, `design-anti-pattern`, `design-domain`, `design-domain-error`, `design-ecosystem`, `design-lifecycle`, `design-mental-model`, `design-performance` |
 | Safety | `design-verify`, `unsafe-checker` |
 | Operating systems | `domain-macos`, `domain-windows`, `domain-linux`, `domain-android`, `domain-ios` |

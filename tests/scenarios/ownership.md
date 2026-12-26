@@ -1,10 +1,10 @@
-# Ownership (m01) Test Scenarios
+# Ownership (mechanic-ownership) Test Scenarios
 
 ## Skill Triggering Tests
 
 ### Test 1: Error Code Trigger
 **Prompt:** "Why am I getting E0382 error?"
-**Expected Skill:** m01-ownership
+**Expected Skill:** mechanic-ownership
 **Expected Response Elements:**
 - [ ] Explanation of "use of moved value"
 - [ ] Code example showing the error
@@ -12,7 +12,7 @@
 
 ### Test 2: Symptom Trigger
 **Prompt:** "Value moved here after borrow"
-**Expected Skill:** m01-ownership
+**Expected Skill:** mechanic-ownership
 **Expected Response Elements:**
 - [ ] Borrow checker explanation
 - [ ] Lifetime implications
@@ -20,7 +20,7 @@
 
 ### Test 3: Concept Trigger
 **Prompt:** "How does ownership work in Rust?"
-**Expected Skill:** m01-ownership
+**Expected Skill:** mechanic-ownership
 **Expected Response Elements:**
 - [ ] Ownership rules (3 rules)
 - [ ] Move semantics
@@ -117,7 +117,7 @@ Why does this need a lifetime?
 ### Test 10: Interior Mutability
 **Prompt:** "When should I use RefCell vs Mutex?"
 
-**Expected Skill:** m01-ownership (or m02-resource)
+**Expected Skill:** mechanic-ownership (or mechanic-resource)
 **Expected Response Elements:**
 - [ ] RefCell for single-threaded
 - [ ] Mutex for multi-threaded

@@ -41,7 +41,7 @@ Skill = Routing Logic
 
 ```
 rust-router:
-  "E0382" → Layer 1 entry → m01-ownership
+  "E0382" → Layer 1 entry → mechanic-ownership
   "Web API" → Layer 3 context → domain-web
   "How to design" → Layer 2 question → design-domain
 ```
@@ -119,9 +119,9 @@ Need shared data?
 **Purpose**: Provide thinking frameworks for language mechanics.
 
 ```
-m01-ownership: "Who should own this?"
-m02-resource:  "What ownership model?"
-m07-concurrency: "CPU-bound or I/O-bound?"
+mechanic-ownership: "Who should own this?"
+mechanic-resource:  "What ownership model?"
+mechanic-concurrency: "CPU-bound or I/O-bound?"
 ```
 
 These are not "ownership tutorials" but **ownership reasoning protocols**.
@@ -186,11 +186,11 @@ User: "Web API reports Rc cannot be sent"
 
 Skill-guided thinking:
   → rust-router: Detect "Web API" → Load domain-web
-  → rust-router: Detect "Send" error → Load m07-concurrency
-  → m07-concurrency: "Don't just fix, trace UP"
+  → rust-router: Detect "Send" error → Load mechanic-concurrency
+  → mechanic-concurrency: "Don't just fix, trace UP"
   → domain-web: "Handlers run on any thread" (constraint)
   → domain-web: "Rc in state" is Common Mistake (validation)
-  → m07-concurrency: "Multi-thread + shared → Arc" (decision tree)
+  → mechanic-concurrency: "Multi-thread + shared → Arc" (decision tree)
   → Answer: Arc + State extractor (domain best practice)
 ```
 
@@ -290,7 +290,7 @@ Result: Compiles, but may be wrong design
 ```
 Input: E0382 + "Web API" context
 Process:
-  1. Route to m01-ownership + domain-web
+  1. Route to mechanic-ownership + domain-web
   2. Ask "Who should own this?"
   3. Check domain constraint "thread-safe state"
   4. Decide via framework "shared + multi-thread → Arc"
