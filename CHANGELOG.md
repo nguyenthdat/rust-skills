@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Unused files: `REVIEW.md`, `_meta/`, `cache/`, the `docs-cache` agent and its spec, `index/meta-questions.md`,
   the old meta-cognition example and test cases, `skills/unsafe-checker/metadata.json`.
 - `/cache-clean` and `/cache-status`.
-- `examples/achievement-hooks-config.json`.
+- `examples/achievement-hooks-config.json` and `references/achievement-definitions.md`.
 
 ## [2.9.0] - 2026-12-26
 
