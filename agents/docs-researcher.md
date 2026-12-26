@@ -1,6 +1,7 @@
 ---
 name: docs-researcher
 description: "Fetch third-party crate API documentation from docs.rs."
+tools: ["WebFetch", "Read", "Write"]
 ---
 
 # docs-researcher

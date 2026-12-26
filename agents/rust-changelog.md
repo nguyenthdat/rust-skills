@@ -1,6 +1,7 @@
 ---
 name: rust-changelog
 description: "Fetch Rust release notes and feature stabilizations."
+tools: ["WebFetch"]
 ---
 
 # rust-changelog

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Every agent declares its `tools`, and the three layer analyzers have the frontmatter they need to load everywhere.
+- `scripts/quality-check.sh` runs to the end instead of stopping at the first error, accepts links with anchors, and
+  counts the layer 2 skills.
+
 ### Removed
 - Unused files: `REVIEW.md`, `_meta/`, `cache/`, the `docs-cache` agent and its spec, `index/meta-questions.md`,
   the old meta-cognition example and test cases, `skills/unsafe-checker/metadata.json`.

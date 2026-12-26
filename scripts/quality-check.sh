@@ -23,12 +23,12 @@ WARNINGS=0
 
 error() {
     echo -e "${RED}ERROR:${NC} $1"
-    ((ERRORS++))
+    ERRORS=$((ERRORS + 1))
 }
 
 warn() {
     echo -e "${YELLOW}WARN:${NC} $1"
-    ((WARNINGS++))
+    WARNINGS=$((WARNINGS + 1))
 }
 
 pass() {
@@ -90,14 +90,14 @@ for md_file in $(find "$ROOT_DIR/skills" -name "*.md" -type f); do
     links=$(grep -oE '\[.*\]\(([^)]+)\)' "$md_file" 2>/dev/null | grep -oE '\(([^)]+)\)' | tr -d '()' || true)
 
     for link in $links; do
-        # Skip external links and anchors
-        if [[ "$link" == http* ]] || [[ "$link" == \#* ]]; then
+        # Skip external links, anchors and {placeholders}
+        if [[ "$link" == http* ]] || [[ "$link" == \#* ]] || [[ "$link" == \{* ]]; then
             continue
         fi
 
         # Resolve relative path
         dir=$(dirname "$md_file")
-        full_path="$dir/$link"
+        full_path="$dir/${link%%#*}"
 
         if [ ! -f "$full_path" ]; then
             warn "Dead link in $(basename "$md_file"): $link"
@@ -161,7 +161,9 @@ echo "Checking skill counts..."
 
 if [ -f "$metadata_file" ]; then
     expected_meta=$(grep '"meta_skills"' "$metadata_file" | grep -oE '[0-9]+')
-    actual_meta=$(find "$ROOT_DIR/skills" -maxdepth 1 -type d -name "mechanic-*" | wc -l | tr -d '[:space:]')
+    # design-patterns and design-verify count as core skills
+    actual_meta=$(find "$ROOT_DIR/skills" -maxdepth 1 -type d \( -name "mechanic-*" -o -name "design-*" \) \
+        ! -name design-patterns ! -name design-verify | wc -l | tr -d '[:space:]')
 
     if [ "$expected_meta" = "$actual_meta" ]; then
         pass "Meta skills count: $actual_meta"

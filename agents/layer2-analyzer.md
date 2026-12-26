@@ -1,3 +1,9 @@
+---
+name: layer2-analyzer
+description: "Analyze a Rust question from the Layer 2: Design Choices perspective."
+tools: ["Read", "Grep", "Glob"]
+---
+
 # layer2-analyzer
 
 Analyze from **Layer 2: Design Choices** perspective.

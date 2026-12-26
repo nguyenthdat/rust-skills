@@ -1,3 +1,9 @@
+---
+name: layer3-analyzer
+description: "Analyze a Rust question from the Layer 3: Domain Constraints perspective."
+tools: ["Read", "Grep", "Glob"]
+---
+
 # layer3-analyzer
 
 Analyze from **Layer 3: Domain Constraints** perspective.

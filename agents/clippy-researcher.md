@@ -1,6 +1,7 @@
 ---
 name: clippy-researcher
 description: "Fetch Clippy lint information."
+tools: ["WebFetch"]
 ---
 
 # clippy-researcher

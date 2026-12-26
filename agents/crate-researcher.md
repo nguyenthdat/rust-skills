@@ -1,6 +1,7 @@
 ---
 name: crate-researcher
 description: "Fetch crate metadata from lib.rs / crates.io."
+tools: ["WebFetch", "Bash"]
 ---
 
 # crate-researcher

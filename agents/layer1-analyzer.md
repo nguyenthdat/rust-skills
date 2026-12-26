@@ -1,3 +1,9 @@
+---
+name: layer1-analyzer
+description: "Analyze a Rust question from the Layer 1: Language Mechanics perspective."
+tools: ["Read", "Grep", "Glob"]
+---
+
 # layer1-analyzer
 
 Analyze from **Layer 1: Language Mechanics** perspective.

@@ -1,6 +1,7 @@
 ---
 name: std-docs-researcher
 description: "Fetch Rust std library documentation from doc.rust-lang.org."
+tools: ["WebFetch", "Read", "Write"]
 ---
 
 # std-docs-researcher

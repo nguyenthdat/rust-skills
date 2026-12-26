@@ -1,6 +1,7 @@
 ---
 name: browser-fetcher
 description: "Generic web content fetcher."
+tools: ["WebFetch"]
 ---
 
 # browser-fetcher
