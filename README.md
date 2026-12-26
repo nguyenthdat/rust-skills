@@ -4,7 +4,7 @@
 
 > AI-powered Rust development assistant with meta-cognition framework
 
-[![Version](https://img.shields.io/badge/version-2.4.0-green.svg)](https://github.com/actionbook/rust-skills/releases)
+[![Version](https://img.shields.io/badge/version-2.5.0-green.svg)](https://github.com/actionbook/rust-skills/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugin-blue)](https://github.com/anthropics/claude-code)
 
@@ -161,6 +161,11 @@ idioms (`rust-never-type`, `rust-modern-std`), enums over strings (`rust-enum-ov
 serialization priority Cap'n Proto → Protobuf → JSON (`rust-serialization-priority`), and workspace-managed
 dependencies, internal path crates included (`rust-workspace-dependencies`). Test one with
 `omp ttsr test --rule rules/<name>.md --path src/lib.rs '<snippet>'`.
+
+## omp-only Skill: `rust-hardcore`
+
+Unsafe, SIMD and assembly tuned to one machine. It loads only when you say "hardcore" or name the hardware ("optimize for
+this CPU"). It lives in `omp-skills/` and is listed only in `.omp-plugin/marketplace.json`, so Claude Code does not see it.
 
 ## Meta-Cognition Framework
 

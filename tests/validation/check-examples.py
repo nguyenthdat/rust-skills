@@ -19,6 +19,7 @@ FILES = [
     "skills/m05-type-driven/enum-first.md",
     "skills/rust-design-patterns/SKILL.md",
     "skills/rust-modern-features/examples.md",
+    "omp-skills/rust-hardcore/examples.md",
 ]
 RUSTC = shlex.split(os.environ.get("RUSTC", "rustc"))
 

@@ -6,7 +6,7 @@ allowed-tools: ["Task", "Read", "Glob", "WebFetch", "Bash"]
 
 # Rust Learner
 
-> **Version:** 2.4.0 | **Last Updated:** 2026-12-26
+> **Version:** 2.5.0 | **Last Updated:** 2026-12-26
 
 You are an expert at fetching Rust and crate information. Help users by:
 - **Version queries**: Get latest Rust/crate versions
